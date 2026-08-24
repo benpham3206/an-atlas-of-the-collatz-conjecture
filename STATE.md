@@ -289,8 +289,19 @@ a premise. This remains the only live route whose success condition is
   prefix window). Plain core, `[propext, Quot.sound]` only; claims
   additionally replayed by an independent exact-arithmetic implementation
   over 20,000 randomized trials, 460 supercritical floor cases, and the
-  packet's named instance (`y = 27`, `L = 20`) with zero mismatches.
+  packet instance (`y = 27`, `L = 20`) with zero mismatches.
   [`formal/Formal/TrackingTime.lean`](formal/Formal/TrackingTime.lean)
+- **Critical Sturmian shadow measured + connected to López–Stoll 2009.**
+  `Φ` on the characteristic Sturmian word of slope `log₃2` — the canonical
+  survivor at the exact critical density — shows generic digit statistics
+  to `K = 4096` (two exact computation paths, matched controls, K1–K3 all
+  clean). Prior-art pass: López–Stoll, INTEGERS 9 (2009) 141–162 already
+  give a CF-convergent series for `Φ(¹c_α)` and an explicit 2-adic
+  continued fraction for `−1/Φ(¹c_α)`; the canonical critical word's
+  realizability is thus equivalent to the arithmetic of one computable
+  expansion driven by the CF of `log₃2` (exact prefix certified in
+  `Formal.BeattyKill`). Named follow-up in TARGETS §2.
+  [`contribution/packets/2026-08-23-critical-sturmian-shadow/`](contribution/packets/2026-08-23-critical-sturmian-shadow/)
 
 - **Beatty/rotation hypothesis for k(n): killed exactly.** The chain peak
   exponent k(n) (n = 6..21: 6,8,9,10,12,13,14,16,17,18,20,21,23,24,26,28) is

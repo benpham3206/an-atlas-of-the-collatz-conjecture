@@ -168,3 +168,11 @@ theorem. Does **not** prove or disprove Collatz.
 | `meta/AI_ADVANCES.md`, `meta/README.md` row | Ben Pham | ox-alpha | primary sources [P] read directly (ten-proofs, walkthroughs, cdc_prompt, arXiv:2608.13637, alpo.ge/s6.pdf); Jacobian counterexample re-implemented from scratch in exact rational arithmetic and confirmed (det ≡ −2, three-point collision) after one transcription bug caught by the replay itself |
 
 Does **not** prove or disprove Collatz.
+
+## 2026-08-23 — critical-sturmian-shadow packet
+
+| Artifact | Direction | Executed by | Independent check |
+|---|---|---|---|
+| `packets/2026-08-23-critical-sturmian-shadow/` | Ben Pham | ox-alpha | two independent exact paths agree at every tested K (defining series vs Thm-2 recurrence fold); margin-certified word generation; Bernoulli control + block-mirror control separate on every statistic; 6-test suite incl. 2 RED mutants green; prior-art pass found the qualitative claim subsumed by Lopez-Stoll INTEGERS 9 (2009), recorded as such |
+
+Measurement only. Does **not** prove or disprove Collatz.

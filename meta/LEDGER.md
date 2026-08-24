@@ -528,3 +528,39 @@ swing at new mathematics. Each step de-risked the next.
 > is not accepted, whoever authored it, including the agent writing the
 > replay. Corollary: when a replay fails, suspect the transcription before
 > the arithmetic — then make the failure pattern prove it.
+
+## 2026-08-23 (addendum) — the probe that turned into a connection
+
+**Strategy.** Same session, after Theorem A: aim the last swing at Target 2
+by measuring Φ on the canonical critical-density word (characteristic
+Sturmian c_{log₃2}), with approach card and kill criteria written first.
+
+**Worked.**
+
+- Two exact paths (defining series vs recurrence fold) plus two controls:
+  K1/K2/K3 all clean, statistics generic to K = 4096.
+- **Running the flagged prior-art search instead of skipping it.** The
+  probe is subsumed — López–Stoll, INTEGERS 9 (2009) compute Φ over exactly
+  these words and give an explicit 2-adic continued fraction for
+  −1/Φ(¹c_α). But read against TARGETS §2's stated need ("an arithmetic-
+  realizability mechanism for non-automatic critical-density words"), that
+  same paper *is* the mechanism for the canonical family, never connected
+  in eleven packets. The honest subsumption note upgraded the packet from
+  "generic digits measured" to a named, sourced follow-up (evaluate Cor 2
+  at α = log₃2; BeattyKill already certifies the CF prefix).
+
+**Failed.** —
+
+**Mistakes.**
+
+- Wrote test expectations from memory twice (ones-count window; v₂ of an
+  odd number). Both caught by running the tests; both were author errors,
+  not verifier errors.
+- Dropped the Reproduce section in a rewrite pass; restored.
+
+**Lesson.**
+
+> **A subsumption found early is a redirect, not a loss.** The value of the
+> probe was not its measurement but the connection its prior-art search
+> exposed. Search before building is cheaper than search after: here it
+> cost one web query and saved a session of re-deriving 2009 results.

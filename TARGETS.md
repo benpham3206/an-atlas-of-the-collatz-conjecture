@@ -102,6 +102,21 @@ removes a family, not the branch.
 **What it needs.** An arithmetic-realizability mechanism for non-automatic
 critical-density words. Frequency and finite-state arguments are exhausted.
 
+**2026-08-23 update (measurement packet
+`2026-08-23-critical-sturmian-shadow`).** For the canonical critical word —
+the characteristic Sturmian `c_{log₃2}` — such a mechanism exists in the
+literature and had never been connected here: López–Stoll, INTEGERS 9
+(2009) 141–162, express `Φ(¹c_α)` through the CF convergents of α and give
+an explicit 2-adic continued fraction for `−1/Φ(¹c_α)` (Thm 1, Cor 2).
+Whether the canonical word is realizable is therefore equivalent to the
+arithmetic of one computable expansion whose coefficients are driven by the
+CF of `log₃2` — whose exact prefix this repository certifies in
+`Formal.BeattyKill`. The same session's measurement confirms the digit
+statistics of `Φ(c)` look generic to `K = 4096` against matched controls.
+The named follow-up: evaluate López–Stoll's Corollary 2 at `α = log₃2`
+exactly and ask what positivity/integrality of Φ means there. The full
+level set remains uncontrolled; odds unchanged until that evaluation lands.
+
 **Odds: very low.** No current packet controls this full level set.
 
 ---
