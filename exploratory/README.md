@@ -12,6 +12,7 @@ are not cited as evidence for the results in
 | [`LANGUAGE.md`](LANGUAGE.md) | Candidate terminology and symbolic formulations |
 | [`LENSES.md`](LENSES.md) | Alternative reformulations |
 | [`compression-framework-notes.md`](compression-framework-notes.md) | Compression-framework notes |
+| [`BOOK_IX_COLLATZ_AS_PROGRAM.md`](BOOK_IX_COLLATZ_AS_PROGRAM.md) | Computability lens climbed DOWN: busy beaver / Gödel-independence / Principia anchors, what would have to hold for the isomorphism onto Collatz, and the three places the ladder re-derives house judgments (universality ⟂ truth; Σ₁/Σ₂ branch asymmetry; statistics structurally blind to finite support). |
 | [`shadow-barrier/`](shadow-barrier/) | Two-metric rational-shadow barrier — **KILLED 2026-07-25**: its Theorem 2 restates its own hypothesis. Retained as a correct note on the affine identity. See the banner in the memo. |
 
 **Path note.** `ELEMENTS.md`, `LENSES.md`, `ARCHITECTURE.md`, and
