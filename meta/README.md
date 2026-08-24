@@ -15,6 +15,7 @@ framework can look like progress while proving nothing.
 | [`READING.md`](READING.md) | External reading, with honest verdicts on what transfers. |
 | [`TRANSFER_AUDITS.md`](TRANSFER_AUDITS.md) | Assessments of outside methods proposed for Collatz. Mostly negative, deliberately kept. |
 | [`AI_ADVANCES.md`](AI_ADVANCES.md) | How the accepted AI-made mathematical results (OpenAI's ten advances, CDC, the zeta-zeros bound, Alpöge's S⁶/Carathéodory/sum-product) were actually done, and what transfers here: mostly nothing, two priority shifts, one question shape. |
+| [`CAPABILITY_CURVE_STRATEGY.md`](CAPABILITY_CURVE_STRATEGY.md) | Dated evidence on the model-capability curve (2026), what every success shares, where this repo's open problems sit, ordered moves under rising capability, falsifiable predictions + kill criteria. Decision authority: Ben. |
 
 ## Why a meta directory at all
 
