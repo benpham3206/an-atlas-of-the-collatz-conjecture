@@ -83,3 +83,74 @@ computation of −1/Φ(¹c_{log₃2}).**
 Reproduction + first-time-at-slope evaluation. Proves nothing about
 Collatz; establishes that the TARGETS §2 follow-up object is real,
 computable, and now has a verified engine.
+
+---
+
+## Isomorphism audit (2026-08-24, `probe_isomorphism_audit.py`) — VERDICT: BREAK, located
+
+Ben's step-one question: is the Collatz-side object isomorphic to the object
+the LS machine was engineered for (Sturmian words)? Rendered as arithmetic.
+
+**Construction.** Same slope α = log₃2, same limiting density; take the
+characteristic word `c` and flip bits at positions ≡ 0 mod 251 from 502
+(here: 502, 753, 1004 land in the 2^1024 window). `w′` is provably NOT
+Sturmian (a Sturmian word cannot contain the resulting long-range periodic
+defect pattern while staying balanced) yet shares every frequency-side
+invariant with `c`. Feed BOTH the SAME Corollary-2 coefficient stream
+(built from the convergents of α alone) and compare against each word's own
+exact −1/Φ.
+
+**Result (exact, K=1024, depth 16):**
+
+| depth | v₂ gap, Sturmian c | v₂ gap, perturbed w′ |
+|---|---|---|
+| 2 | 4 | 4 |
+| 3 | 10 | 10 |
+| 4 | 26 | 26 |
+| 5 | 83 | 83 |
+| 6 | 148 | 148 |
+| 7 | 568 | **502 — FROZEN** |
+| 8–16 | exact mod 2^1024 | **502, unchanged** |
+
+v₂(Φ(c) − Φ(w′)) = 502 exactly = first flipped position (forced: the
+lowest-position changed bit dominates; higher flips at 753, 1004 sit
+strictly above). Both shadows remain 2-adic units under the flip.
+
+**Reading.**
+
+1. The Corollary-2 coefficient stream `(A_k, B_k)` is a function of the
+   SLOPE α alone (`cf_coeffs` consumes only the CF of α; verified in code).
+   Word-level information enters the machine nowhere. The bridge transports
+   rotation algebra, not words.
+2. Consequently the machine resolves `c` to full precision but can never
+   resolve `w′`: its output IS −1/Φ(c); the gap to −1/Φ(w′) is pinned at
+   the perturbation scale v₂ = 502 forever (identity:
+   v₂(1/Φ(c) − 1/Φ(w′)) = v₂(Φ(w′) − Φ(c)) since both Φ are odd units).
+   Depth 7 is exactly where the Sturmian error (568) first exceeds the
+   perturbation scale (502) — the freeze point is the resolution limit,
+   hit on the nose.
+3. **The isomorphism breaks at a nameable joint:** density-equality does
+   NOT transport cargo across the bridge. "Critical-density Collatz parity
+   word" ≠ "characteristic Sturmian word at the critical slope" as inputs;
+   the machine accepts only the latter. Any use of the CF against a real
+   divergent-orbit word requires an independent argument forcing that word
+   to BE c_{log₃2} (i.e. forcing balance/extremality).
+4. Consistency with the atlas: landmark-pointwise Cor 5 already proves
+   q Sturmian ⇒ Φ(q) ∉ ℚ_odd. So IF such a forcing argument existed, the
+   conclusion would be closure of the surviving stratum (no counterexample
+   with liminf density = α exactly), not an opening — the bridge and the
+   wall point the same way. The open link is precisely the extremality
+   step; the July 2026 Christoffel paper (arXiv:2607.24844, Christoffel
+   words as unique C_min-maximizers at fixed density) is the closest known
+   relative of that missing link and is flagged for meta/READING.md.
+5. What survives untouched: the engine as an EXACT ORACLE for
+   −1/Φ(c_{log₃2}) — validated end-to-end last session — stands. The
+   sturmian-shadow packet's genericity measurements now have a second
+   independent handle (CF side), and the forward question sharpens to:
+   does anything force a critical-divergent transcript toward balance?
+
+**Honest scope.** Exploratory measurement + one exact identity. The
+non-Sturmianity of `w′` is asserted from the standard characterization
+(finite balance violated); no Collatz orbit claim made or implied. The
+prediction (freeze at the perturbation scale) was written into the script
+docstring before execution.
