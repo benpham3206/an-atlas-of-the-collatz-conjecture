@@ -21,6 +21,7 @@ formal/
     BeattyKill.lean           # Beatty kill triple for the chain-exponent law
     ContractionOnset.lean     # Syracuse cocycle, Lemma 1, and the M(h) onset bound
     CycleExclusion.lean       # cycle equation + verified per-word exclusion checker
+    TrackingTime.lean         # Theorem A: tracking time = v2(x-y) (nogo packet)
 ```
 
 ## How to build
@@ -397,6 +398,30 @@ Lean kernel, so `Formal/CycleExclusion.lean` formalizes the
 Axiom bases: `cycle_equation` uses `[propext]` only; the checker/soundness
 chain uses `[propext, Quot.sound]`; all four kernel layers use **no axioms at
 all** (`decide` only, no `Lean.ofReduceBool`).
+
+## What is proved (plain language) — tracking time = v₂(x−y)
+
+Source: Theorem A and Corollary A1 of
+`contribution/packets/2026-08-01-amplification-cylinder-nogo/` (2026-08-23).
+For `y = x + 2^v·u`:
+
+- `tracking_identity` — for every `i ≤ v`, the length-`i` parity words of
+  `x` and `y` agree and `iterT i y − iterT i x = 3^(s_i)·(2^(v−i)·u)` with
+  `s_i` = ones in the shared word. Proof: one application of house
+  `terras_affine`, since `2^v·u = 2^i·(2^(v−i)·u)` for `i ≤ v`.
+- `handoff_differs` — for odd `u`, `iterT v y % 2 ≠ iterT v x % 2`: tracking
+  expires exactly at the 2-adic proximity scale.
+- `supercritical_floor` — if `2^j ≤ 3^(s_j)` on every shared prefix up to
+  `w ≤ v`, then `2^v·u ≤ iterT i y` for all `i ≤ w`; with `u ≥ 1` this is
+  the packet's `T^i(x) ≥ x − y`.
+
+Axioms: `[propext, Quot.sound]` on all four public theorems — no choice,
+no `sorryAx`. The statement is adapted to subtraction-free `Nat` form; no
+priority claim (the packet scopes Theorem A as folklore). Independent
+replay: an exact-arithmetic Python re-implementation checked word
+agreement, identity, handoff and floor over 20,000 randomized triples plus
+460 supercritical cases plus the packet instance (`y = 27`, `L = 20`) with
+zero mismatches.
 
 ## Provenance: relationship to the formal-conjectures draft
 
