@@ -10,7 +10,7 @@ knows which quality guarantee applies to which artifact.
 |---|---|---|
 | **Direction, target selection, acceptance** | Ben Pham | Which problem, which target, which route to kill. Every decision about what counts as progress. Final gate on every claim. |
 | **Certificate generation, formalization, enumeration** | Claude (Anthropic), GPT-5.x (OpenAI), Kimi (Moonshot AI), Grok (xAI) | Proof drafting, exact-arithmetic verifiers, Lean formalization, exhaustive enumeration, packet prose. |
-| **Independent verification** | a second model, or a second implementation | Re-derivation of load-bearing formulas, second implementations that share only input bits, adversarial audit of a completed packet. |
+| **Independent verification** | a second model, a second implementation, or — where required by the claim's status label — an independent human reviewer | Re-derivation of load-bearing formulas, second implementations that share only input bits, adversarial audit of a completed packet. **Limits, stated plainly:** second-model verification shares training-data-era blind spots with the generating model; it is a strong second pass, not independence in the classical sense. Claims whose status label demands human review (e.g. `contribution/note/NOTE.md` Theorem 3) are not fully verified until it happens. |
 
 Model contributions are recorded per commit with a `Co-Authored-By` trailer
 and per packet in [`PROVENANCE.md`](PROVENANCE.md).

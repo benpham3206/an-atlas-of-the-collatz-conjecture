@@ -2,11 +2,14 @@
 
 **A counting-law obstruction to cross-depth conjugacy of induced first-return maps**
 
-*Draft v2 — 2026-07-18. Authors: B. Pham (program, questions, direction) and
+*Draft v2 — 2026-07-18; status reconciled 2026-08-24. Authors: B. Pham (program, questions, direction) and
 Claude Fable 5 (formalization, computation, this text); independent
 verification and the exact first-return formula by GPT-5.6 Sol
-(`fold/contribution/code/fence/`). Status: internal draft; machine-verified throughout; one
-written proof outstanding (Lemma 2's general case); NOT submitted anywhere.*
+(`fold/contribution/code/fence/`). Status: internal draft; machine-verified throughout;
+Lemma 2 now has a written general proof ([`../proofs/LEMMA2_PROOF.md`](../proofs/LEMMA2_PROOF.md),
+2026-08-01) — Theorem 3 remains conditioned on that proof's independent HUMAN review,
+which has not yet occurred (second-model verification is not independence for this
+purpose); NOT submitted anywhere.*
 
 ---
 
@@ -170,7 +173,8 @@ sequence equality.
 (and 85 distinct corrected $\beta$-sequences). None is shared between two
 different depths $k \ne k'$ — in any of the three screens.**
 
-**Theorem 3 (conditional on Lemma 2's written proof).** *No two folds at
+**Theorem 3 (written proof of Lemma 2 exists; conditioned on its independent
+human review).** *No two folds at
 different depths $k, k' \le 10$ are affinely conjugate.*
 
 *Proof.* Conjugacy forces equal branch-count sequences (Proposition 1), hence

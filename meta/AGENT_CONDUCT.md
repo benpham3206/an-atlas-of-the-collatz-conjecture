@@ -73,7 +73,9 @@ catches:
    after two days in which neither surfaced internally. This is the single
    highest-yield check known here. Tao's ICM 2026 rule of thumb is the bar: if
    you cannot give a clear, expert-level talk on the result — correct and
-   properly attributed — it is not ready.
+   properly attributed — it is not ready. (Tao, *Mathematics in the age of AI*,
+   [arXiv:2608.16753](https://arxiv.org/abs/2608.16753); registered in the
+   README sources table, checked 2026-08-24.)
 2. **Search the literature before writing the memo, not after.** Costs an hour.
    Retired two headline results.
 3. **Trace the dependency graph to something proved.** For every claim, ask what

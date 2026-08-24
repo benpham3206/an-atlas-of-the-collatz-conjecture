@@ -57,7 +57,7 @@ these results to a resolution is established.
 
 ## Context budget note
 
-Do NOT load the JSON certificates (`contribution/packets/**/​*.json`, up to
+Do NOT load the JSON certificates (`contribution/packets/**/*.json`, up to
 ~480 KB each) or the PNG/SVG figures into context — they are verifier
 outputs and rendered plots. Text you need: the read-order files above, the
 packet memo named by whichever target you pick, and the specific proof files

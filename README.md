@@ -8,7 +8,7 @@ conjecture remains open.
 
 | Statement | Evidence |
 |---|---|
-| No folds at distinct depths k, k′ ≤ 10 are affinely conjugate | proof, exact-arithmetic screen, and independent reimplementation |
+| No folds at distinct depths k, k′ ≤ 10 are affinely conjugate | written general proof of the counting lemma (`contribution/proofs/LEMMA2_PROOF.md`), exact-arithmetic screen, and second-model reimplementation; **independent human review of the proof outstanding** |
 | A parity transcript q is realized by a positive integer iff Φ(q) ∈ ℤ_{>0} | derivation in `contribution/proofs/PARTIAL_THEOREMS.md` |
 | No rational non-cyclic trajectory has an automatic parity word (in any base) | López–Stoll 2021 + Bell 2020; `contribution/packets/2026-08-01-automatic-density-closure/` |
 | A rational non-cyclic trajectory with a morphic parity word has no natural one-frequency | López–Stoll 2021 + algebraicity of existing morphic frequencies; same packet |
@@ -216,6 +216,15 @@ The elementary irrationality of `log_3(2)` follows from unique factorization.
 Its transcendence follows from the Gelfond-Schneider theorem. These steps are
 written out in the automatic-density packet.
 
+### Sources used in the 2026-08-24 update
+
+| Claim used | Source location | Last checked |
+|---|---|---|
+| Rule of thumb quoted in `meta/AGENT_CONDUCT.md` instrument 1 (an expert-level talk is the readiness bar); five-stage proof pipeline (generation → verification → exposition → acceptance → canonicalization) framing the second-model-vs-human-review distinction in [`CONTRIBUTORS.md`](CONTRIBUTORS.md) | Terence Tao, *Mathematics in the age of AI* ([arXiv:2608.16753](https://arxiv.org/abs/2608.16753), ICM 2026 public lecture essay) | 2026-08-24 (abstract + slide deck) |
+
+Process source only — workflow guidance and norms vocabulary; not evidence for
+any Collatz claim.
+
 ## Literature references
 
 ### Surveys and bibliography
@@ -336,6 +345,10 @@ class, renormalized, is an exact system of affine branches indexed by
 first-return words.
 
 **Theorem.** No two folds at distinct depths k, k′ ≤ 10 are affinely conjugate.
+(The counting lemma's written general proof is in
+[`contribution/proofs/LEMMA2_PROOF.md`](contribution/proofs/LEMMA2_PROOF.md);
+independent human review of it remains outstanding — see
+`contribution/note/NOTE.md` status banner.)
 
 Proof outline:
 1. Affine conjugacy preserves branch slopes 3^a/2^L; a slope determines the
@@ -435,9 +448,12 @@ cd formal && lake build
 ## Attribution
 
 Direction and problem selection: Ben Pham. Formalization and computation:
-Claude Fable 5. Independent verification: GPT-5.6 Sol. The files supporting
-each stated result are listed above, and the executable checks are listed under
-Verification commands.
+Claude Fable 5 (+ session agents). Second-model verification: GPT-5.6 Sol —
+a strong second pass, not independence in the classical sense (see
+[`CONTRIBUTORS.md`](CONTRIBUTORS.md) for its stated limits); independent
+human review remains a pending gate on proof-status claims. The files
+supporting each stated result are listed above, and the executable checks
+are listed under Verification commands.
 
 ## License
 

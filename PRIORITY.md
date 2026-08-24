@@ -243,6 +243,10 @@ every future packet, before the memo is written — not after.
   file; full text read by an agent. The abstract alone is sufficient for the
   subsumption finding. **Ben should read it himself before any external
   submission** — it is now load-bearing for a major downgrade.
+  *(Annotation 2026-08-24: an external second-model pass re-pulled the arXiv
+  abstract directly and confirmed the quoted liminf constraint matches the
+  paper. This discharges neither the human-review norm nor the author-read
+  gate below — Ben's own read remains outstanding before external submission.)*
 - Monks–Yazinski Thm 2.7(b): relied on López–Stoll's verbatim citation; full
   text not obtained.
 - MathSciNet was not accessible. No review-database search was performed.

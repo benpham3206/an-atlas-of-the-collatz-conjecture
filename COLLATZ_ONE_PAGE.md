@@ -113,7 +113,8 @@ Proof: Theorem 3.
 ### 2.4 Fold counting law (Lemma 2)
 
 First-return cylinder counts on class windows: `B_w(t) = e_b Q^{t−1} h`.  
-Proved for all `k,t`. Used for fold non-conjugacy at depths `k ≤ 10`.  
+Written general proof: [`contribution/proofs/LEMMA2_PROOF.md`](contribution/proofs/LEMMA2_PROOF.md)
+(human review of it still outstanding). Used for fold non-conjugacy at depths `k ≤ 10`.  
 Proof: [`contribution/proofs/LEMMA2_PROOF.md`](contribution/proofs/LEMMA2_PROOF.md) · note: [`contribution/note/NOTE.md`](contribution/note/NOTE.md).
 
 ### 2.5 Prefix-return barrier

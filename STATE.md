@@ -86,8 +86,11 @@ a premise. This remains the only live route whose success condition is
 ## ESTABLISHED
 
 - **Fold non-conjugacy, k ≤ 10.** No two folds at distinct depths k, k′ ≤ 10
-  are affinely conjugate; exact counting-law screen over all 2,046 classes
-  (85 distinct laws), independently reimplemented. [`contribution/note/NOTE.md`](contribution/note/NOTE.md), [`contribution/proofs/LEMMA2_PROOF.md`](contribution/proofs/LEMMA2_PROOF.md)
+  are affinely conjugate; Lemma 2 has a written general proof
+  ([`contribution/proofs/LEMMA2_PROOF.md`](contribution/proofs/LEMMA2_PROOF.md));
+  exact counting-law screen over all 2,046 classes (85 distinct laws),
+  second-model reimplementation; **independent human review of the written
+  proof still outstanding**. [`contribution/note/NOTE.md`](contribution/note/NOTE.md)
 - **Realizability criterion Φ(q).** A parity transcript q is realized by a
   positive integer iff Φ(q) = −Σ 2^(d_j)/3^(j+1) ∈ ℤ_{>0}; eventually-periodic
   transcripts decidable, (n+b)/2 family non-universal. [`contribution/proofs/PARTIAL_THEOREMS.md`](contribution/proofs/PARTIAL_THEOREMS.md)
