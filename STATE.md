@@ -4,7 +4,7 @@ Frontier of the fold program: what is established, what is blocked, and what
 runs next. Proved statements use exact integer/rational arithmetic; float64
 outputs are measurements, not theorems, and are labelled as such. The Collatz
 conjecture remains open; nothing here proves or disproves it. Updated
-2026-08-01.
+2026-08-23.
 
 ## PROOF ARCHITECTURE (which branch each result serves)
 
@@ -279,6 +279,18 @@ a premise. This remains the only live route whose success condition is
   permanence past the handoff state. The branch itself remains open and
   unentered — only the mechanism is dead.
   [`contribution/packets/2026-08-01-amplification-cylinder-nogo/`](contribution/packets/2026-08-01-amplification-cylinder-nogo/)
+- **Theorem A machine-checked (tracking time = v₂(x−y)).** The nogo packet's
+  Theorem A and Corollary A1 are now Lean results:
+  `Terras.tracking_identity` (for `y = x + 2^v·u` and every `i ≤ v`, the
+  length-`i` parity words agree and the state gap is exactly
+  `3^(s_i)·(2^(v−i)·u)`), `shared_prefix`, `handoff_differs` (odd `u` forces
+  differing parities exactly at the `v`-th step), and
+  `supercritical_floor` (`T^i(x) ≥ x − y` through every supercritical
+  prefix window). Plain core, `[propext, Quot.sound]` only; claims
+  additionally replayed by an independent exact-arithmetic implementation
+  over 20,000 randomized trials, 460 supercritical floor cases, and the
+  packet's named instance (`y = 27`, `L = 20`) with zero mismatches.
+  [`formal/Formal/TrackingTime.lean`](formal/Formal/TrackingTime.lean)
 
 - **Beatty/rotation hypothesis for k(n): killed exactly.** The chain peak
   exponent k(n) (n = 6..21: 6,8,9,10,12,13,14,16,17,18,20,21,23,24,26,28) is

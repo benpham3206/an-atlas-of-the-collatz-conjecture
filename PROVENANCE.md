@@ -158,3 +158,13 @@ do **not** re-prove external computational bounds (m ≤ 20 cycles, h ≤ 10⁶
 M(h) max, Bařina 2^71). Odometer packet is **measurement only** — no new
 theorem. Does **not** prove or disprove Collatz.
 
+
+## 2026-08-23 — Theorem A formalization + verifier hardening + meta/AI_ADVANCES
+
+| Artifact | Direction | Executed by | Independent check |
+|---|---|---|---|
+| `formal/Formal/TrackingTime.lean` (Theorem A + Corollary A1 of the nogo packet: tracking_identity, shared_prefix, handoff_differs, supercritical_floor) | Ben Pham | ox-alpha (Hermes agent session) | `lake build` green (v4.31.0); `#print axioms`: `[propext, Quot.sound]` only on all four public theorems, no `sorryAx`, no choice; separate exact-arithmetic replay of all four claims over 20,000 randomized triples + 460 supercritical cases + packet instance (y=27, L=20), zero mismatches |
+| `contribution/packets/2026-07-22-plateau-escape-weight/verify_plateau_escape_weight.py` (+16 lines) | Ben Pham | ox-alpha | canonicalization changes no stored value (certificate byte-identical to HEAD after rerun); readback guard exercised by every run incl. packet test file; root cause of 2026-08-21 cert drift recorded in-session |
+| `meta/AI_ADVANCES.md`, `meta/README.md` row | Ben Pham | ox-alpha | primary sources [P] read directly (ten-proofs, walkthroughs, cdc_prompt, arXiv:2608.13637, alpo.ge/s6.pdf); Jacobian counterexample re-implemented from scratch in exact rational arithmetic and confirmed (det ≡ −2, three-point collision) after one transcription bug caught by the replay itself |
+
+Does **not** prove or disprove Collatz.

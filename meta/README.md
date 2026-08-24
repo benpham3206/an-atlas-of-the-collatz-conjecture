@@ -14,6 +14,7 @@ framework can look like progress while proving nothing.
 | [`AGENT_CONDUCT.md`](AGENT_CONDUCT.md) | How an agent should behave here. Read before working. Includes **tests before final output**. |
 | [`READING.md`](READING.md) | External reading, with honest verdicts on what transfers. |
 | [`TRANSFER_AUDITS.md`](TRANSFER_AUDITS.md) | Assessments of outside methods proposed for Collatz. Mostly negative, deliberately kept. |
+| [`AI_ADVANCES.md`](AI_ADVANCES.md) | How the accepted AI-made mathematical results (OpenAI's ten advances, CDC, the zeta-zeros bound, Alpöge's S⁶/Carathéodory/sum-product) were actually done, and what transfers here: mostly nothing, two priority shifts, one question shape. |
 
 ## Why a meta directory at all
 

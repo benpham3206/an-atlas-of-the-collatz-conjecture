@@ -466,3 +466,65 @@ README Lean index only.
 
 > **A map that mixes evidence tiers is worse than no map.** Prefer one board
 > (`STATE.md`) and explicit paths over generated connectivity rankings.
+
+## 2026-08-23 — small wins stacked: health, harvest, and Theorem A in core Lean
+
+**Strategy.** Ben set the frame explicitly: *big moves by stacking small
+wins*, and directed an AI-mathematics research pass into `meta/` **before**
+new proofwork. Order of operations became: (1) close the inherited health
+question (uncommitted certificate drift), (2) harvest what the outside world
+just learned about how accepted mathematics gets done by AI, (3) convert the
+previous session's prose theorem into a machine-checked one, (4) only then
+swing at new mathematics. Each step de-risked the next.
+
+**Worked.**
+
+- **Reading the artifacts before theorizing.** The drifted certificate
+  decoded from its own values (`54953 = 3^10 − 2^12`): the peak picker had
+  chosen the mirror representative −2^K mod 3^n. One rerun against HEAD
+  separated benign nondeterminism from corruption in minutes.
+- **Fixing the class, not the instance.** Canonicalizing the tied
+  representative to sign = +1 plus a JSON readback assertion makes the whole
+  failure mode impossible rather than this occurrence invisible.
+- **The house lemma already contained the induction.** The nogo packet's
+  proof of Theorem A says "immediate by induction"; `terras_affine`
+  (already in `TerrasBijection.lean`, already proved) *is* that induction —
+  the identity at depth i is one instantiation. Formalization took one
+  session hour because zero new mathematics was written. Grep the library
+  before writing any induction.
+- **Machine-replaying an outside claim the same day.** The Alpoge/Jacobian
+  counterexample was re-implemented from scratch in exact rational
+  arithmetic and confirmed (det ≡ −2; three-point collision). The first
+  attempt FAILED — the transcriber had coded 4+7xy for 4+3xy — and the
+  failure pattern (one point agreeing where the corrupted factor vanishes)
+  localized the bug immediately.
+
+**Failed.**
+
+- No progress on amplification, the critical-density gap, or the morphic
+  residual. Collatz remains open. Session value is infrastructure +
+  formalization + strategy harvest (outcome classes 4/5-flavored work), not
+  a new mathematical instrument.
+
+**Mistakes.**
+
+- Drafted the Lean module once with a leftover `sorry` scaffold inside a
+  `have` that could never have compiled. Caught by self-review before the
+  build, but the correct discipline is: never write a placeholder into a
+  proof term, even transiently — write the statement, then the term.
+- Trusted search-mediated text for a formula before demanding the verbatim
+  post. Cost one failed replay and would have poisoned the meta file had it
+  gone unrecorded.
+- Burned three build cycles on Lean syntax (import after module docstring,
+  nested `calc` parsing, a missing core lemma name) that a single scratch
+  `lean` run before writing the file would have avoided.
+
+**Lesson.**
+
+> **The replay that refuses is the acceptance mechanism working.** Both
+> catches this session — the certificate drift and the Jacobian
+> transcription bug — were made by exact evaluation against claimed values,
+> never by re-reading text. A claim that has not survived a hostile replay
+> is not accepted, whoever authored it, including the agent writing the
+> replay. Corollary: when a replay fails, suspect the transcription before
+> the arithmetic — then make the failure pattern prove it.
