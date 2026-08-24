@@ -86,6 +86,17 @@ def peak_chain_data(mag, U, mod):
     xi = int(U[int(mag[U].argmax())])
     k = chain_log(mod, xi)
     assert k is not None
+    if pow(2, k, mod) != xi % mod:
+        # The magnitude spectrum is exactly symmetric under u -> -u, so
+        # +2^K and -2^K (mod 3^n) tie for the argmax and either may win
+        # depending on platform libm rounding. Canonicalise the mirror
+        # representative to +2^K (sign = +1); both branches pass the same
+        # exact assertions below and every downstream measurement is
+        # invariant under u -> -u, so this changes no recorded value --
+        # only which of the two tied representatives is stored.
+        xi = int(pow(2, k, mod))
+        k = chain_log(mod, xi)
+        assert k is not None
     sign = 1 if pow(2, k, mod) == xi % mod else -1
     assert (sign * pow(2, k, mod)) % mod == xi % mod
     return xi, k, sign
@@ -443,6 +454,11 @@ def main():
     out = json.dumps(cert, indent=1, sort_keys=True)
     with open("plateau_escape_weight_certificate.json", "w") as f:
         f.write(out + "\n")
+    # readback guard: the stored certificate must parse back to exactly
+    # what was computed in this run (catches truncated/partial writes and
+    # any silent drift between the file and the run that produced it)
+    with open("plateau_escape_weight_certificate.json") as f:
+        assert json.load(f) == cert, "certificate readback mismatch"
 
     summary = {
         "status": "ok", "n_max": n_max,
