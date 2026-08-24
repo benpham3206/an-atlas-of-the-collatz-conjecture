@@ -99,15 +99,22 @@ through it.
 ## 5. One concrete probe (small, exact, flagged)
 
 López–Stoll 2009's continued fraction for `−1/Φ(¹c_α)` carries an explicit
-alternating sign structure (`B_{k+1} = 3(−1)^{k+1}·3p_{k−1}·c_k`) —
-corrugation-flavored by construction. The probe: evaluate the coefficient
-sequence at α = log₃2 exactly (integer arithmetic on the CF of log₃2,
-whose prefix the repository certifies) and inspect where the 2-adic
-convergents of `−1/Φ` sit relative to ℚ_odd∩positive — i.e., ask whether
-the "landing site" of the canonical eversion is visibly separated from
-tearing distance, at any prefix depth. Outcome either way feeds TARGETS §2:
-separation visible → new finitary handle; no separation at tested depth →
-beat-(d) neutrality evidence accumulates.
+alternating sign structure (their Corollary 2: partial denominators
+`B_{k+1} ∝ (−1)^{k+1}`, numerators powers of two built from the CF gaps
+`q_{k+1} − q_{k−1}`) — corrugation-flavored by construction. The probe:
+evaluate the coefficient sequence at α = log₃2 exactly (integer arithmetic
+on the CF of log₃2 — note that is `[0; 1, 1, 1, 2, 2, 3, 1, 5, 2, 23, …]`,
+the reciprocal shift of the log₂3 prefix certified in `Formal.BeattyKill`)
+and inspect where the 2-adic convergents of `−1/Φ` sit relative to
+ℚ_odd∩positive — i.e., ask whether the "landing site" of the canonical
+eversion is visibly separated from tearing distance, at any prefix depth.
+Outcome either way feeds TARGETS §2: separation visible → new finitary
+handle; no separation at tested depth → beat-(d) neutrality evidence
+accumulates. **Warning before running**: this book quotes Corollary 2's
+shape from a PDF extraction; subscripts may be OCR-garbled (`3p_{k−1}` vs
+`3p_k` class errors). Re-transcribe the formula from the paper itself as
+step zero, and verify the transcription by reproducing one of the paper's
+own worked examples at small depth before trusting any log₃2 output.
 
 ## 6. Scoreboard and kill criteria
 

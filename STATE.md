@@ -299,8 +299,10 @@ a premise. This remains the only live route whose success condition is
   give a CF-convergent series for `Φ(¹c_α)` and an explicit 2-adic
   continued fraction for `−1/Φ(¹c_α)`; the canonical critical word's
   realizability is thus equivalent to the arithmetic of one computable
-  expansion driven by the CF of `log₃2` (exact prefix certified in
-  `Formal.BeattyKill`). Named follow-up in TARGETS §2.
+  expansion driven by the CF of `α = log₃2` — the reciprocal shift of the
+  log₂3 prefix certified exact in `Formal.BeattyKill`
+  (`[1;1,1,2,2,3,1,5,2,23,…]` ↔ `[0;1,1,1,2,2,3,1,5,2,23,…]`). Named
+  follow-up in TARGETS §2.
   [`contribution/packets/2026-08-23-critical-sturmian-shadow/`](contribution/packets/2026-08-23-critical-sturmian-shadow/)
 
 - **Beatty/rotation hypothesis for k(n): killed exactly.** The chain peak

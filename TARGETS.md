@@ -110,12 +110,15 @@ literature and had never been connected here: López–Stoll, INTEGERS 9
 an explicit 2-adic continued fraction for `−1/Φ(¹c_α)` (Thm 1, Cor 2).
 Whether the canonical word is realizable is therefore equivalent to the
 arithmetic of one computable expansion whose coefficients are driven by the
-CF of `log₃2` — whose exact prefix this repository certifies in
-`Formal.BeattyKill`. The same session's measurement confirms the digit
-statistics of `Φ(c)` look generic to `K = 4096` against matched controls.
-The named follow-up: evaluate López–Stoll's Corollary 2 at `α = log₃2`
-exactly and ask what positivity/integrality of Φ means there. The full
-level set remains uncontrolled; odds unchanged until that evaluation lands.
+CF of `α = log₃2` itself. Note on CF input: BeattyKill certifies the exact
+prefix `[1; 1, 1, 2, 2, 3, 1, 5, 2, 23, …]` **of `log₂3`**; by the standard
+reciprocal shift, the CF of `log₃2` is `[0; 1, 1, 1, 2, 2, 3, 1, 5, 2, 23,
+…]` — same tail, so every coefficient beyond the first is shared. The same
+session's measurement confirms the digit statistics of `Φ(c)` look generic
+to K = 4096 against matched controls. The named follow-up: evaluate
+López–Stoll's Corollary 2 at `α = log₃2` exactly and ask what
+positivity/integrality of Φ means there. The full level set remains
+uncontrolled; odds unchanged until that evaluation lands.
 
 **Odds: very low.** No current packet controls this full level set.
 

@@ -110,7 +110,8 @@ until papers appear.
 
 1. **S⁶ admits a complex structure — YES.** 2026-08-23, hours before this
    file's date. [P] The paper itself ([alpo.ge/s6.pdf](https://alpo.ge/s6.pdf),
-   written with help from Claude/Opus) was read directly. A compact complex
+   written with help from Claude/Opus — that attribution is [S], from the
+   announcement post, not from the paper) was read directly. A compact complex
    threefold `X`, fibred by complex 2-tori over P¹ via an explicit period
    family attached to the (3,4,∞) triangle group, filled at the three special
    points (toric dP₆ quotient at the cusp; logarithmic transforms of

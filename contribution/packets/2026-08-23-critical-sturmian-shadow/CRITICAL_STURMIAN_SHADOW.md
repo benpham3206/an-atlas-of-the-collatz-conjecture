@@ -129,6 +129,12 @@ range, nothing asymptotic is claimed).
 
 **K1 NOT FIRED; K2 PASS; K3 PASS.**
 
+*Card/code note (added in review).* The approach card's K1 wording required
+a same-direction deviation "at three or more scales"; the implemented
+screen fires on any single-scale deviation — strictly more sensitive than
+the card, so no missed structure and no result-faking loophole, but the
+asymmetry is recorded rather than silently reconciled.
+
 ## 3. Honest scope
 
 Nothing here constrains any positive-integer orbit. `Φ(c) ∈ ℤ_{>0}` is
