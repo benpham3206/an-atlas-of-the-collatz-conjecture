@@ -419,5 +419,5 @@ Revisit when a broad lens **homomorphs** onto these — e.g. residue certificate
 |----------|------|
 | [`ELEMENTS.md`](ELEMENTS.md) | Euclid spine, Book I facts |
 | [`progress_tree.yaml`](../domains/collatz/progress_tree.yaml) | Counterexample tree + lens registry |
-| [`tools/collatz.py`](../tools/collatz.py) | Orbit / sweep computation |
+| ~~[`tools/collatz.py`](../tools/collatz.py)~~ | **stale import path** (hail-mary layout); see [`../../contribution/code/`](../../contribution/code/) for orbit/sweep computation |
 | [`CollatzFormal/`](../CollatzFormal/) | Future formal certificates |

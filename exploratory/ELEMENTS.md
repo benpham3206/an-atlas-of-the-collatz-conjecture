@@ -509,9 +509,13 @@ Other lenses are translations of this. Euclid’s Elements **is** a language tex
 - [`domains/collatz/lenses.yaml`](../domains/collatz/lenses.yaml) — lens registry
 - [`domains/collatz/statements.yaml`](../domains/collatz/statements.yaml) — Book I facts
 - [`domains/collatz/progress_tree.yaml`](../domains/collatz/progress_tree.yaml) — Book II counterexample tree
-- [`tools/collatz.py`](../tools/collatz.py) — computational experiments (evidence, not proof)
-- [`CollatzFormal/`](../CollatzFormal/) — future formal propositions (Lean)
-- [`moo/orchestrators/critic.py`](../moo/orchestrators/critic.py) — blocks overclaims (scope claims to what is proved)
+- ~~[`tools/collatz.py`](../tools/collatz.py)~~ — **stale import path** (sibling hail-mary repo layout); equivalent exact-arithmetic experiments live in [`../contribution/code/`](../contribution/code/) (evidence, not proof)
+- ~~[`CollatzFormal/`](../CollatzFormal/)~~ — **stale import path**; the real Lean tree is [`../formal/`](../formal/)
+- ~~[`moo/orchestrators/critic.py`](../moo/orchestrators/critic.py)~~ — **stale import path**; the overclaim-blocking function is filled by [`../meta/AGENT_CONDUCT.md`](../meta/AGENT_CONDUCT.md) §"Hidden insights" and [`../COUNTEREXAMPLE_SHAPE.md`](../COUNTEREXAMPLE_SHAPE.md)
+
+Note (2026-08-24 navigability audit): ELEMENTS.md was imported from the sibling
+`collatz-hailmary` repo. Paths into `domains/`, `tools/`, `CollatzFormal/`, `moo/`
+do not exist in this repository; the yaml links below share that provenance.
 
 **Encouragement (same spirit as AGENTS.md):**  
 Tao reached `log(log(log(log(n))))` when experts said the problem was untouchable. Your counterexample tree already **closed** whole branches. Close one more leaf, name one wall, prove one lemma — that is how impossible problems fall.

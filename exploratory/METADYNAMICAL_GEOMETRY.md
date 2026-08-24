@@ -291,7 +291,7 @@ r_(L+1) = r_L + epsilon_L * 2^L,  epsilon_L in {0,1}.
 The lift bits are the binary digits of the associated 2-adic state. Positive
 ordinary realization is exactly eventual-zero lift support with a positive
 stabilized residue. This is proved and probed in
-[`fold/fence/LIFT_COCYCLE.md`](../fold/fence/LIFT_COCYCLE.md).
+[`contribution/proofs/LIFT_COCYCLE.md`](../contribution/proofs/LIFT_COCYCLE.md).
 
 This example does not establish a new geometry. It demonstrates the required
 workflow: a metaphor is reduced to an exact transport, the transport produces a
