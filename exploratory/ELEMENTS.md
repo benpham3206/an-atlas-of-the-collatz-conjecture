@@ -506,9 +506,9 @@ Other lenses are translations of this. Euclid’s Elements **is** a language tex
 ## How this project uses the Elements method
 
 - [`LENSES.md`](LENSES.md) — Book VII multi-lens map + proof-search prompt
-- [`domains/collatz/lenses.yaml`](../domains/collatz/lenses.yaml) — lens registry
-- [`domains/collatz/statements.yaml`](../domains/collatz/statements.yaml) — Book I facts
-- [`domains/collatz/progress_tree.yaml`](../domains/collatz/progress_tree.yaml) — Book II counterexample tree
+- ~~[`domains/collatz/lenses.yaml`](../domains/collatz/lenses.yaml)~~ — **stale import path** (sibling hail-mary repo layout)
+- ~~[`domains/collatz/statements.yaml`](../domains/collatz/statements.yaml)~~ — **stale import path**; Book I facts are in this file
+- ~~[`domains/collatz/progress_tree.yaml`](../domains/collatz/progress_tree.yaml)~~ — **stale import path**; tree not migrated to this repository
 - ~~[`tools/collatz.py`](../tools/collatz.py)~~ — **stale import path** (sibling hail-mary repo layout); equivalent exact-arithmetic experiments live in [`../contribution/code/`](../contribution/code/) (evidence, not proof)
 - ~~[`CollatzFormal/`](../CollatzFormal/)~~ — **stale import path**; the real Lean tree is [`../formal/`](../formal/)
 - ~~[`moo/orchestrators/critic.py`](../moo/orchestrators/critic.py)~~ — **stale import path**; the overclaim-blocking function is filled by [`../meta/AGENT_CONDUCT.md`](../meta/AGENT_CONDUCT.md) §"Hidden insights" and [`../COUNTEREXAMPLE_SHAPE.md`](../COUNTEREXAMPLE_SHAPE.md)

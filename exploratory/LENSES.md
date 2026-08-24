@@ -418,6 +418,6 @@ Revisit when a broad lens **homomorphs** onto these — e.g. residue certificate
 | Artifact | Role |
 |----------|------|
 | [`ELEMENTS.md`](ELEMENTS.md) | Euclid spine, Book I facts |
-| [`progress_tree.yaml`](../domains/collatz/progress_tree.yaml) | Counterexample tree + lens registry |
+| ~~[`progress_tree.yaml`](../domains/collatz/progress_tree.yaml)~~ | **stale import path** (hail-mary layout); tree not migrated |
 | ~~[`tools/collatz.py`](../tools/collatz.py)~~ | **stale import path** (hail-mary layout); see [`../../contribution/code/`](../../contribution/code/) for orbit/sweep computation |
 | [`CollatzFormal/`](../CollatzFormal/) | Future formal certificates |
