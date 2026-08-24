@@ -98,23 +98,26 @@ through it.
 
 ## 5. One concrete probe (small, exact, flagged)
 
-López–Stoll 2009's continued fraction for `−1/Φ(¹c_α)` carries an explicit
-alternating sign structure (their Corollary 2: partial denominators
-`B_{k+1} ∝ (−1)^{k+1}`, numerators powers of two built from the CF gaps
-`q_{k+1} − q_{k−1}`) — corrugation-flavored by construction. The probe:
-evaluate the coefficient sequence at α = log₃2 exactly (integer arithmetic
-on the CF of log₃2 — note that is `[0; 1, 1, 1, 2, 2, 3, 1, 5, 2, 23, …]`,
-the reciprocal shift of the log₂3 prefix certified in `Formal.BeattyKill`)
-and inspect where the 2-adic convergents of `−1/Φ` sit relative to
-ℚ_odd∩positive — i.e., ask whether the "landing site" of the canonical
-eversion is visibly separated from tearing distance, at any prefix depth.
-Outcome either way feeds TARGETS §2: separation visible → new finitary
-handle; no separation at tested depth → beat-(d) neutrality evidence
-accumulates. **Warning before running**: this book quotes Corollary 2's
-shape from a PDF extraction; subscripts may be OCR-garbled (`3p_{k−1}` vs
-`3p_k` class errors). Re-transcribe the formula from the paper itself as
-step zero, and verify the transcription by reproducing one of the paper's
-own worked examples at small depth before trusting any log₃2 output.
+**RAN 2026-08-24 — see `eversion-probe/RESULTS.md`. Short version: the
+Corollary-2 formula was recovered from the rendered PDF after the
+extraction text proved garbled in two places (the A exponent, and a B sign
+that lives in an exponent of 3); the corrected engine reproduces the
+paper's own published A/B lists for Example 7 exactly (13 B-values, 11
+A-values), reproduces the displayed `¹c_α` digits exactly, and then
+evaluates at α = log₃2: CF partial values converge to −1/Φ(¹c_{log₃2})
+with error v₂ 4→10→26→83→148→568 and exact agreement mod 2¹⁰²⁴ from depth
+8. The shadow is a 2-adic unit (odd). First-time-at-slope evaluation;
+proves nothing; hands forward a verified engine for the one object TARGETS
+§2 needs.**
+
+The probe idea, as originally specified: López–Stoll 2009's continued
+fraction for `−1/Φ(¹c_α)` carries an explicit alternating sign structure
+— corrugation-flavored by construction. Evaluate the coefficient sequence
+at α = log₃2 (the reciprocal shift `[0;1,1,1,2,2,3,1,5,2,23,…]` of the
+BeattyKill-certified log₂3 prefix) and inspect where the 2-adic
+convergents of `−1/Φ` sit relative to ℚ_odd∩positive. Outcome either way
+feeds TARGETS §2: separation visible → new finitary handle; no separation
+at tested depth → beat-(d) neutrality evidence accumulates.
 
 ## 6. Scoreboard and kill criteria
 
