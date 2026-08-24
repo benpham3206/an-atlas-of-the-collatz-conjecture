@@ -283,6 +283,21 @@ is a finite certificate; divergence is not.
 | Functional-equation (holomorphic) reformulation | Berg–Meinardus, 1994 | [Semantic Scholar](https://www.semanticscholar.org/paper/d7fe421b03e01d7f6dc0a41e9493f95f6a2784bf) |
 | Holomorphic-dynamics extension to ℂ | Letherman–Schleicher–Wood, 1999 | [Exp. Math. 8](https://doi.org/10.1080/10586458.1999.10504402) |
 
+### Balanced words and parity-word extremality
+
+Added 2026-08-24 as the method base for [`FORCING_QUESTION.md`](FORCING_QUESTION.md)
+formulations T-A..T-D. None of these is evidence for any claim about Collatz
+orbits; verdicts on what transfers live in [`meta/READING.md`](meta/READING.md).
+
+| Result | Source | Link | Last checked |
+|---|---|---|---|
+| Christoffel words are the unique maximizers of the rotation-invariant cycle functional `C_min` at fixed length and fixed density | Fernández and Ibáñez, 2026 | [arXiv:2607.24844](https://arxiv.org/abs/2607.24844) | 2026-08-24 (HTML v1, full read) |
+| Rational high cycles are parametrized by upper Christoffel words; none consist entirely of integers | Knight, Discrete Math. 349 (2026), art. 114812 | no independently verified link; seen via arXiv:2607.24844 ref [15] | 2026-08-24 (secondary) |
+| Aperiodic binary words have factor complexity ≥ n+1; equality defines Sturmian words | Morse and Hedlund, *Symbolic Dynamics* I (1938); *Sturmian Trajectories* II (1940) | print | 2026-08-24 (via survey refs) |
+| Sturmian words are characterized by minimal abelian complexity (constant 2) | Coven and Hedlund, Math. Systems Theory 7 (1973) | print | 2026-08-24 (via survey refs) |
+| Factor-balancedness, linear recurrence, and factor complexity; bounded-partial-quotients scope | 2026 | [arXiv:2602.03746](https://arxiv.org/abs/2602.03746) | 2026-08-24 (abstract + statements) |
+| Letter frequencies in k-balanced sequences; balancedness threshold upper bound | 2025 | [arXiv:2509.05812](https://arxiv.org/abs/2509.05812) | 2026-08-24 (abstract) |
+
 ### Undecidability
 
 | Result | Source | Link |
