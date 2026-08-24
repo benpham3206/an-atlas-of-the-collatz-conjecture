@@ -30,10 +30,15 @@ these results to a resolution is established.
    amplification not entered).
 5. [`TARGETS.md`](TARGETS.md) (~5.9k tok) — ranked targets with odds,
    fallbacks, kill criteria.
-6. If your task is a full attack: [`HAIL_MARY_PROMPT.md`](HAIL_MARY_PROMPT.md)
+6. If your task touches the critical stratum (the `= α` gap):
+   [`FORCING_QUESTION.md`](FORCING_QUESTION.md) (~2.7k tok) — preregistered
+   formulations T-A..T-D of the forcing question, with witnesses and kill
+   criteria. Do not restate them informally mid-swing; amend by dated
+   appendix only.
+7. If your task is a full attack: [`HAIL_MARY_PROMPT.md`](HAIL_MARY_PROMPT.md)
    §2 onward is the self-contained brief. Its four inversions of the CDC
    prompt are deliberate — do not restore them.
-7. As needed: [`COUNTEREXAMPLE_SHAPE.md`](COUNTEREXAMPLE_SHAPE.md),
+8. As needed: [`COUNTEREXAMPLE_SHAPE.md`](COUNTEREXAMPLE_SHAPE.md),
    [`PRIORITY.md`](PRIORITY.md), [`PROVENANCE.md`](PROVENANCE.md).
 
 ## Non-negotiable rules

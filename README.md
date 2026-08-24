@@ -22,6 +22,7 @@ conjecture remains open.
 **Start here for agent handoff:** [`COLLATZ_ONE_PAGE.md`](COLLATZ_ONE_PAGE.md)  
 **Repo frontier (established / blocked / next):** [`STATE.md`](STATE.md)  
 **Ranked attack targets (odds, fallbacks, kill criteria):** [`TARGETS.md`](TARGETS.md)  
+**The forcing question, preregistered (T-A..T-D):** [`FORCING_QUESTION.md`](FORCING_QUESTION.md)  
 **Fresh-agent hail-mary brief:** [`HAIL_MARY_PROMPT.md`](HAIL_MARY_PROMPT.md)  
 **What a counterexample must / cannot look like:** [`COUNTEREXAMPLE_SHAPE.md`](COUNTEREXAMPLE_SHAPE.md)  
 **Agent conduct — read before working:** [`meta/AGENT_CONDUCT.md`](meta/AGENT_CONDUCT.md) — start with §"Hidden insights: the failure classes verification cannot catch"  
