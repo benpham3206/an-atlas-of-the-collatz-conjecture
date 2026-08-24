@@ -233,3 +233,53 @@ residue; López–Stoll 2009 give the canonical critical word's witness as an
 explicit continued fraction — therefore the remaining question is whether
 that one computable expansion denotes a positive integer.* Everything else
 in this book is scaffolding for that sentence.
+
+## Q13. What does it mean to SOLVE it? (the value question)
+
+Three layers, three different prices, commissioned by the follow-up riff:
+*"is solving it a means to share a new way of understanding how to reason
+through deceptively simple problems?"*
+
+1. **The fact is nearly worthless downstream.** No waiting theorem is
+   gated on `∀n ∃k` (contrast RH, which pins prime-counting error terms).
+   A genie offering the bare truth-value, proof-free, would move
+   number theory very little.
+2. **The instrument is the prize.** The difficulty is one object: 2-vs-3
+   prime interference — the no-common-measure wall of Q5. Mathematics has
+   no calculus for two primes interacting inside one integer; p-adics
+   handle one prime, archimedean analysis ignores their individuality. A
+   solution's method would be the first rigorous word in that dead zone,
+   whose sibling territory is large: Mahler's Z-numbers (`(3/2)^n mod 1`,
+   open 1968, same wall, same resonance lattice), digit distributions of
+   powers, the whole log₃2 family. Methods historically outlive their
+   theorems (Four Color → the norms for computer-assisted proof;
+   Poincaré → Ricci flow as general instrument).
+3. **The demonstration is the export.** Collatz is the canonical
+   deceptively-simple specimen: the only famous conjecture where every
+   standard approach is *provably* void rather than merely stalled —
+   Terras saturation kills finite-word arguments, density is vacuous at
+   the surviving α (TARGETS §2), statistics are structurally blind to
+   finite support (Book IX Obs 3), universality is incompatible with the
+   expected truth (Book IX Obs 1). Each death is a theorem. The problem
+   therefore calibrates how far ordinary method reaches — the epistemic
+   analogue of busy beaver for computation — and whatever cracks it is,
+   by construction, a move from outside the current box. That is what
+   makes the crack worth transmitting.
+
+Two closing observations.
+
+**Solving now entails sharing.** The norm shift is complete as of the
+2026 zeta result: a resolution that is not independently checkable does
+not count as a resolution. Machine-checkable receipts, visible axiom
+bases, named validators, replayable certificates — these are no longer
+packaging; they are part of what the word "solution" denotes. Collatz
+will be solved in public or not at all.
+
+**The reflexive claim.** This repository is already the artifact layer 3
+describes: prior-art before building, kill criteria before builds, exact
+receipts, provenance vocabulary, failed routes kept as assets, strategy
+quarantined from evidence, sessions required to leave transferable
+lessons. If the conjecture falls through this corpus, the method is the
+export; if it never falls, the method still exports — to the thousands of
+other deceptively simple problems. **The conjecture is the excuse; the
+discipline is the product.**
