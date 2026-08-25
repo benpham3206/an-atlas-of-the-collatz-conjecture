@@ -93,7 +93,7 @@ not eventually periodic and \(2^k>2H_N\), then \(p_q(k)\ge N+1\).*
 *Proof.* Consider the \(N+1\) length-\(k\) factors beginning at \(0,1,\dots,N\). If two of
 them coincide, Lemma 1 gives \(2^k\mid y_i-y_j\); but \(|y_i-y_j|\le 2H_N<2^k\), so
 \(y_i=y_j\), hence \(x_i=x_j\) with \(i<j\). By determinism the orbit is periodic from
-step \(i\) on, so \(q\) is eventually periodic — contradiction. Hence the \(N+1\) factors
+step \(i\) on, so \(q\) is eventually periodic: contradiction. Hence the \(N+1\) factors
 are pairwise distinct. \(\square\)
 
 Lemmas 1 and 2 are the easy half: pigeonhole plus a unit. The content of the corollary
@@ -104,7 +104,7 @@ is the *rate*, and it comes from the one nontrivial estimate:
 |y_{j+1}|+d\ \le\ \tfrac32\bigl(|y_j|+d\bigr).
 \]
 (If \(q_j=0\): \(|y_j|/2+d\le \tfrac32(|y_j|+d)\). If \(q_j=1\):
-\(|y_{j+1}|+d\le (3|y_j|+d)/2+d=\tfrac32(|y_j|+d)\), with equality — the all-ones case.)
+\(|y_{j+1}|+d\le (3|y_j|+d)/2+d=\tfrac32(|y_j|+d)\), with equality (the all-ones case).)
 Hence \(|y_N|+d\le(3/2)^N(|a|+d)\), and since the right side increases in \(N\),
 
 \[
@@ -124,7 +124,7 @@ That is the entire proof. Note what it does **not** use: no Green/telescoped exp
 
 **Immediate consequence (Corollary 5).** A Sturmian word has \(p_q(k)=k+1\), so
 \(\limsup p_q(k)/k=1<\kappa\). Hence **no Sturmian word is the Terras parity transcript
-of any element of \(\mathbb Q_{\mathrm{odd}}\)** — in particular of any positive integer.
+of any element of \(\mathbb Q_{\mathrm{odd}}\)**, in particular of any positive integer.
 See §4 for what part of this is new.
 
 **A refinement (Corollary 7).** If in addition every length-\(\ell\) factor of \(q\)
@@ -132,7 +132,7 @@ carries at most \(\beta\ell+C_0\) ones for some \(\beta>\alpha:=\log_3 2\), then
 growth bound (2.2) improves to \(H_N\le \mathrm{poly}(N)\cdot 2^{gN}\) with
 \(g=\beta\log_2 3-1>0\), and the same argument gives
 \(\limsup p_q(k)/k\ \ge\ 1/g=\alpha/(\beta-\alpha)\). Setting \(\beta=1\) recovers
-Corollary 4. **Status (1 August 2026): proved** — full write-up and exact
+Corollary 4. **Status (1 August 2026): proved.** Full write-up and exact
 verifier in
 [`contribution/packets/2026-08-01-corollary-7-proof/`](contribution/packets/2026-08-01-corollary-7-proof/).
 
@@ -140,9 +140,9 @@ verifier in
 
 ## 3. Why this is not the drift wall
 
-This is the crux. Everything previously known in this direction constrains a *frequency*;
+Everything previously known in this direction constrains a *frequency*;
 Corollary 4 constrains a *complexity*. The two are different objects, obtained by
-different mechanisms, and — decisively — they fail in different places.
+different mechanisms, and they fail in different places.
 
 **The frequency instruments.** Write \(s_L=\sum_{t<L}q_t\) and \(\alpha=\log_3 2=0.63092975\ldots\).
 The known results are all of the form "a constraint on \(\liminf s_L/L\) forbids
@@ -155,7 +155,7 @@ The known results are all of the form "a constraint on \(\liminf s_L/L\) forbids
 | López–Stoll 2021, Thm 1 | aperiodic \(q\) with \(\liminf s_L/L>\alpha\) \(\Rightarrow\Phi(q)\notin\mathbb Q_{\mathrm{odd}}\) | growth of \(3^{s_L}/2^L\) |
 
 All three read only the multiplier \(M(0,L)=3^{s_L}/2^L=3^{\,s_L-\alpha L}\). That is a
-function of the **abelianization** of the prefix — a one-dimensional statistic, and the
+function of the **abelianization** of the prefix: a one-dimensional statistic, and the
 coarsest nontrivial one available on a binary word.
 
 **Why they are jointly exhaustive, and jointly vacuous at one point.** Combining the
@@ -168,12 +168,12 @@ divergent positive orbit must satisfy
 
 At that value \(3^{s_L-\alpha L}\) is subexponential in both directions and every
 argument of the table above returns no information. The frequency instrument is
-*exhausted by construction*: it has been pushed to both sides of its own threshold, and
+vacuous at that threshold: it has been pushed to both sides of its own cutoff, and
 the surviving case is the single critical value where it says nothing.
 
 **The mechanism of Corollary 4 is different, and density-free.** It uses two inputs:
 
-1. **Lemma 1**, which depends on \(3^s\) being a 2-adic *unit* — the exponent \(s\), i.e.
+1. **Lemma 1**, which depends on \(3^s\) being a 2-adic *unit*: the exponent \(s\), i.e.
    the number of ones, cancels identically. Nothing about density can enter here.
 2. **The growth bound (2.2)**, which is the *worst case over all words*: \(3/2\) is the
    per-step multiplier of the all-ones word. It therefore holds for every \(q\)
@@ -187,14 +187,14 @@ so the density-free case \(\beta=1\) is the weakest and hence the universally ad
 one. At the critical density, where excursions above \(\alpha L\) are unbounded, \(\beta=1\)
 is the only admissible cap, and Corollary 4 is what remains.
 
-**On "strictly more information" — a correction.** The repository's internal notes say
+**On "strictly more information" (a correction).** The repository's internal notes say
 factor complexity is "strictly more information" than letter frequency. That is not
 right as stated, and a referee will catch it. The accurate statement is that the two
 statistics are **logically independent**: for every irrational \(\theta\in(0,1)\) there is
 a Sturmian word of density \(\theta\) with \(p_q(k)=k+1\), so no frequency hypothesis
 implies any complexity bound; and \(p_q\) alone does not determine \(\liminf s_L/L\).
-(The full factor *language* does constrain achievable densities — that is Corollary 7's
-hypothesis — but the complexity *function* does not.) The correct claim, and the only one
+(The full factor *language* does constrain achievable densities: that is Corollary 7's
+hypothesis, but the complexity *function* does not.) The correct claim, and the only one
 needed, is: **Corollary 4 is not a consequence of any frequency result, and it is
 non-vacuous at \(\liminf s_L/L=\alpha\), where all frequency results are vacuous.**
 
@@ -213,14 +213,14 @@ out to be prior art.
 
 - **The Terras bijection and the conjugacy.** R. Terras, *A stopping time problem on the
   positive integers*, Acta Arith. 30 (1976). D. J. Bernstein and J. C. Lagarias,
-  *The 3x+1 conjugacy map*, Canad. J. Math. 48 (1996) — source of the periodicity
+  *The 3x+1 conjugacy map*, Canad. J. Math. 48 (1996): source of the periodicity
   conjecture (\(\Phi\) maps aperiodic words to irrational states), which is the framing
   conjecture for everything in this note.
 - **The drift wall is prior art.** \(\liminf s_L/L\ge\alpha\) for a divergent orbit is
   Lagarias's Relation 2.31, and Monks–Yazinski, *The autoconjugacy of the 3x+1 function*,
   Thm 2.7(b), prove it for divergent **rationals**, which is strictly more general. The
-  eliminations that follow from it — Thue–Morse, period-doubling, Rudin–Shapiro,
-  paperfolding, Champernowne, all Borel-normal words — are therefore also not new.
+  eliminations that follow from it (Thue–Morse, period-doubling, Rudin–Shapiro,
+  paperfolding, Champernowne, all Borel-normal words) are therefore also not new.
 - **The supercritical side is prior art.** J. López and P. Stoll, *The 3x+1 periodicity
   conjecture in \(\mathbb R\)*, [arXiv:2101.12747](https://arxiv.org/abs/2101.12747) (2021),
   Thm 1. Their abstract also states the consequence that a rational 2-adic integer with a
@@ -254,7 +254,7 @@ out to be prior art.
 **Measured, not proved.** The application of Corollary 4/7 to a 126-word sweep of
 primitive uniform morphisms closed 116, of which the 109-word subset matching an earlier
 enumeration gave 99. Those numbers are exact-integer computations with a deterministic
-certificate — but the *conclusion* for all of them is subsumed by López–Stoll 2021, since
+certificate, but the *conclusion* for all of them is subsumed by López–Stoll 2021, since
 every word in the sweep has rational density \(\rho>\alpha\). What survives there is the
 machinery, not the result.
 
@@ -263,7 +263,7 @@ machinery, not the result.
 ## 5. The exact questions for the referee
 
 1. **Is Corollary 4 known?** Is there a published lower bound on the factor complexity of
-   parity words of rational states of the \(3x+1\) conjugacy — in the Bernstein–Lagarias
+   parity words of rational states of the \(3x+1\) conjugacy, in the Bernstein–Lagarias
    line, in López and Stoll's own reference lists, or in the base-\(3/2\) representation
    literature? A negative search covering López–Stoll (2009, 2021), Bernstein–Lagarias
    (1996), Monks–Yazinski, and Lagarias's overview and both annotated bibliographies
@@ -274,7 +274,7 @@ machinery, not the result.
    complexity lower bound." This looks like the standard argument used to bound complexity
    of automatic/\(b\)-expansion sequences and in the transcendence literature (Adamczewski–Bugeaud
    style complexity-vs-approximation arguments). Is it the same argument in different
-   clothing? If so, does the existing form already give the constant?
+   form? If so, does the existing form already give the constant?
 
 3. **Is the constant recognizable?** \(\kappa=1/\log_2(3/2)=1/(\log_2 3-1)=\alpha/(1-\alpha)=1.7095112913\ldots\).
    Does this number appear anywhere in the \(3x+1\) or symbolic-dynamics literature?
@@ -303,9 +303,8 @@ Corollary 7 is proved in `contribution/packets/2026-08-01-corollary-7-proof/`;
 What is **measured**: the sweep numbers in §4, exact-integer with certificates.
 What is **asserted**: that Corollary 4 is new, and that it is the only non-vacuous
 instrument at the critical density. The second assertion is only as strong as the claim
-that all prior instruments are frequency-based — which §3 argues but does not exhaust.
+that all prior instruments are frequency-based, which §3 argues but does not exhaust.
 
-The result is a small, clean, possibly-known lemma. Its interest is entirely positional:
-after López–Stoll 2021, the remaining case is a single critical density at which every
-frequency argument is vacuous, and this is the one instrument that still says something
-there.
+The result is a small, possibly-known lemma. After López–Stoll 2021, the remaining
+case is a single critical density at which every frequency argument is vacuous, and
+this is the one instrument that still says something there.

@@ -16,7 +16,7 @@ Use these terms exactly. Anything else is not a verification claim.
 | Term | Means |
 |---|---|
 | `exact` | every acceptance decision is integer or `Fraction` arithmetic; no float on the certificate path |
-| `independent re-implementation` | a second computation of the same quantity sharing only input bits with the first — a different algorithm, not a re-run |
+| `independent re-implementation` | a second computation of the same quantity sharing only input bits with the first: a different algorithm, not a re-run |
 | `second model` | a different model family re-derived the formula or audited the packet |
 | `machine-checked` | Lean 4 build with `#print axioms`; `sorryAx` absent from the build log |
 | `measurement` | float64 output; never a premise for any later claim |
@@ -69,18 +69,18 @@ show its corrections.
    uniform morphisms of length ℓ ≤ 4 on two letters and calls the whole sweep
    2-automatic. For ℓ = 3 those fixed points are 3-automatic, and by Cobham's
    1969 theorem not 2-automatic unless eventually periodic. The *exclusions*
-   are unaffected — Corollaries 4 and 7 need aperiodicity, `Φ(q) ∈ ℚ_odd` and a
-   complexity bound, never automaticity — but the class label needs repair in
+   are unaffected (Corollaries 4 and 7 need aperiodicity, `Φ(q) ∈ ℚ_odd` and a
+   complexity bound, never automaticity), but the class label needs repair in
    that packet and in the headline phrase "99 of 109 supercritical 2-automatic
    survivors".
 2. **ΔAIC was reported as model-selection evidence.** `ΔAIC = N·ln(SSR ratio)`
-   identically, so the number was the residual ratio in a likelihood costume,
+   identically, so the number was the residual ratio written as a likelihood,
    over 16 highly correlated points from a deterministic computation with no
    sampling noise. `STATE.md` now reports the SSR ratio and the caveat.
    Corrected this commit.
-3. **`STATE.md` dates drifted** — it was headed 2026-07-23 while carrying
+3. **`STATE.md` dates drifted**: it was headed 2026-07-23 while carrying
    2026-07-24 results.
-4. **Priority search run 2026-07-25 — two headline results retired.** See
+4. **Priority search run 2026-07-25: two headline results retired.** See
    [`PRIORITY.md`](PRIORITY.md). The supercritical exclusion is subsumed by
    López–Stoll 2021; the contraction-onset bound is a refresh of Terras 1976 /
    Garner 1981. The factor-complexity lower bound (κ = 1.7095…) is the one
@@ -106,11 +106,11 @@ show its corrections.
 
 A packet is not complete until it appears in this table with a named
 independent check. "Ran the verifier twice" is not a check. If no independent
-check exists, write `none` — an honest gap is auditable, an implied check is
+check exists, write `none`. A named gap is auditable; an implied check is
 not.
 
 
-## 2026-07-25 (afternoon) — dimension, referee note, instrument hunt
+## 2026-07-25 (afternoon): dimension, referee note, instrument hunt
 
 | Artifact | Direction | Executed by | Independent check |
 |---|---|---|---|
@@ -122,9 +122,9 @@ not.
 Corrections made to previously committed work: the "strictly more information"
 claim (false, in `PRIORITY.md` and `COLLATZ_ONE_PAGE.md`) and the unproved
 status of Corollary 7 (flagged in the landmark memo on that day; **proved
-2026-08-01** — see below).
+2026-08-01**; see below).
 
-## 2026-08-01 — Corollary 7 proof
+## 2026-08-01: Corollary 7 proof
 
 | Artifact | Direction | Executed by | Independent check |
 |---|---|---|---|
@@ -134,7 +134,7 @@ Closes the 2026-07-25 proof gap. Does **not** restore novelty of the
 supercritical-automatic-closure kills (still subsumed by López–Stoll 2021).
 Does **not** prove or disprove Collatz.
 
-## 2026-08-01 — chain exponent law
+## 2026-08-01: chain exponent law
 
 | Artifact | Direction | Executed by | Independent check |
 |---|---|---|---|
@@ -146,20 +146,20 @@ closed chain recursion (odometer with Δk ∈ {1,2}). Records chain closure
 and a = 1 dominance as theorem candidates. Does **not** prove or disprove
 Collatz.
 
-## 2026-08-01 — formal expansion + odometer dominance (measurement)
+## 2026-08-01: formal expansion + odometer dominance (measurement)
 
 | Artifact | Direction | Executed by | Independent check |
 |---|---|---|---|
-| `formal/Formal/{ChainClosure,BeattyKill,ContractionOnset,CycleExclusion}.lean` | Ben Pham | Kimi (Moonshot AI) subagents; salvage/close by Grok Build | `lake build` green (v4.31.0); `#print axioms` on public theorems — classical triple only, **no `sorryAx`**; scopes: cycle kernel m ≤ 4; contraction onset numeric h ≤ 10⁶ table remains Python; odometer open as documented `Prop` in ChainClosure |
+| `formal/Formal/{ChainClosure,BeattyKill,ContractionOnset,CycleExclusion}.lean` | Ben Pham | Kimi (Moonshot AI) subagents; salvage/close by Grok Build | `lake build` green (v4.31.0); `#print axioms` on public theorems: classical triple only, **no `sorryAx`**; scopes: cycle kernel m ≤ 4; contraction onset numeric h ≤ 10⁶ table remains Python; odometer open as documented `Prop` in ChainClosure |
 | `packets/2026-08-01-odometer-dominance/` | Ben Pham | Kimi (Moonshot AI) | slim-v1 certificate: 1000 layers, kill criteria unfired; cert k(n) match n=6..21; structural tests `python3 test_odometer_dominance.py` (19/19, no mpmath required); live mpmath recompute optional |
 
 Formal modules machine-check integer content of named packet theorems; they
 do **not** re-prove external computational bounds (m ≤ 20 cycles, h ≤ 10⁶
-M(h) max, Bařina 2^71). Odometer packet is **measurement only** — no new
+M(h) max, Bařina 2^71). Odometer packet is **measurement only**: no new
 theorem. Does **not** prove or disprove Collatz.
 
 
-## 2026-08-23 — Theorem A formalization + verifier hardening + meta/AI_ADVANCES
+## 2026-08-23: Theorem A formalization + verifier hardening + meta/AI_ADVANCES
 
 | Artifact | Direction | Executed by | Independent check |
 |---|---|---|---|
@@ -169,7 +169,7 @@ theorem. Does **not** prove or disprove Collatz.
 
 Does **not** prove or disprove Collatz.
 
-## 2026-08-23 — critical-sturmian-shadow packet
+## 2026-08-23: critical-sturmian-shadow packet
 
 | Artifact | Direction | Executed by | Independent check |
 |---|---|---|---|

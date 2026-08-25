@@ -1,6 +1,6 @@
 # Collatz rational shadows: an exact two-metric barrier
 
-> ## ⚠ KILLED (25 July 2026) — do not promote, do not build on
+> ## ⚠ KILLED (25 July 2026): do not promote, do not build on
 >
 > Reviewed against the collapsed gap (`liminf s_L/L = α` exactly) and killed.
 > Three failure points, in order of severity:
@@ -32,7 +32,7 @@
 >
 > **Retained** as a correct note on the affine identity, and equation (4) as an
 > exact oracle. It would become interesting only if someone proved a divergent
-> orbit must meet infinitely many contractive convergent-aligned prefixes — and
+> orbit must meet infinitely many contractive convergent-aligned prefixes, and
 > that theorem, not this packet, would be the result.
 >
 > Distinct from the real-convergence boundary observation in `MOTIVATION.md`

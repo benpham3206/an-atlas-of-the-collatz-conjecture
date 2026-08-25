@@ -1,6 +1,6 @@
 # Strategy under a rising capability curve
 
-**Date.** 2026-08-24. **Status.** meta/ — strategy research, explicitly not
+**Date.** 2026-08-24. **Status.** meta/: strategy research, explicitly not
 evidence; may never be cited by a contribution/ packet. Author: session
 agent (ox-alpha) at Ben's direction; decision on any swing stays with Ben.
 
@@ -27,8 +27,8 @@ Roughly quarterly, each class crossing the prior quarter's frontier.
    infinite family with a novel invariant.
 2. **Existing, well-developed theory suffices**: Birkhoff/Furstenberg
    (Erdős #281), BJF-1983 flow ideas (CDC), classical sieve tools. Bloom's
-   verdict on CDC — "only existing, well-developed theory, plus a lot of
-   patience and belief" — generalizes.
+   verdict on CDC ("only existing, well-developed theory, plus a lot of
+   patience and belief") generalizes.
 3. **Verification is cheaper than generation**, and getting relatively
    cheaper: 3-page proofs readable publicly in days; Lean formalizations
    following in weeks; Aristotle-style auto-repair closing gap-to-checked.
@@ -40,10 +40,9 @@ Roughly quarterly, each class crossing the prior quarter's frontier.
 
 - The **dominated-work minefield and the closed strata** (`> α` by López–Stoll
   2021; `< α` by Monks–Yazinski/drift wall; automatic, Sturmian, Fibonacci…
-  by this repo) are exactly "well-developed theory + patience" territory —
-  i.e., territory machines are *already* competent in and will colonize
-  completely. Expect no glory there; keep it machine-maintained (tests,
-  verifiers) rather than hand-polished.
+  by this repo) are exactly "well-developed theory + patience" territory:
+  territory machines are *already* competent in. Keep it machine-maintained
+  (tests, verifiers) rather than hand-polished.
 - The **surviving critical stratum** (liminf density = α exactly) needs the
   forcing question answered: *what forces a critical-divergent transcript
   toward balance?* Audit of arXiv:2607.24844 (2026-07-24) explains why this
@@ -51,9 +50,9 @@ Roughly quarterly, each class crossing the prior quarter's frontier.
   requires a **finite word with hard exact density** (that is what makes
   fixed-length/fixed-ones a discrete optimization problem at all), and
   divergence supplies neither. No optimization ⇒ no maximizer ⇒ no forcing.
-  Making it travel needs a finitary reduction — "long divergence forces long
-  near-balanced windows" — which is the missing theorem wearing another
-  coat. This is the **data-scarce analogy zone** where current models score
+  Making it travel needs a finitary reduction ("long divergence forces long
+  near-balanced windows"), which is the missing theorem in another
+  form. This is the **data-scarce analogy zone** where current models score
   ~25% and where Tao locates the remaining human edge.
 - **Independence risk** (GEB Ch. XIII, Π₂): Collatz may not be settled by
   any consistency-preserving theory we can write down. If so, NO amount of
@@ -69,7 +68,7 @@ bottleneck, hence the value.** The repo's two currencies are already right:
   is a permanent floor; its production cost falls every quarter, so
   architecture now, bulk later.
 - Exact gap statements with quantifiers, witnesses, kill criteria: these
-  are **drop-in targets** — the interface at which any future model tier
+  are **drop-in targets**: the interface at which any future model tier
   can be pointed at a piece of the problem standalone. The count and
   sharpness of these is what Ben actually controls.
 
@@ -77,9 +76,9 @@ bottleneck, hence the value.** The repo's two currencies are already right:
 
 | # | Move | Cost | Why now |
 |---|---|---|---|
-| 1 | READING.md + TRANSFER_AUDITS entries: arXiv:2607.24844 (verdict above) and Knight 2026 (Discrete Math 349, rational high cycles = upper Christoffel, none integral — complementary, same direction) | ~1 h | closes the loop this session opened; prevents re-derivation |
-| 2 | Write `TARGETS`-grade file for the forcing question: 3–4 candidate formulations of "divergence forces near-balance," each with domain, quantifiers, accepted witness, kill criteria — so the swing is preregistered before any model runs it | ~½ day | converts the riff into a standing asset; preregistration is what makes the later swing honest |
-| 3 | Continue Lean expansion along the blueprint (Terras-affine algebra first — reused by every branch) | ongoing | rides the falling-cost curve; each module compounds |
+| 1 | READING.md + TRANSFER_AUDITS entries: arXiv:2607.24844 (verdict above) and Knight 2026 (Discrete Math 349, rational high cycles = upper Christoffel, none integral; complementary, same direction) | ~1 h | closes the loop this session opened; prevents re-derivation |
+| 2 | Write `TARGETS`-grade file for the forcing question: 3–4 candidate formulations of "divergence forces near-balance," each with domain, quantifiers, accepted witness, kill criteria, so the swing is preregistered before any model runs it | ~½ day | converts the riff into a standing asset; preregistration is what makes the later swing checkable |
+| 3 | Continue Lean expansion along the blueprint (Terras-affine algebra first, reused by every branch) | ongoing | rides the falling-cost curve; each module compounds |
 | 4 | Capability-watch line in the Sunday briefing: did a CDC-class event land adjacent to symbolic dynamics / additive combinatorics? | free | sets the trigger below |
 | 5 | **The swing itself: HOLD until preregistered (move 2 done) AND triggered** (either a capability event per move 4, or a fresh session with a ≥ CDC-class harness runs the bounded portfolio) | deferred | the naive swing dies at the same simplicity wall as everything else; unpreregistered swings are how sessions fail |
 
@@ -88,14 +87,14 @@ bottleneck, hence the value.** The repo's two currencies are already right:
 - **P1.** If the quarterly cadence holds, by 2027-01 a frontier agent given
   ONLY the move-2 target file resolves or refutes at least one formulation
   of the forcing question at contribution grade. *Test:* run it. If it
-  cannot, the formulations are wrong, not (only) the model — revise them.
+  cannot, the formulations are wrong, not (only) the model. Revise them.
 - **P2.** Lean formalization cost per page keeps dropping ≥2×/quarter;
-  therefore do NOT front-load heroic formalization — build statement
+  therefore do NOT front-load heroic formalization. Build statement
   libraries and let cheap future labor fill proofs.
 - **Kill criterion for the holding pattern:** a published CDC-class result
   whose method touches ℤ₂ dynamics, balanced words, or rotation codes ⇒
   promote move 5 to next-session priority immediately.
-- **Kill criterion for the whole program:** none needed — the atlas
+- **Kill criterion for the whole program:** none needed. The atlas
   produces ranked outcomes (HAIL_MARY §6) under every branch, including
   independence; that is the point of owning the obstruction map.
 

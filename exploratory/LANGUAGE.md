@@ -1,4 +1,4 @@
-# Book VIII — Collatz as Language
+# Book VIII: Collatz as Language
 
 > Pure language standpoint: symbols, grammar, meaning.  
 > No physics metaphors required. Builds on [`ELEMENTS.md`](ELEMENTS.md).
@@ -26,9 +26,9 @@ That is a **pure language** problem: vocabulary, syntax, semantics, and the gap 
 
 ---
 
-## Book VIII — Definitions (vocabulary)
+## Book VIII: Definitions (vocabulary)
 
-**Definition L1 (Alphabet — parity).**  
+**Definition L1 (Alphabet: parity).**  
 Two letters:
 
 ```text
@@ -42,7 +42,7 @@ Example word for `n = 27`:
 O E O O E O E E E O E O E ...  (until 1)
 ```
 
-**Definition L2 (Alphabet — halving count).**  
+**Definition L2 (Alphabet: halving count).**  
 After each odd step, count how many times you can halve: `k = 1, 2, 3, ...`
 
 Letters are **positive integers** `k_i`. Example:
@@ -51,7 +51,7 @@ Letters are **positive integers** `k_i`. Example:
 (3, 1, 4, 2, ...)   -- "after odd step i, halve k_i times"
 ```
 
-This is the **odd-only / Syracuse dialect**. Shorter words, same story.
+This is the **odd-only / Syracuse dialect**. Shorter words; same orbits.
 
 **Definition L3 (Word).**  
 A finite or infinite sequence of letters.
@@ -65,11 +65,11 @@ A word `w` that is **grammatically constructible** in the symbolic system but ha
 *Plain example:* repeating `k = 1` forever speaks to the 2-adic ghost `...111` (value −1), not to any positive `n`.
 
 **Definition L6 (Dialect danger).**  
-A **dangerous dialect** is a family of words where halvings are too scarce relative to odd steps — the text tries to avoid shrinking.
+A **dangerous dialect** is a family of words whose halving counts are too small relative to odd steps, so the associated affine maps are expansive on average.
 
 ---
 
-## Book VIII — Grammar (syntax)
+## Book VIII: Grammar (syntax)
 
 **Production rule (odd-only).**  
 If current odd number is `n`, the next letter is `k = v₂(3n+1)` (the halving count), then the next odd number is determined.
@@ -86,7 +86,7 @@ SYNTAX_TREE
 │   └── ✅ Every positive odd orbit produces a unique k-word
 │
 ├── All k-words are speakable by positive integers?
-│   └── ❌ No — many k-words are 2-adic ghosts only
+│   └── ❌ No: many k-words are 2-adic ghosts only
 │
 └── Grammar independent of meaning?
     └── ⚠️ Syntax allows words semantics rejects
@@ -105,7 +105,7 @@ That is **context-sensitive grammar**: the word fixes who can say it.
 
 ---
 
-## Book VIII — Semantics (meaning)
+## Book VIII: Semantics (meaning)
 
 **Semantic universe S₊:** positive integers.  
 **Semantic universe S₂:** 2-adic integers (ghost world).  
@@ -118,11 +118,11 @@ SEMANTICS_MAP
 │   └── ✅ Every k-word has a 2-adic speaker (often unique)
 │
 ├── Syntax → positive meaning
-│   └── ⏳ Open — Collatz claims every *positive* orbit's word is finite and ends at 1
+│   └── ⏳ Open: Collatz claims every *positive* orbit's word is finite and ends at 1
 │
 ├── Ghost separation
 │   └── ✅ Periodic dangerous words → ghosts or cycles (not positive divergence)
-│       🔍 Aperiodic — deferred
+│       🔍 Aperiodic: deferred
 │
 └── Collatz conjecture (language form)
     └── Every word spoken by n ∈ S₊ is finite and terminates at symbol 1
@@ -141,7 +141,7 @@ Prove `L₊ ⊆ L₁`.
 
 ---
 
-## Book VIII — Pragmatics (what proofs actually do)
+## Book VIII: Pragmatics (what proofs actually do)
 
 Mathematicians do not argue about numbers directly. They argue about **sentences**:
 
@@ -159,7 +159,7 @@ Your Elements approach **is** the pure language approach done right.
 
 ---
 
-## Progress tree — language standpoint
+## Progress tree: language standpoint
 
 ```text
 COLLATZ_AS_LANGUAGE
@@ -167,24 +167,24 @@ COLLATZ_AS_LANGUAGE
 ├── 1. Vocabulary fixed (E/O and k-letters)
 │   └── ✅ Done
 │
-├── 2. Syntax — which words are mechanically generatable?
+├── 2. Syntax: which words are mechanically generatable?
 │   └── ✅ Deterministic grammar from any starting symbol sequence
 │       (given prefix, at most one positive speaker mod 2^a)
 │
-├── 3. Semantics — positive vs ghost speakers
+├── 3. Semantics: positive vs ghost speakers
 │   └── ⏳ Main gap
 │       │
 │       ├── Periodic words
-│       │   └── ✅ Classified — positive cycle or 2-adic ghost
+│       │   └── ✅ Classified: positive cycle or 2-adic ghost
 │       │
 │       ├── Finite words + descent certificates
 │       │   └── 🔍 Residue classes where word w forces shrink
 │       │
 │       └── Infinite words
-│           └── ⏳ Collatz — must show no positive speaker stays infinite non-descending
+│           └── ⏳ Collatz: must show no positive speaker stays infinite non-descending
 │
-├── 4. Pragmatics — certificates as verifiable utterances
-│   └── 🔍 Babel engine — finite sentences that imply global claims
+├── 4. Pragmatics: certificates as verifiable utterances
+│   └── 🔍 Babel engine: finite sentences that imply global claims
 │
 └── 5. Statistics of texts (Tao)
     └── ✅ Almost all speakers write words that get very small
@@ -198,13 +198,13 @@ COLLATZ_AS_LANGUAGE
 | Old lens | Pure language translation |
 |----------|---------------------------|
 | Dynamical system | **Automaton** reading its own tape |
-| Lyapunov energy | **Potential function on prefixes** — a scoring of partial words |
+| Lyapunov energy | **Potential function on prefixes**: a scoring of partial words |
 | Transfer operator | **Transition grammar** on residue states mod M |
-| Inverse tree | **Parsing** backward — what prefixes could generate this sentence? |
+| Inverse tree | **Parsing** backward: what prefixes could generate this sentence? |
 | Tao exceptional set | **Rare long texts** that never use small-vocabulary |
 | Materials / microstructure | **Accent** = residue class mod 2^a (optional metaphor) |
-| Ramanujan series | **Generating grammar** — counting speakers by size |
-| Chaos | **Sensitive syntax** — tiny change in speaker, wildly different text |
+| Ramanujan series | **Generating grammar**: counting speakers by size |
+| Chaos | **Sensitive syntax**: tiny change in speaker, wildly different text |
 
 If a lens cannot be stated as **grammar + semantics**, it is not yet pure language.
 
@@ -212,7 +212,7 @@ If a lens cannot be stated as **grammar + semantics**, it is not yet pure langua
 
 ## Three language attacks (concrete, no W-focus)
 
-### Attack A — Finite grammar cover
+### Attack A: Finite grammar cover
 
 **Goal sentence:**  
 *"Every odd residue mod 2^a speaks only words from dialect D, and every word in D forces descent."*
@@ -227,15 +227,15 @@ FINITE_COVER_ATTACK
 │   └── ✅ even; odd≡1 mod 4; odd≡3 mod 16; ...
 │
 ├── Cover all odd residues mod 2^a
-│   └── 🔍 Babel target — finite certificate list
+│   └── 🔍 Babel target: finite certificate list
 │
 └── If cover exists for some a
-    └── ✅ Proves huge partial theorem — not full Collatz yet
+    └── ✅ Proves huge partial theorem: not full Collatz yet
 ```
 
-*Engineer read:* **PLC cycle scan** — prove every state in a finite state chart hits STOP.
+*Engineer read:* **PLC cycle scan**: prove every state in a finite state chart hits STOP.
 
-### Attack B — Parser density (Tao bridge in language)
+### Attack B: Parser density (Tao bridge in language)
 
 **Goal sentence:**  
 *"If a nonempty dialect of bad infinite texts exists above C, the set of speakers has positive log-density."*
@@ -261,9 +261,9 @@ PARSER_DENSITY_ATTACK
         ⇒ no speakers ⇒ no bad texts above C
 ```
 
-*Engineer read:* If error messages exist, **log files must contain enough lines** — contradicts "almost no logs."
+*Engineer read:* If error messages exist, **log files must contain enough lines**. That contradicts "almost no logs."
 
-### Attack C — Ghost grammar (syntax without positive semantics)
+### Attack C: Ghost grammar (syntax without positive semantics)
 
 **Goal sentence:**  
 *"Every infinite low-halving word is either a ghost or eventually high-halving."*
@@ -272,13 +272,13 @@ PARSER_DENSITY_ATTACK
 GHOST_GRAMMAR_ATTACK
 │
 ├── Periodic infinite words
-│   └── ✅ Positive cycle iff 2^K > 3^s and divisibility — else ghost
+│   └── ✅ Positive cycle iff 2^K > 3^s and divisibility; else ghost
 │
 ├── Eventually periodic
 │   └── ✅ Closed in dangerous-block framework
 │
 ├── Nonperiodic infinite
-│   └── ⏳ Deferred — W dialect lives here
+│   └── ⏳ Deferred: W dialect lives here
 │
 └── Role in full proof
     └── Eliminate ghosts ⇒ only positive speakers remain ⇒ check finite cover
@@ -311,7 +311,7 @@ Do not use physics or materials unless translated to grammar first.
 
 ## Is this “homomorphic” with your earlier program?
 
-**Yes — strongly.**
+**Yes: strongly.**
 
 Your ChatGPT prompt is already language-native:
 
@@ -327,13 +327,13 @@ The shift is **priority**: metaphors are optional translations; **words and spea
 
 ## Suggested reading order (language path)
 
-1. This file — vocabulary, grammar, semantics  
-2. [`ELEMENTS.md`](ELEMENTS.md) Book 0 — same ideas, Euclid packaging  
-3. [`LENSES.md`](LENSES.md) — translate any lens back to language before trusting it  
+1. This file: vocabulary, grammar, semantics  
+2. [`ELEMENTS.md`](ELEMENTS.md) Book 0: same ideas, Euclid packaging  
+3. [`LENSES.md`](LENSES.md): translate any lens back to language before trusting it  
 4. One session: **Attack A** (finite cover) or **Attack B** (parser density)
 
 ---
 
 ## One paragraph for a non-mathematician
 
-Collatz is a machine that **prints a sequence of symbols** as it runs on a number. The question is whether **every starting number prints a sequence that eventually only says “1.”** Some symbol sequences look valid on paper but **no positive number produces them** — like a sentence with correct grammar and no real speaker. Proof = show every **real speaker** either finishes at 1, or show a **finite checklist of grammar rules** forces every number to shrink. Tao proved **almost all speakers** print very small numbers at some point; we still need **every speaker**, or a proof that bad speakers cannot exist.
+Collatz is a machine that **prints a sequence of symbols** as it runs on a number. The question is whether **every starting number prints a sequence that eventually only says “1.”** Some symbol sequences look valid on paper but **no positive number produces them** (correct grammar, no real speaker). Proof = show every **real speaker** either finishes at 1, or show a **finite checklist of grammar rules** forces every number to shrink. Tao proved **almost all speakers** print very small numbers at some point; we still need **every speaker**, or a proof that bad speakers cannot exist.

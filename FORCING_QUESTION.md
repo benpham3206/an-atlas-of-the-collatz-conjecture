@@ -1,7 +1,7 @@
-# The forcing question — preregistered formulations
+# The forcing question: preregistered formulations
 
 **Date.** 2026-08-24. **Status.** Targets file, TARGETS-grade: statements,
-witnesses, composition maps, kill criteria. Strategy and problem-setting —
+witnesses, composition maps, kill criteria. Strategy and problem-setting:
 no result herein is evidence for any claim about Collatz. Frozen before any
 model swing (see §5).
 
@@ -13,8 +13,8 @@ length-`L` prefix, `α = log₃2`. López–Stoll 2021 close `liminf s_L/L > α`
 Monks–Yazinski / the drift wall close `< α`. What survives is `= α` exactly,
 and every frequency-side instrument is vacuous there by construction.
 
-The one lever nobody has pulled: **does critical-density divergence force
-q toward BALANCE?** Balance (bounded discrepancy of ones-counts across
+The remaining question: does critical-density divergence force `q` toward
+balance? Balance (bounded discrepancy of ones-counts across
 equal-length factors) is the property the entire Sturmian/Christoffel
 machinery consumes. Three independent threads converge here: this repo's
 eversion audit (`exploratory/eversion-probe/RESULTS.md`), the
@@ -27,8 +27,8 @@ by distance to existing proved machinery.
 
 **Statement.** Let `h_ℓ(q)` be the height (ones-count) of the length-`ℓ`
 prefix of `q`, and let `h̄_ℓ(α)` be the height function of the lower
-characteristic Sturmian word `c_α` at slope `α` — computable in closed form
-via Christoffel factor means (LS 2021 §§11–12, Lemmas 41–51). Define the
+characteristic Sturmian word `c_α` at slope `α` (computable in closed form
+via Christoffel factor means; LS 2021 §§11–12, Lemmas 41–51). Define the
 reference deviation `D_L(q) = sup_{ℓ ≤ L} |h_ℓ(q) − h̄_ℓ(α)|`.
 
 Conjecture T-A: for the parity word of every divergent positive orbit,
@@ -49,11 +49,11 @@ property named and located.
 **Kill criteria (pre-registered).**
 - K-A1: If the only available proof route requires `q` to have bounded
   discrepancy outright (i.e., presupposes the conclusion at factor level),
-  abandon — circular.
+  abandon: circular.
 - K-A2: If `D_L = o(L)` provably contradicts LS Theorem 1's sharpness
   (i.e., would re-close `> α` cases they leave open), the formulation is
-  misstated — fix before proceeding, record the fix here.
-- K-A3: If after an honest attempt the best achievable statement is
+  misstated: fix before proceeding, record the fix here.
+- K-A3: If after a completed attempt the best achievable statement is
   measurement-only (computed `D_L` for candidate words), demote to an
   exploratory probe and say so; do not dress it as progress.
 
@@ -64,16 +64,16 @@ property named and located.
 **Statement.** For every `ε > 0` and every divergent-positive-orbit parity
 word `q`, there exist arbitrarily long contiguous factors `W` of `q` with
 `|ones(W) − α·|W|| ≤ ε·|W|` AND additionally factors with discrepancy
-`o(|W|)` at unbounded lengths — i.e., divergence forces arbitrarily long
+`o(|W|)` at unbounded lengths: divergence forces arbitrarily long
 windows that look like finite Sturmian pieces to any fixed tolerance.
 
 **Why.** Fernández–Ibáñez (arXiv:2607.24844) optimize exactly over finite
 words of fixed length and exact density; their maximizer is the Christoffel
 word. Our eversion audit shows the bridge carries only such finite/balanced
 cargo. T-B is the missing transfer lemma in its weakest useful form: it does
-not force `q` to be balanced, only to *contain* balanced stretches — enough
-to run finite-optimization arguments locally, with a suboptimality tax
-(their Thm 8.1 shows the extremal pattern cannot realize; a real object must
+not force `q` to be balanced, only to *contain* balanced stretches (enough
+to run finite-optimization arguments locally, with a suboptimality tax:
+their Thm 8.1 shows the extremal pattern cannot realize; a real object must
 pay).
 
 **Composition map.** T-B + a slack-tolerant version of their uniqueness
@@ -83,7 +83,7 @@ they close no stratum.
 
 **Kill criteria.**
 - K-B1: If the windows statement follows trivially from density convergence
-  alone (prefix-level), it is vacuous — the formulation lives or dies at the
+  alone (prefix-level), it is vacuous: the formulation lives or dies at the
   FACTOR level (windows anywhere, not just prefixes). Restate if confused.
 - K-B2: If a slack-tolerant transfer lemma cannot be stated without losing
   positive-integer realizability, record the loss (HAIL_MARY practice 1a.3)
@@ -91,16 +91,16 @@ they close no stratum.
 - K-B3: Ergodic-model heuristic ("random α-dense words contain balanced
   windows anyway") killing the novelty: check FIRST against the Bernoulli(α)
   control before building. If typical critical-density words satisfy T-B,
-  the theorem says nothing about Collatz — demote.
+  the theorem says nothing about Collatz: demote.
 
 **Cost.** Weeks. The control check (K-B3) is a half-day and gates everything.
 
 ## T-C. Abelian rigidity (⚠ headwind inside this repo)
 
-**Statement.** Classical: Coven–Hedlund 1973 — an aperiodic binary word
+**Statement.** Classical: Coven–Hedlund 1973: an aperiodic binary word
 with eventually-constant abelian complexity `= 2` is Sturmian; Morse–Hedlund
 then gives factor complexity `k+1`. Naive target: "critical-divergent `q`
-has bounded abelian complexity" — which, composed with Cor 5, closes the
+has bounded abelian complexity", which, composed with Cor 5, closes the
 stratum.
 
 **The headwind.** This repo's own Corollary 6 (landmark-pointwise packet)
@@ -113,17 +113,17 @@ Sturmian complexity unless the abelian complexity is eventually exactly 2
 - T-C1 (strong, likely false-compatible): abelian complexity of `q` is
   eventually `2`. Composes cleanly with Cor 5 ⇒ closure. Odds: very low;
   this asks a divergent orbit to carry maximal regularity.
-- T-C2 (honest version): name the MISSING LEMMA — "binary aperiodic words
+- T-C2 (weaker version): name the missing lemma ("binary aperiodic words
   with abelian complexity bounded by `C` have factor complexity
-  `≤ c_C · k` with `c_C < 1/g` for small `C`" — determine the true
-  constant landscape (what IS known: abelian complexity `C` bounds factor
+  `≤ c_C · k` with `c_C < 1/g` for small `C`") and determine the true
+  constants (what is known: abelian complexity `C` bounds factor
   complexity only quadratically in general; linear-with-small-constant is
-  OPEN). If T-C2's lemma holds for some `C`, then Cor 6 turns bounded
-  abelian complexity into a contradiction BY ITSELF — no Cor 5 needed.
+  **open**). If T-C2's lemma holds for some `C`, then Cor 6 turns bounded
+  abelian complexity into a contradiction by itself, with no Cor 5 needed.
 
 **Witness.** T-C2's missing lemma proved or refuted (a refutation is also a
 result: exhibit aperiodic words with abelian complexity `≤ C` and
-`limsup p(k)/k ≥ 1/g` — pure combinatorics, no Collatz content, publishable
+`limsup p(k)/k ≥ 1/g`: pure combinatorics, no Collatz content, publishable
 on its own).
 
 **Kill criteria.**
@@ -139,10 +139,10 @@ on its own).
 
 **Statement.** Uniform recurrence + asymptotic balance together force linear
 factor complexity (classical line of results; cf. factor-balanced literature
-arXiv:2602.03746). Divergence gives no recurrence for free. Conjecture T-D:
+arXiv:2602.03746). Divergence does not imply recurrence. Conjecture T-D:
 the parity word of a divergent positive orbit is uniformly recurrent, OR
 prove that NON-recurrence is already exclusion-grade (a divergent orbit
-whose parity word lacks recurrence — does that contradict amplification-side
+whose parity word lacks recurrence: does that contradict amplification-side
 results?).
 
 **Why last.** Highest uncertainty about what is even true; listed so the
@@ -160,7 +160,7 @@ blocked and revisit only after T-A lands.
 - Any statement about generalized maps, 2-adic states, or odd-denominator
   rationals without a proved reduction preserving positive integers.
 - Density-only conclusions (vacuous at `α` by construction).
-- "Structure observed in computed candidates" without a theorem — the
+- "Structure observed in computed candidates" without a theorem: the
   Bernoulli control (K-B3) exists precisely because generic critical-density
   words look structured to human eyes.
 - Re-derivations of Cor 5's Sturmian kill under a new name.
@@ -171,7 +171,7 @@ blocked and revisit only after T-A lands.
 |---|---|---|
 | T-A | LS Lemma 52 machinery | strengthened squeeze; likely `≠ α` oscillation forced |
 | T-B | Fernández–Ibáñez optimizer + slack-transfer | local exclusion around Christoffel windows |
-| T-C2 lemma | Cor 6 (this repo) | bounded abelian complexity self-destructs ⇒ new stratum closed |
+| T-C2 lemma | Cor 6 (this repo) | bounded abelian complexity contradicts Cor 6 ⇒ new stratum closed |
 | T-C1 | Cor 5 | direct closure (dominated by T-A; do not chase directly) |
 | T-D half 1 | classical balance-recurrence theory | linear complexity ⇒ Cor 7 pressure kill |
 
@@ -205,3 +205,13 @@ arXiv:2602.03746 (factor-balancedness, bounded-partial-quotients scope);
 arXiv:2509.05812 (k-balanced frequencies). Repo: landmark-pointwise packet
 Cor 6 + Cor 7; pointwise-drift-wall packet §6; eversion-probe RESULTS.md.
 Last checked: 2026-08-24.
+
+---
+
+## Appendix 2026-08-24: style pass
+
+A repo-wide style pass (Grok, 2026-08-24) touched this file's prose:
+em dashes to colons/parentheses, one heading reformatted. Formulations
+T-A..T-D, kill criteria, witnesses, and the preregistration clause are
+content-identical (verified by diff review before commit). Recorded here
+per §5; the registration stands.

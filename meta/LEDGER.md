@@ -1,15 +1,14 @@
 # Session ledger
 
-The flywheel's memory. One entry per working session: the meta-strategy used,
-what worked, what failed, mistakes made, and the lesson that generalises.
+One entry per working session: the meta-strategy used, what worked, what
+failed, mistakes made, and the lesson that generalises.
 
 **A session is not finished until it has an entry here.** Sessions that
-produce no entry produce no compounding — the mathematics survives in
-`contribution/`, but the *method* is lost and the next agent repeats the
-mistake.
+produce no entry leave the method unrecorded: the mathematics survives in
+`contribution/`, but the next agent repeats the mistake.
 
 Format per entry: **Strategy · Worked · Failed · Mistakes · Lesson.**
-Keep lessons transferable — a lesson that only applies to one packet is a
+Keep lessons transferable. A lesson that only applies to one packet is a
 note, not a lesson.
 
 ---

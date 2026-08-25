@@ -1,16 +1,16 @@
-# What a counterexample must look like — and what it cannot
+# What a counterexample must look like, and what it cannot
 
 Every constraint this repository has proved, collected in one place. The
 question "what can a Collatz counterexample *not* look like?" was answered
 piecemeal across eight packets and three proof files; this is the consolidated
-identikit.
+list.
 
 **Nothing here proves the conjecture.** Each row narrows the search. The
 residual class is still infinite and still contains the answer, whichever way
 it goes.
 
-Two conventions throughout. `T(n) = n/2` for even `n`, `(3n+1)/2` for odd —
-the Terras form. `α = log₃2 = 0.6309297535…`, the critical one-density.
+Two conventions throughout. `T(n) = n/2` for even `n`, `(3n+1)/2` for odd
+(the Terras form). `α = log₃2 = 0.6309297535…`, the critical one-density.
 `κ = 1/log₂(3/2) = 1.7095112913…`, the critical factor-complexity slope.
 
 ---
@@ -28,9 +28,9 @@ most common way a search wastes itself.
 
 | | cycle | divergence |
 |---|---|---|
-| certificate | **finite** — a valuation word plus an exact divisibility check | **infinite** — needs a proved monotone invariant |
+| certificate | **finite**: a valuation word plus an exact divisibility check | **infinite**: needs a proved monotone invariant |
 | verifiable in one session? | yes, if you found one | no; only the invariant is |
-| current exclusion | > 1.375 × 10¹¹ odd members | none — no lower bound on a divergent start exists |
+| current exclusion | > 1.375 × 10¹¹ odd members | none: no lower bound on a divergent start exists |
 
 ---
 
@@ -41,12 +41,12 @@ from the recurrence `C_{j+1} = 3C_j + 2^{S_j}`.
 
 **Must satisfy, exactly:**
 
-1. `n = C_m / (2^K − 3^m)`, a positive **odd** integer — divisibility, not
+1. `n = C_m / (2^K − 3^m)`, a positive **odd** integer: divisibility, not
    near-divisibility. A non-integer quotient is a *ghost shadow*, not a
    counterexample (`proofs/RATIONAL_IRRATIONAL_SHADOW.md`).
 2. `2^K > 3^m`, hence one-density `m/K < α`. The cycle equation forces the
    period to be **subcritical**.
-3. `3^m < 2^K ≤ (22/7)^m` — because every state is ≥ 7, since 1, 3 and 5 all
+3. `3^m < 2^K ≤ (22/7)^m`: because every state is ≥ 7, since 1, 3 and 5 all
    reach 1 (`proofs/EXACT_COUNTEREXAMPLE_SEARCH.md`).
 4. `m/K` must be a near-resonance: `2^K ≈ 3^m` puts `K/m` at a continued-fraction
    convergent or semiconvergent of `log₂3`.
@@ -54,9 +54,9 @@ from the recurrence `C_{j+1} = 3C_j + 2^{S_j}`.
 
 **Cannot be:**
 
-- fewer than 92 local minima (Hercher 2023), hence — combined with Bařina's
-  `2^71` verification — **not fewer than about 1.375 × 10¹¹ odd members**;
-- anything with ≤ 20 odd members (this repo's own exhaustive search — dominated
+- fewer than 92 local minima (Hercher 2023), hence (combined with Bařina's
+  `2^71` verification) **not fewer than about 1.375 × 10¹¹ odd members**;
+- anything with ≤ 20 odd members (this repo's own exhaustive search, dominated
   by the above by ~11 orders of magnitude, and retained only as an oracle).
 
 ---
@@ -70,23 +70,23 @@ Let `q` be its parity word, `s_L` the number of ones in the first `L` symbols,
 
 | # | constraint | source |
 |---|---|---|
-| 1 | `q` is **not eventually periodic** — an eventually periodic transcript gives an eventually periodic orbit, i.e. a cycle | `PARTIAL_THEOREMS.md` Thm 3 |
-| 2 | `Φ(q) ∈ ℤ_{>0}` — the lift digits `ε_L` are eventually zero and the residue stabilises above 0 | `PARTIAL_THEOREMS.md` Thm 2, `LIFT_COCYCLE.md` |
-| 3 | `liminf_L s_L/L` **= α exactly** — not merely ≥. Below α: drift wall. Strictly above α: López–Stoll 2021. Only the critical value survives | drift wall Thm 1 + [arXiv:2101.12747](https://arxiv.org/abs/2101.12747) |
+| 1 | `q` is **not eventually periodic**: an eventually periodic transcript gives an eventually periodic orbit, i.e. a cycle | `PARTIAL_THEOREMS.md` Thm 3 |
+| 2 | `Φ(q) ∈ ℤ_{>0}`: the lift digits `ε_L` are eventually zero and the residue stabilises above 0 | `PARTIAL_THEOREMS.md` Thm 2, `LIFT_COCYCLE.md` |
+| 3 | `liminf_L s_L/L` **= α exactly** (not merely ≥). Below α: drift wall. Strictly above α: López–Stoll 2021. Only the critical value survives | drift wall Thm 1 + [arXiv:2101.12747](https://arxiv.org/abs/2101.12747) |
 | 4 | `limsup_k p_q(k)/k ≥ κ = 1.7095112913…` | landmark memo, Cor 4 |
 | 5 | if its one-density `β` exists and its complexity constant `C` is finite: `(β − α)·C ≥ α` | landmark memo, Cor 7 |
 | 6 | if its critical block discrepancy is bounded: **full binary factor entropy**, `limsup log₂p_q(k)/k = 1` | landmark memo, Cor 6 |
-| 7 | at its tail minima, the blow-up limit lies in `S_ρ` — every prefix expansive, `3^{s_L} > 2^L` for all `L` | landmark memo, Thm 6.1 |
+| 7 | at its tail minima, the blow-up limit lies in `S_ρ`: every prefix expansive, `3^{s_L} > 2^L` for all `L` | landmark memo, Thm 6.1 |
 | 8 | `q` is **not automatic in any base** | `2026-08-01-automatic-density-closure` |
 
 And, for a **least** counterexample specifically:
 
-| 9 | `2^{A_h} ≤ 3^h` for every `h ≤ 10⁶` Syracuse steps — every prefix supercritical over the first ~1.58 × 10⁶ Terras steps | `2026-07-24-contraction-onset` |
+| 9 | `2^{A_h} ≤ 3^h` for every `h ≤ 10⁶` Syracuse steps: every prefix supercritical over the first ~1.58 × 10⁶ Terras steps | `2026-07-24-contraction-onset` |
 
 Constraint 9 is the strongest finite-window statement available and is
 unconditional: not a liminf, not almost-all, no structural hypothesis. It is
-the reason "wins the 3-vs-2 tug-of-war at every single step" is the right
-mental picture.
+the reason every prefix of a least counterexample is supercritical over that
+window.
 
 ---
 
@@ -99,10 +99,10 @@ Every entry is a proved exclusion, not a heuristic.
 - Thue–Morse (`½`), period-doubling (`⅓`), Rudin–Shapiro (`½`),
   regular paperfolding (`½`);
 - the Fibonacci word and every Sturmian word of slope `< α`;
-- binary Champernowne, and **every Borel-normal word** — full entropy does not
-  save you;
+- binary Champernowne, and **every Borel-normal word** (full entropy does not
+  save you);
 - the block oscillator `[bitlength(n) odd]`, whose natural density does not
-  even exist — the liminf form of the wall still reaches it.
+  even exist (the liminf form of the wall still reaches it).
 
 **By complexity.** Any aperiodic word with `limsup p_q(k)/k < κ`:
 
@@ -113,7 +113,7 @@ Every entry is a proved exclusion, not a heuristic.
 **By complexity + density together.**
 
 - every primitive constant-length substitution fixed point with one-density
-  `β < α` — the whole subcritical uniform-substitutive class, and not merely
+  `β < α`: the whole subcritical uniform-substitutive class, and not merely
   `Φ(q) ∉ ℤ_{>0}` but `Φ(q) ∉ ℚ_odd` (`PRIMITIVE_UNIFORM_OBSTRUCTION.md`);
 - **99 of the 109** enumerated *supercritical* uniform-morphism survivors,
   including the rigidity packet's own proved witness `σ(0)=11, σ(1)=10`
@@ -135,7 +135,7 @@ rational non-cyclic trajectory.
 file: combining the repository's drift wall with López–Stoll 2021, a divergent
 orbit's parity word must have `liminf s_L/L` equal to `log₃2` **exactly**. Both
 strict inequalities are closed. Every frequency-based argument is therefore
-exhausted, and only complexity-based ones can still bite.
+vacuous; remaining instruments constrain factor complexity.
 
 ### Still open, and now named
 
@@ -150,7 +150,7 @@ exhausted, and only complexity-based ones can still bite.
 ## 3a. How big is the surviving set?
 
 Not a constraint on the counterexample, but a measurement of the space it must
-live in — and it explains which methods can never find it.
+live in, and it explains which methods can never find it.
 
 The surviving symbolic set is `G = { q : liminf s_L/L = α }`.
 
@@ -164,16 +164,15 @@ set on which the frequency exists and equals `α`, whose dimension is the binary
 entropy `H(α)`. Bounds are exact rationals certified by integer comparisons;
 verifier [`contribution/code/dimension_bracket.py`](contribution/code/dimension_bracket.py).
 
-**The reading.** A counterexample transcript lives in a set that is invisible to
+A counterexample transcript lives in a set that is invisible to
 measure and nearly full in dimension. Any instrument that finds it must be
-pointwise and arithmetic. Statistical instruments are not weak here — they are
-looking at a null set.
+pointwise and arithmetic. Statistical instruments are looking at a null set.
 
 
 ## 4. What a *proof* cannot look like
 
 The dual question, and the more useful one for allocating effort. Each of these
-is closed by a theorem, not by fashion.
+is closed by a theorem.
 
 | Shape of attempted proof | Why it cannot work |
 |---|---|
@@ -189,7 +188,7 @@ is closed by a theorem, not by fashion.
 | Sharpening the contraction-onset depth | Capped by construction near `h ≈ 5 × 10¹⁰` regardless of Diophantine input (`TARGETS.md` §6). |
 | Sharpening the factor-complexity constant | It is a **lower** bound on complexity, so it only ever kills *simple* objects. Saturates at two-state automata. |
 
-**The residue.** After all of the above, a proof must supply one of exactly
+After all of the above, a proof must supply one of exactly
 two things:
 
 1. **Rigidity**: every divergent orbit with zero-entropy symbolic closure

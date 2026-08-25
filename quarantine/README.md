@@ -21,5 +21,5 @@ artifacts as siblings or in dated subfolders, and keep a one-line status at
 the top of each file:
 
 ```
-Status: quarantine — not evidence; reason: <one line>
+Status: quarantine: not evidence; reason: <one line>
 ```

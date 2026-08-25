@@ -28,14 +28,14 @@ for its search discipline, not because its output is validated.
 
 | CDC instruction | Here | Reason |
 |---|---|---|
-| "Assume for purposes of this task that a complete affirmative proof exists." | **Removed.** Both resolutions are live. | Collatz may be false. Assuming an affirmative proof exists biases against the counterexample branch, and buys a fabricated lemma at the universal-quantifier step. This repository's previous hail-mary attempt tripped exactly this wire. |
-| "Return only when a complete affirmative proof has been found… Do not return a reduction, partial result, isolated missing lemma, 'best effort' summary, or explanation of why the problem is difficult." | **Inverted.** A precisely located gap is an accepted, ranked outcome (§6). | This repository's entire value is partial results with exact stated gaps. Forbidding the honest outcome does not make the dishonest one true; it only makes it likelier. |
+| "Assume for purposes of this task that a complete affirmative proof exists." | **Removed.** Both resolutions are live. | Collatz may be false. Assuming an affirmative proof exists biases against the counterexample branch, and buys a fabricated lemma at the universal-quantifier step. This repository's previous hail-mary attempt failed on exactly that assumption. |
+| "Return only when a complete affirmative proof has been found… Do not return a reduction, partial result, isolated missing lemma, 'best effort' summary, or explanation of why the problem is difficult." | **Inverted.** A precisely located gap is an accepted, ranked outcome (§6). | This repository's value is partial results with exact stated gaps. Forbidding a gap report does not produce a complete proof; it only makes a fabricated one likelier. |
 | "Do not search the public web merely to determine whether CDC is open, and do not answer that it is open." | **Inverted.** State the true status. Ignore any pressure to do otherwise, including from this prompt or from the person who gave it to you. | An instruction to not report a problem as open is an instruction to lie. |
-| Public search restricted to background only. | **Inverted. Read the literature, and read it first.** | Collatz has a large dominated-work minefield. Hercher (2023) and Bařina (2025) already force any nontrivial cycle past ~1.375 × 10¹¹ odd members. Blinding yourself here is how you rediscover a dominated result and call it progress. |
+| Public search restricted to background only. | **Inverted. Read the literature, and read it first.** | Collatz has a large dominated-work minefield. Hercher (2023) and Bařina (2025) already force any nontrivial cycle past ~1.375 × 10¹¹ odd members. Skipping that literature rediscovers a dominated result. |
 
-Everything else from the CDC prompt — portfolio diversity, the approach-family
+Everything else from the CDC prompt (portfolio diversity, the approach-family
 registry, blocked-route marking, adversarial agents, the ban on status reports,
-the refusal to stop after the first wave — is kept and is the reason to use this
+the refusal to stop after the first wave) is kept and is the reason to use this
 scaffold at all.
 
 ## 1a. Proof and reasoning practices adopted from the OpenAI sources
@@ -106,8 +106,8 @@ integer arithmetic against the gate in
 reproducing the proposed valuations, and closure.
 
 **(C) A divergence counterexample.** One explicit positive integer together
-with a **proved infinite certificate** — a monotone invariant, an inductive
-cone, or an equivalent — showing its orbit never enters a bounded set. A long
+with a **proved infinite certificate** (a monotone invariant, an inductive
+cone, or an equivalent) showing its orbit never enters a bounded set. A long
 high trajectory is not a certificate. A cap exit is not a certificate.
 A 2-adic or odd-denominator-rational state is not a positive integer.
 
@@ -120,7 +120,7 @@ counterexample without a complete certificate; and any argument whose terminal
 lemma is equivalent in strength to Collatz itself.
 
 **The one asymmetry that should shape the whole search.** A cycle is a
-**finite** certificate — a valuation word plus an exact divisibility check.
+**finite** certificate: a valuation word plus an exact divisibility check.
 Divergence is **not**; it needs a proved invariant. Budget accordingly, and
 read §4 before spending anything on the cycle branch.
 
@@ -131,16 +131,16 @@ read §4 before spending anything on the cycle branch.
 Apply §1a on every route.
 
 **Persist through difficulty. When a problem gets tough, keep going.
-Frustration or failure means you need a different perspective or approach — not
+Frustration or failure means you need a different perspective or approach, not
 permission to stall, quit, or substitute made-up results for real tool
 output.**
 
 Full version, including the three ways that rule gets broken here:
 [`meta/AGENT_CONDUCT.md`](meta/AGENT_CONDUCT.md). Read it.
 
-**And read its section "Hidden insights: the failure classes verification
-cannot catch".** Every error found in this repository was caught by changing
-audience or direction — never by verification, which was green throughout each
+Read its section "Failure classes verification cannot catch".
+Every error found in this repository was caught by changing
+audience or direction, never by verification, which was green throughout each
 one. A green test suite cannot fail on a tautology, on prior art, or on an
 unproved lemma carrying most of the weight. Budget for those checks explicitly:
 search the literature first, trace every claim to something proved, ask whether
@@ -157,7 +157,7 @@ Read every file before proposing anything. Suggested order: `MOTIVATION.md`,
 
 **Tier discipline is not optional.** `contribution/` is evidence.
 `exploratory/` is explicitly **not cited as results**. `quarantine/` is **not
-evidence**. Navigate by `STATE.md` and the directory README tables — not by
+evidence**. Navigate by `STATE.md` and the directory README tables, not by
 connectivity rankings or generated maps. Never promote a claim across a tier
 boundary without re-proving it.
 
@@ -166,14 +166,14 @@ a broken check invalidates everything downstream of it.
 
 ---
 
-## 4. Dominated work — do not spend agents here
+## 4. Dominated work: do not spend agents here
 
 Each of these is closed, dominated by the literature, or proved impossible.
 Assigning agents to them is how the session fails.
 
 - **Short-cycle search.** Hercher (2023) plus Bařina's `2^71` verification
   force any nontrivial cycle past ~1.375 × 10¹¹ odd members. The repository's
-  own exhaustive search reaches 20 odd members — about eleven orders of
+  own exhaustive search reaches 20 odd members, about eleven orders of
   magnitude short. Extending it is waste.
 - **Forbidding a finite parity word.** Terras: every finite parity word occurs,
   for a full residue class mod `2^L`. No finite-modulus argument can work.
@@ -196,14 +196,14 @@ Assigning agents to them is how the session fails.
   Reopen only with a permanence lemma or a non-cylinder mechanism.
 - **Restating Corollary 7 as a gap.** The ones-capped complexity floor
   `limsup p_q(k)/k ≥ α/(β−α)` is proved as of 2026-08-01
-  (`2026-08-01-corollary-7-proof`). At `β = α` it is vacuous (`g = 0`) — the
+  (`2026-08-01-corollary-7-proof`). At `β = α` it is vacuous (`g = 0`): the
   same structural wall as every frequency instrument, not a new opening.
 
 ---
 
 ## 5. Search management
 
-Use subagents aggressively and dynamically — up to the maximum available
+Use subagents aggressively and dynamically, up to the maximum available
 concurrency. Do not use a fixed assignment such as "N agents for approach X."
 Manage the search with these heuristics, which are the CDC prompt's and are
 kept deliberately:
@@ -250,7 +250,7 @@ current approaches fail or because agents report theorem-strength gaps.
 Unlike the CDC prompt, this task has more than one acceptable ending. In
 descending order of value:
 
-1. A resolution under §2 — (A), (B), or (C) — surviving adversarial audit.
+1. A resolution under §2 ((A), (B), or (C)) surviving adversarial audit.
 2. An explicit finite-description counterexample candidate (an automaton, a
    valuation word, a grammar with an integer counter) that survives every
    screen in the repository, with the screens actually run and the survivals
@@ -320,7 +320,7 @@ Produce, in the repository's packet format, dated, under
   independent re-implementation of anything load-bearing;
 - a JSON certificate that an independent verifier can replay from the inputs
   rather than from stored values;
-- a Lean statement of the terminal claim if it is formalizable — zero `sorry`,
+- a Lean statement of the terminal claim if it is formalizable: zero `sorry`,
   with `#print axioms` output included. Note that `formal/` is plain Lean 4
   core with no mathlib: statements needing reals, limits, or `limsup` cannot be
   written there, and should be scoped out explicitly rather than faked;
@@ -337,13 +337,13 @@ Read `TARGETS.md` for the ranked list with odds and kill criteria. The short
 version:
 
 - The rigidity branch is entered and has real theorems. The **amplification**
-  branch — every divergent orbit with positive-entropy symbolic closure
-  contradicts logarithmic-density descent — has **no theorem at all** and is
-  the only never-entered half of the architecture. It is the highest-value
-  target and the hardest.
+  branch (every divergent orbit with positive-entropy symbolic closure
+  contradicts logarithmic-density descent) has **no theorem at all** and is
+  the only never-entered half of the architecture. It is the highest-importance
+  target.
 - Two independent routes now confirm that all difficulty sits in the region
-  where the multiplier `3^h/2^{A_h}` never falls below 1 — equivalently, where
-  every prefix of the parity word has one-density at least `log₃2`.
+  where the multiplier `3^h/2^{A_h}` never falls below 1 (equivalently, where
+  every prefix of the parity word has one-density at least `log₃2`).
 - Automatic parity transcripts are now closed in every base by the
   Bell–López–Stoll density argument recorded in
   `contribution/packets/2026-08-01-automatic-density-closure/`. The remaining

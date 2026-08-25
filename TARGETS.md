@@ -8,7 +8,7 @@
 > any base. The arbitrary-word critical-density target remains open. See
 > `contribution/packets/2026-08-01-automatic-density-closure/`.
 
-Ranked by **importance if it lands** — what the result would mean for the
+Ranked by **importance if it lands**: what the result would mean for the
 repository's own proof architecture
 ([landmark packet §8](contribution/packets/2026-07-22-landmark-pointwise/LANDMARK_STRATEGIES_AND_COLLATZ_CONTINUATION.md)),
 not by how likely it is. Odds and fallbacks are stated separately so the
@@ -30,37 +30,37 @@ make the frontier complete.
 
 **Why first.** The repository's architecture says that after cycles are
 excluded, **rigidity ∧ amplification ⟹ Collatz**. Rigidity is entered and has
-real theorems — several strata are closed, and two more closed today.
+real theorems: several strata are closed, and two more closed today.
 Amplification has **no theorem at all**; `STATE.md` records it as "not
-entered — a located barrier only." Every other target on this list lives
+entered: a located barrier only." Every other target on this list lives
 inside the rigidity branch. This is the only never-entered half of the
-problem, so nothing else can be more important.
+architecture, so it ranks first.
 
 **What it needs.** Convert one divergent orbit into a positive
 logarithmic-density set of orbits whose minima exceed a growing function,
 contradicting Tao. The bridge is the inverse/cylinder family of a single
 survivor.
 
-**Odds in one session: very low.** This is Tao-strength. The honest expected
+**Odds in one session: very low.** This is Tao-strength. Expected
 output is a precise statement of the missing implication.
 
 **Kill criterion, check before building.** If the density transfer needs
 control of the orbit of one fixed integer rather than of a set, the argument
-is circular — it assumes the pointwise statement it is meant to supply. Test
+is circular: it assumes the pointwise statement it is meant to supply. Test
 that on the smallest non-trivial case first and stop if it fires.
 
-**RUN 2026-08-01. The kill criterion fired — for the two families this entry
-proposed.** The bridge named above was "the inverse/cylinder family of a
+**RUN 2026-08-01. The kill criterion fired** for the two families this entry
+proposed. The bridge named above was "the inverse/cylinder family of a
 single survivor". Tested on the smallest case (`y = 27`, `L = 20`, `m = 1`)
 and in general:
 
 - inverse tree: preimages get a free descent to the join point
-  (`min-orbit(2^j y) ≤ 2^{−j}·x`) — they are Tao's *good* set, not an
+  (`min-orbit(2^j y) ≤ 2^{−j}·x`): they are Tao's *good* set, not an
   exceptional family;
 - forward cylinders `y + 2^L m`: tracking is exact and free but lasts exactly
   `v₂(x − y)` steps and expires at 2-adic unit distance from the orbit
   (tracking time = 2-adic proximity). The missing step is a **permanence
-  lemma** over individual handoff states — pointwise control of one fixed
+  lemma** over individual handoff states: pointwise control of one fixed
   integer's orbit. Circular, per the criterion.
 
 The route is **blocked**, not the branch: a mechanism that consumes positive
@@ -69,7 +69,7 @@ entropy directly, not via cylinders or inverse trees, is untouched.
 
 ---
 
-## 2. The critical density — the whole remaining symbolic gap
+## 2. The critical density: the whole remaining symbolic gap
 
 > **Statement.** No divergent Collatz orbit has a parity word with
 > `liminf s_L/L = log₃2` exactly.
@@ -78,7 +78,7 @@ entropy directly, not via cylinders or inverse trees, is untouched.
 "the 2-automatic Gap in full". That framing was too broad: López–Stoll 2021
 ([arXiv:2101.12747](https://arxiv.org/abs/2101.12747)) close every word with
 `liminf > α`, and the drift wall closes every word with `liminf < α`. **Only
-the exact critical density remains**, for any word — automatic or not.
+the exact critical density remains**, for any word (automatic or not).
 
 That is a much smaller and better-defined target than "the supercritical
 stratum", and it explains why every frequency-based instrument is now
@@ -103,8 +103,8 @@ removes a family, not the branch.
 critical-density words. Frequency and finite-state arguments are exhausted.
 
 **2026-08-23 update (measurement packet
-`2026-08-23-critical-sturmian-shadow`).** For the canonical critical word —
-the characteristic Sturmian `c_{log₃2}` — such a mechanism exists in the
+`2026-08-23-critical-sturmian-shadow`).** For the canonical critical word
+(the characteristic Sturmian `c_{log₃2}`), such a mechanism exists in the
 literature and had never been connected here: López–Stoll, INTEGERS 9
 (2009) 141–162, express `Φ(¹c_α)` through the CF convergents of α and give
 an explicit 2-adic continued fraction for `−1/Φ(¹c_α)` (Thm 1, Cor 2).
@@ -113,7 +113,7 @@ arithmetic of one computable expansion whose coefficients are driven by the
 CF of `α = log₃2` itself. Note on CF input: BeattyKill certifies the exact
 prefix `[1; 1, 1, 2, 2, 3, 1, 5, 2, 23, …]` **of `log₂3`**; by the standard
 reciprocal shift, the CF of `log₃2` is `[0; 1, 1, 1, 2, 2, 3, 1, 5, 2, 23,
-…]` — same tail, so every coefficient beyond the first is shared. The same
+…]`: same tail, so every coefficient beyond the first is shared. The same
 session's measurement confirms the digit statistics of `Φ(c)` look generic
 to K = 4096 against matched controls. The named follow-up: evaluate
 López–Stoll's Corollary 2 at `α = log₃2` exactly and ask what
@@ -124,7 +124,7 @@ uncontrolled; odds unchanged until that evaluation lands.
 
 ---
 
-## 3. The Gap for bounded automaton size — **closed 2026-08-01**
+## 3. The Gap for bounded automaton size: **closed 2026-08-01**
 
 Bell's lower-density theorem closes this target for every finite `N`. The
 census below remains as a record of where the older complexity method
@@ -134,7 +134,7 @@ saturated.
 > transcript generated by a DFAO with at most `N` states.
 
 **Why third.** Target 2 with a number, and a *stated family* rather than an
-enumerated list — a strictly better object than the 109 words closed today.
+enumerated list: a strictly better object than the 109 words closed today.
 The machinery already exists and is proved: by Cobham's theorem every
 2-automatic word is a letter-coding of a fixed point of a 2-uniform morphism
 on the automaton's own state alphabet, which is exactly the class Lemma D of
@@ -163,7 +163,7 @@ So the theorem is:
 > a DFAO with at most **two** states.
 
 True, and small. At three states 11% of the class already survives, and the
-surviving complexity constants sit above the threshold — several survivors
+surviving complexity constants sit above the threshold: several survivors
 have maximal factor density exactly `1` (arbitrarily long all-ones runs), where
 `α/(β−α)` degenerates to `κ = 1.7095…` and the density refinement buys nothing
 over Corollary 4.
@@ -171,24 +171,24 @@ over Corollary 4.
 The `d = 4` census makes it worse rather than neutral: survival roughly
 doubles per state, the max proved complexity bound climbs `1.72 → 8.2 → 15.0`
 while the threshold it must beat stays fixed, and the *cheap* screen (the
-drift wall) does most of the killing at every size — 70%, 60%, 66% — while
+drift wall) does most of the killing at every size (70%, 60%, 66%), while
 Corollary 7's share falls from 30% to 13%. The expensive machinery contributes
 less as the class grows, not more.
 
-**The method saturates immediately. It does not scale with automaton size,
-and no compute budget rescues it.** That retires target 2 as reachable by this
-route — measured, not guessed.
+The method saturates immediately. It does not scale with automaton size,
+and no compute budget rescues it. That retires target 2 as reachable by this
+route: measured, not guessed.
 
 **Why the estimate was wrong.** The 99-of-109 result came from uniform
 morphisms of length `ℓ ≤ 4` on two letters, which is a different family. Worse
 for the comparison: for `ℓ = 3` those fixed points are **3-automatic, not
-2-automatic** — by Cobham's 1969 theorem a sequence that is both 2- and
+2-automatic**: by Cobham's 1969 theorem a sequence that is both 2- and
 3-automatic is eventually periodic, so the aperiodic `ℓ = 3` words are not in
 the 2-automatic class at all. The `2026-07-22-automatic-transcript-rigidity`
 packet labels its whole `ℓ ≤ 4` sweep "2-automatic"; that label is loose.
-No conclusion in `2026-07-24-supercritical-automatic-closure` depends on it —
+No conclusion in `2026-07-24-supercritical-automatic-closure` depends on it.
 Corollaries 4 and 7 need aperiodicity, `Φ(q) ∈ ℚ_odd` and a complexity bound,
-and never use automaticity — but the labelling should be corrected in the
+and never use automaticity, but the labelling should be corrected in the
 older packet.
 
 **Current verdict.** Do not push `N`. The 26 three-state survivors are closed
@@ -224,11 +224,11 @@ live routes: "extend Theorem 3 to one precisely defined larger class,
 preferably 2-automatic or morphic." Automatic is now substantially done;
 morphic is the adjacent rung and the machinery is closest to hand.
 
-**The honest limit, and it is severe.** The inequality used throughout is a
+**Limit of the method.** The inequality used throughout is a
 **lower** bound on factor complexity, `C ≥ α/(β−α)`. It has force only when
 `C` is small. By Pansiot's classification the fixed point of a
 non-uniform morphism can have complexity `Θ(n log log n)`, `Θ(n log n)` or
-`Θ(n²)` — in all of which `C = ∞` and the inequality is **vacuous**. So this
+`Θ(n²)`, in all of which `C = ∞` and the inequality is **vacuous**. So this
 target is only reachable for the linear-complexity sub-case, and that must be
 stated in the title of any packet, not discovered later.
 
@@ -240,7 +240,7 @@ an error of the kind §10's audit is designed to catch.
 
 ---
 
-## 5. The ten remaining survivors — **closed 2026-08-01**
+## 5. The ten remaining survivors: **closed 2026-08-01**
 
 > **Statement.** Close the ten ternary-coded automata left open by
 > [`2026-07-24-supercritical-automatic-closure`](contribution/packets/2026-07-24-supercritical-automatic-closure/) §8.
@@ -250,7 +250,7 @@ therefore automatic in the morphism length. Bell makes its lower density
 rational, while López–Stoll require `log₃2` for any rational non-cyclic
 trajectory.
 
-**Why fifth.** Narrow — ten specific words. But they are a sharp, named test
+**Why fifth.** Narrow: ten specific words. They are a sharp, named test
 object, and any mechanism that closes them probably generalises.
 
 **What it needs.** A mechanism that **consumes** high factor complexity rather
@@ -259,18 +259,18 @@ than requiring it. That packet establishes, with exact factor counts at
 sharpening the existing bound **provably cannot** reach them. A new inequality
 is required, not a better constant.
 
-**Odds: low, and a miss yields nothing** — unlike targets 1 and 2, there is no
+**Odds: low, and a miss yields nothing.** Unlike targets 1 and 2, there is no
 informative failure mode here beyond restating the obstruction.
 
 ---
 
-## 6. Contraction onset to infinity — **closed door** *(added)*
+## 6. Contraction onset to infinity: **closed door** *(added)*
 
 > **Statement.** Remove the depth cap from
 > [`2026-07-24-contraction-onset`](contribution/packets/2026-07-24-contraction-onset/):
 > a minimal counterexample never contracts at *any* depth.
 
-**This cannot work, and the reason is structural rather than technical.** It
+This cannot work. The reason is structural rather than technical. It
 is recorded here so it is not attempted.
 
 The bound is `M(h) = ⌊h·3^{h-1}/(2^{A*(h)} − 3^h)⌋`, and the argument runs
@@ -287,9 +287,9 @@ consequences:
 
 - pushing the current `10⁶` further is a pure compute purchase with a known
   ceiling, and is worth doing only if the number itself is wanted;
-- the general principle — rational approximation to `log₂3` controls the
+- the general principle (rational approximation to `log₂3` controls the
   *multiplier* and is blind to both the additive offset and to which integers
-  realise a word — means this family of techniques can reach cycles, where the
+  realise a word) means this family of techniques can reach cycles, where the
   certificate is finite, and can never reach divergence.
 
 ---
@@ -299,9 +299,9 @@ consequences:
 > **Statement.** Contribute the zero-`sorry` certificates to the Collatz
 > section of `google-deepmind/formal-conjectures`.
 
-**Why last on importance, but not on value.** It proves no new mathematics.
-It is, however, the repository's **only externally rejectable artifact** —
-the one thing here that a stranger with a deadline can reject — which is the
+**Why last.** It proves no new mathematics. It still has operational value.
+It is, however, the repository's **only externally rejectable artifact**
+(the one thing here that a stranger with a deadline can reject), which is the
 commitment mechanism the project is built around. `STATE.md` already lists it
 under NEXT.
 
@@ -321,12 +321,12 @@ out explicitly rather than opening a PR that cannot close.
 Restated from [`COLLATZ_ONE_PAGE.md`](COLLATZ_ONE_PAGE.md) §6 because these
 are where sessions go to die:
 
-- extending the exact cycle search past 20 odd members — dominated by
+- extending the exact cycle search past 20 odd members: dominated by
   Hercher/Bařina by ~11 orders of magnitude;
-- forbidding finite parity words — Terras makes every finite word occur;
+- forbidding finite parity words: Terras makes every finite word occur;
 - treating a 2-adic or odd-denominator-rational state as a counterexample;
 - "stays high for a long time" as a divergence certificate;
-- fold renormalization for self-similarity — `FENCE.md` closes it.
+- fold renormalization for self-similarity: `FENCE.md` closes it.
 
 ---
 
@@ -334,16 +334,16 @@ are where sessions go to die:
 
 **Run 2026-07-25.** Every saturation in this file has one cause: Corollary 4 is
 a *lower* bound on complexity, so it can only kill **simple** objects. A
-literature hunt for the missing converse — any theorem giving an **upper** bound
+literature hunt for the missing converse (any theorem giving an **upper** bound
 on factor complexity from an arithmetic hypothesis, or deriving a contradiction
-*from* high complexity — returned nothing that transfers.
+*from* high complexity) returned nothing that transfers.
 
 The structural reason is worth stating, because it retires a whole direction:
 
 > Factor complexity is an invariant of the **orbit closure** of `q` under the
 > shift. `Φ(q) ∈ ℚ_odd` is a condition on a **single point** of a null, meagre
 > set. Low complexity makes the orbit closure small, so it can be intersected
-> with an arithmetic condition. High complexity constrains nothing — the closure
+> with an arithmetic condition. High complexity constrains nothing: the closure
 > is merely large, and the arithmetic hypothesis is invisible at that
 > resolution.
 
@@ -352,7 +352,7 @@ conclusion* (Adamczewski–Bugeaud via Ridout's p-adic Roth). The converse is no
 unproved-but-plausible; it is the standing open problem. Nobody can show even
 that algebraic irrationals satisfy `p(k) ≥ 2k`.
 
-Checked and rejected: ×2×3 rigidity in both forms — Furstenberg 1967 needs the
+Checked and rejected: ×2×3 rigidity in both forms. Furstenberg 1967 needs the
 full `{2^i 3^j}` semigroup orbit and a Collatz orbit supplies one exponent
 *path*; Rudolph/Johnson and Einsiedler–Katok–Lindenstrauss need a jointly
 invariant **measure** of positive entropy, which is what one would be trying to
@@ -361,19 +361,19 @@ Cyr–Kra's low-complexity threshold `C < 4/3` sits below `κ`, wrong direction.
 
 **One cheap probe, tested and dead.** Heinis's gap theorem says that if
 `p(k)/k` converges the limit is `1` or `≥ 2`, and `κ = 1.7095…` sits inside
-`(1,2)` — so any survivor with a *convergent* complexity ratio and limit below 2
-would die for free. Measured: the ten survivors have proved complexity bounds
+`(1,2)`, so any survivor with a *convergent* complexity ratio and limit below 2
+would be excluded immediately. Measured: the ten survivors have proved complexity bounds
 `101/32 ≈ 3.16` to `97/16 ≈ 6.06`, all far above 2. No kill.
 
 ### The redirect that follows
 
 **Change the hypothesis, not the bound.** The survivors are DFAO and
-uniform-morphism words — that is a *structural* hypothesis, and there is a tool
+uniform-morphism words: that is a *structural* hypothesis, and there is a tool
 that consumes structure while being **completely indifferent to complexity
 level**: Mahler's method. Adamczewski–Faverjon
 ([1508.07158](https://arxiv.org/abs/1508.07158),
-[1809.04826](https://arxiv.org/abs/1809.04826)) give a decidable dichotomy — the
-value of a Mahler function at an algebraic point is rational or transcendental —
+[1809.04826](https://arxiv.org/abs/1809.04826)) give a decidable dichotomy: the
+value of a Mahler function at an algebraic point is rational or transcendental,
 with the corollary that an automatic number is rational or transcendental, *with
 no complexity threshold anywhere*. A 3-state DFAO of complexity `2.4k` is as
 tractable as one of complexity `1.2k`.
@@ -400,13 +400,13 @@ f_b(z, y) = Σ_a Q_{a,b}(z, y) · f_a(z^k, y^M),        Φ(q) = −(1/3) Σ_{τ(
 ```
 
 with `M` the incidence matrix. The mixed bases are **absorbed by the monomial
-substitution `y ↦ y^M`** — they never obstruct the equation. Verified exactly
+substitution `y ↦ y^M`**: they never obstruct the equation. Verified exactly
 mod `2^160` on 240 random instances, against an independent re-implementation
 of `Φ`.
 
-**The obstruction moved, and it is sharper than the guess.** Iterating sends
+The obstruction moved, and it is sharper than the guess. Iterating sends
 `z_e = 2^{k^e} → 0` but `y_e(b) = 3^{−|τσ^e(b)|_1}`, which is a **2-adic unit
-for every `e`**. Every form of Mahler's method — real or `p`-adic — requires the
+for every `e`**. Every form of Mahler's method (real or `p`-adic) requires the
 point strictly inside the unit disc. Our point sits exactly on the excluded
 boundary in the `y`-directions, and that is inherent: base 3 is a unit in the
 base-2 metric.
@@ -415,19 +415,19 @@ Consequence for check 2: **a 2-adic dichotomy is not sufficient.** What is
 needed is a Mahler-type theorem tolerating boundary points in the non-driving
 variables. Nothing searched provides one.
 
-**A new split of the ten survivors, for free.** The induced one-variable tower
+A new split of the ten survivors follows. The induced one-variable tower
 converges iff `τ M^e → 0` in `ℤ₂^d`. Proved (F₂ pigeonhole, not measured):
 **6 of the 10 fail this and 4 satisfy it.** The four are convergent
 deformations of the classical automatic Mahler system; the six have no limiting
-Mahler system at all. The stalled fraction *grows* with alphabet size — 50%,
-64%, 73% at `d = 2,3,4` — the same direction as every other saturation in this
+Mahler system at all. The stalled fraction *grows* with alphabet size (50%,
+64%, 73% at `d = 2,3,4`), the same direction as every other saturation in this
 file. No survivor satisfies the two-variable collapse condition (0/10).
 
 Also flagged as genuinely pointwise, unlike the entire ×2×3 shelf:
 Flatto–Lagarias–Pollington, *On the range of fractional parts `{ξ(p/q)ⁿ}`*,
 Acta Arith. 70 (1995)
 ([PDF](http://matwbn.icm.edu.pl/ksiazki/aa/aa70/aa7023.pdf)). Their exponent
-`θ = log₂(3/2)` is exactly `1/κ` — they are studying the same shift. Their
+`θ = log₂(3/2)` is exactly `1/κ`: they are studying the same shift. Their
 theorem forbids the orbit from being confined to a short interval, which
 consumes low richness in a *metric* rather than combinatorial sense, and is
 therefore not obviously blocked by the ceiling above.
@@ -446,7 +446,7 @@ proved closed door. Target 4 remains only for non-uniform morphic words.
 
 The general lesson is worth keeping: the factor-complexity inequality is a
 **lower** bound on complexity, so it can only ever kill *simple* objects. Every
-attempt to extend it — to bigger automata, to morphic words, to the ten
-survivors — runs into the same wall from a different side. A route that
+attempt to extend it (to bigger automata, to morphic words, to the ten
+survivors) runs into the same wall from a different side. A route that
 consumes complexity rather than requiring it is the missing instrument, and it
 would serve targets 2, 4 and 5 at once.

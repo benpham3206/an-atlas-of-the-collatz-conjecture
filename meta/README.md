@@ -1,18 +1,18 @@
-# meta/ — strategy research, not proofwork
+# meta/: strategy research, not proofwork
 
 Everything here studies **how to attack the problem**, not the problem. No
 result in this directory is evidence for a mathematical claim. Nothing here
 may be cited by a `contribution/` packet as support for a theorem.
 
-That separation is the point. The repository already learned once that a
-framework can look like progress while proving nothing.
+A framework can look like progress while proving nothing. This directory exists
+so that mistake is not repeated.
 
 | File | What it holds |
 |---|---|
-| [`LEDGER.md`](LEDGER.md) | Per-session record: strategy used, what worked, what failed, mistakes, lessons. The flywheel's memory. |
+| [`LEDGER.md`](LEDGER.md) | Per-session record: strategy used, what worked, what failed, mistakes, lessons. Session memory. |
 | [`SIMPLE_QUESTIONS.md`](SIMPLE_QUESTIONS.md) | Small, exactly-answerable questions, starting with "why does it cycle back to 4-2-1". |
 | [`AGENT_CONDUCT.md`](AGENT_CONDUCT.md) | How an agent should behave here. Read before working. Includes **tests before final output**. |
-| [`READING.md`](READING.md) | External reading, with honest verdicts on what transfers. |
+| [`READING.md`](READING.md) | External reading, with verdicts on what transfers. |
 | [`TRANSFER_AUDITS.md`](TRANSFER_AUDITS.md) | Assessments of outside methods proposed for Collatz. Mostly negative, deliberately kept. |
 | [`AI_ADVANCES.md`](AI_ADVANCES.md) | How the accepted AI-made mathematical results (OpenAI's ten advances, CDC, the zeta-zeros bound, Alpöge's S⁶/Carathéodory/sum-product) were actually done, and what transfers here: mostly nothing, two priority shifts, one question shape. |
 | [`CAPABILITY_CURVE_STRATEGY.md`](CAPABILITY_CURVE_STRATEGY.md) | Dated evidence on the model-capability curve (2026), what every success shares, where this repo's open problems sit, ordered moves under rising capability, falsifiable predictions + kill criteria. Decision authority: Ben. |
@@ -39,4 +39,4 @@ five-minute strategy check. That check is what this directory is for.
 Anything here that goes three sessions without either killing a route or
 feeding a `contribution/` packet gets moved to `exploratory/` or deleted.
 
-**Start with [`AGENT_CONDUCT.md`](AGENT_CONDUCT.md) §"Hidden insights: the failure classes verification cannot catch".** It is the most reused thing in this directory: every error found in this repository was caught by changing audience or direction, never by verification.
+**Start with [`AGENT_CONDUCT.md`](AGENT_CONDUCT.md) §"Failure classes verification cannot catch".** It is the most reused thing in this directory: every error found in this repository was caught by changing audience or direction, never by verification.

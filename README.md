@@ -14,8 +14,8 @@ conjecture remains open.
 | A rational non-cyclic trajectory with a morphic parity word has no natural one-frequency | López–Stoll 2021 + algebraicity of existing morphic frequencies; same packet |
 | No nontrivial positive cycle with ≤ 20 odd members | exact search + independent oracle: `contribution/proofs/EXACT_COUNTEREXAMPLE_SEARCH.md` and `contribution/packets/2026-07-23-cycle-exclusion-extension/` |
 | Rational Φ with odd denominator forces complexity pressure; Sturmian excluded | pointwise memo in `contribution/packets/2026-07-22-landmark-pointwise/` |
-| 99 of the 109 enumerated supercritical survivors have Φ(q) ∉ ℤ_{>0} | proved here, but **subsumed** by López–Stoll 2021 — see [`PRIORITY.md`](PRIORITY.md) |
-| A minimal counterexample has 2^(A_h) ≤ 3^h for every h ≤ 10⁶ Syracuse steps | proved, but a **quantitative refresh** of Terras 1976 / Garner 1981 — see [`PRIORITY.md`](PRIORITY.md) |
+| 99 of the 109 enumerated supercritical survivors have Φ(q) ∉ ℤ_{>0} | proved here, but **subsumed** by López–Stoll 2021: see [`PRIORITY.md`](PRIORITY.md) |
+| A minimal counterexample has 2^(A_h) ≤ 3^h for every h ≤ 10⁶ Syracuse steps | proved, but a **quantitative refresh** of Terras 1976 / Garner 1981: see [`PRIORITY.md`](PRIORITY.md) |
 | Terras bijection, two-branch-family non-universality, parity-block collision principle, chain closure (integer half), Beatty kill triple, contraction-onset lemmas + `M(h)` theorem, cycle-exclusion checker (kernel m ≤ 4) | zero-sorry Lean 4 certificates: `formal/` (scopes in `formal/README.md`; not the full packet bounds m ≤ 20 / h ≤ 10⁶) |
 | Collatz conjecture | neither proved nor disproved; no reduction from these results is established |
 
@@ -25,14 +25,14 @@ conjecture remains open.
 **The forcing question, preregistered (T-A..T-D):** [`FORCING_QUESTION.md`](FORCING_QUESTION.md)  
 **Fresh-agent hail-mary brief:** [`HAIL_MARY_PROMPT.md`](HAIL_MARY_PROMPT.md)  
 **What a counterexample must / cannot look like:** [`COUNTEREXAMPLE_SHAPE.md`](COUNTEREXAMPLE_SHAPE.md)  
-**Agent conduct — read before working:** [`meta/AGENT_CONDUCT.md`](meta/AGENT_CONDUCT.md) — start with §"Hidden insights: the failure classes verification cannot catch"  
+**Agent conduct (read before working):** [`meta/AGENT_CONDUCT.md`](meta/AGENT_CONDUCT.md). Start with §"Failure classes verification cannot catch"  
 **Literature priority, and what it retired:** [`PRIORITY.md`](PRIORITY.md)  
 **Who did what, and which check backs it:** [`PROVENANCE.md`](PROVENANCE.md) · [`CONTRIBUTORS.md`](CONTRIBUTORS.md)  
 **Complete 2026-07-22 research packet:** [`contribution/packets/2026-07-22-landmark-pointwise/`](contribution/packets/2026-07-22-landmark-pointwise/)
 
 ### Where is the Lean?
 
-**All machine-checked Lean 4 lives under [`formal/`](formal/)** — nowhere else.
+**All machine-checked Lean 4 lives under [`formal/`](formal/)**, nowhere else.
 Plain Lean core (no mathlib). Build: `cd formal && lake build`.
 
 | File | What it certifies |
@@ -163,14 +163,14 @@ n < 2^71 (Bařina 2025, [DOI](https://doi.org/10.1007/s11227-025-07337-0)).
 | [`contribution/packets/2026-07-25-mahler-tower/`](contribution/packets/2026-07-25-mahler-tower/) | Φ(q) as the value of an explicit Mahler-type system for uniform-morphic q. The mixed bases 2 and 3 obstruct the **evaluation point**, not the equation; the later automatic-density corollary closes its ten test words without Mahler theory |
 | [`contribution/packets/2026-08-01-automatic-density-closure/`](contribution/packets/2026-08-01-automatic-density-closure/) | Bell's rational lower-density theorem combined with López–Stoll closes every automatic parity transcript for a rational non-cyclic trajectory |
 | [`contribution/packets/2026-08-01-amplification-cylinder-nogo/`](contribution/packets/2026-08-01-amplification-cylinder-nogo/) | Amplification via inverse/cylinder families killed provably; tracking time = 2-adic proximity; the missing implication named (permanence past the handoff state) |
-| [`contribution/packets/2026-08-01-chain-exponent-law/`](contribution/packets/2026-08-01-chain-exponent-law/) | Beatty/rotation hypothesis for k(n) killed exactly (all three pre-registered criteria fire); replaced by an exact closed chain recursion — the odometer identity x_n = (2^Δk/3)·x_{n−1}, Δk ∈ {1,2}; decay rate reduced to δ(n) drift on the certified window |
-| [`contribution/packets/2026-08-01-odometer-dominance/`](contribution/packets/2026-08-01-odometer-dominance/) | a=1 dominance survives to n = 1000 (**measurement**); shallow-window δ≈0.118/layer does **not** persist; Δk=2 feed gap ρ≥0.94 and closing — no new theorem |
+| [`contribution/packets/2026-08-01-chain-exponent-law/`](contribution/packets/2026-08-01-chain-exponent-law/) | Beatty/rotation hypothesis for k(n) killed exactly (all three pre-registered criteria fire); replaced by an exact closed chain recursion: the odometer identity x_n = (2^Δk/3)·x_{n−1}, Δk ∈ {1,2}; decay rate reduced to δ(n) drift on the certified window |
+| [`contribution/packets/2026-08-01-odometer-dominance/`](contribution/packets/2026-08-01-odometer-dominance/) | a=1 dominance survives to n = 1000 (**measurement**); shallow-window δ≈0.118/layer does **not** persist; Δk=2 feed gap ρ≥0.94 and closing: no new theorem |
 | [`contribution/packets/2026-07-22-plateau-escape-weight/`](contribution/packets/2026-07-22-plateau-escape-weight/) | Decay reduced to layer loss L(n), phase-blind impossibility, dichotomy edge n* = 1776 |
 | [`contribution/packets/2026-07-22-deep-fourier-scan/`](contribution/packets/2026-07-22-deep-fourier-scan/) | Resonance-chain measurements to n = 17, window-law boundary at n = 16 |
 | [`contribution/packets/2026-07-23-plateau-drift-test/`](contribution/packets/2026-07-23-plateau-drift-test/) | C-kernel scan to n = 20, n ≈ 22 crossing prediction falsified on trend |
 | [`contribution/packets/2026-07-23-cycle-exclusion-extension/`](contribution/packets/2026-07-23-cycle-exclusion-extension/) | Exact cycle exclusion extended to ≤ 20 odd members (6.20 × 10⁸ words per phase; 1.24 × 10⁹ word-scans across both phases) |
 | [`contribution/packets/2026-07-24-streaming-depth-21/`](contribution/packets/2026-07-24-streaming-depth-21/) | Streaming layer engine (breaks the n = 20 memory ceiling at 4× lower footprint, bit-identity gated) + direct P6 branch discrimination on the M_n decay law |
-| [`contribution/packets/2026-07-22-tao-structural-refinement/`](contribution/packets/2026-07-22-tao-structural-refinement/) | Structural refinement of Tao's exceptional set — description, **not** size; explicitly not a stronger density statement |
+| [`contribution/packets/2026-07-22-tao-structural-refinement/`](contribution/packets/2026-07-22-tao-structural-refinement/) | Structural refinement of Tao's exceptional set: description, **not** size; explicitly not a stronger density statement |
 | [`contribution/packets/2026-07-22-syracuse-fourier/`](contribution/packets/2026-07-22-syracuse-fourier/) | Exact Syracuse Fourier recursion, exponential L² mixing, computed spectral barrier to "all" |
 | [`contribution/packets/2026-07-22-scalar-phase-second-moment/`](contribution/packets/2026-07-22-scalar-phase-second-moment/) | Three exact reductions; uniform Fourier decay reduced to one 1-parameter profile on the 2–3 resonance chain |
 | [`contribution/packets/2026-07-22-structure-randomness-transfer/`](contribution/packets/2026-07-22-structure-randomness-transfer/) | Structure–randomness crosswalk; one proved theorem plus an isolated open test object |
@@ -178,9 +178,9 @@ n < 2^71 (Bařina 2025, [DOI](https://doi.org/10.1007/s11227-025-07337-0)).
 | [`formal/`](formal/) | Zero-sorry Lean 4 certificates (Terras; two-branch; collision; chain closure integer half; Beatty kill; contraction-onset lemmas/`M(h)` theorem; cycle-exclusion checker m ≤ 4) |
 | [`contribution/reports/`](contribution/reports/) | Recorded outputs and independent verification |
 | [`exploratory/README.md`](exploratory/README.md) | Index of drafts that are not cited as results |
-| [`exploratory/shadow-barrier/`](exploratory/shadow-barrier/) | Two-metric rational-shadow barrier — **KILLED 2026-07-25**: its Theorem 2 restates its own hypothesis, so it excludes nothing. Retained as a correct note on the affine identity |
+| [`exploratory/shadow-barrier/`](exploratory/shadow-barrier/) | Two-metric rational-shadow barrier, **KILLED 2026-07-25**: its Theorem 2 restates its own hypothesis, so it excludes nothing. Retained as a correct note on the affine identity |
 | [`meta/`](meta/README.md) | Strategy research, not proofwork: session ledger, simple questions, agent conduct, transfer audits. **Never cited as evidence for a mathematical claim** |
-| [`quarantine/README.md`](quarantine/README.md) | Untrusted / disproven / high-risk material — **not evidence** |
+| [`quarantine/README.md`](quarantine/README.md) | Untrusted / disproven / high-risk material: **not evidence** |
 
 External papers are linked below and are not included in the repository.
 
@@ -222,7 +222,7 @@ written out in the automatic-density packet.
 |---|---|---|
 | Rule of thumb quoted in `meta/AGENT_CONDUCT.md` instrument 1 (an expert-level talk is the readiness bar); five-stage proof pipeline (generation → verification → exposition → acceptance → canonicalization) framing the second-model-vs-human-review distinction in [`CONTRIBUTORS.md`](CONTRIBUTORS.md) | Terence Tao, *Mathematics in the age of AI* ([arXiv:2608.16753](https://arxiv.org/abs/2608.16753), ICM 2026 public lecture essay) | 2026-08-24 (abstract + slide deck) |
 
-Process source only — workflow guidance and norms vocabulary; not evidence for
+Process source only: workflow guidance and norms vocabulary; not evidence for
 any Collatz claim.
 
 ## Literature references
@@ -347,7 +347,7 @@ first-return words.
 **Theorem.** No two folds at distinct depths k, k′ ≤ 10 are affinely conjugate.
 (The counting lemma's written general proof is in
 [`contribution/proofs/LEMMA2_PROOF.md`](contribution/proofs/LEMMA2_PROOF.md);
-independent human review of it remains outstanding — see
+independent human review of it remains outstanding: see
 `contribution/note/NOTE.md` status banner.)
 
 Proof outline:
@@ -384,7 +384,7 @@ Established in the repository:
 - The realizability criterion and its two consequences.
 - Exact exclusion of nontrivial positive cycles with at most 20 odd members
   (local finite window; not the global cycle bound from the literature, which
-  dominates this bound — Hercher 2023 excludes ≤ 91 local minima).
+  dominates this bound: Hercher 2023 excludes ≤ 91 local minima).
 - Pointwise complexity-pressure consequences for rational Φ, prefix-return
   barrier, rational-shadow deletion, and a primitive-uniform subcritical
   obstruction class (see packet + fence proofs).
@@ -448,7 +448,7 @@ cd formal && lake build
 ## Attribution
 
 Direction and problem selection: Ben Pham. Formalization and computation:
-Claude Fable 5 (+ session agents). Second-model verification: GPT-5.6 Sol —
+Claude Fable 5 (+ session agents). Second-model verification: GPT-5.6 Sol,
 a strong second pass, not independence in the classical sense (see
 [`CONTRIBUTORS.md`](CONTRIBUTORS.md) for its stated limits); independent
 human review remains a pending gate on proof-status claims. The files

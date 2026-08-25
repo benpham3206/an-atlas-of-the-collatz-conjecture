@@ -1,9 +1,8 @@
-# AGENTS.md — front door
+# AGENTS.md: front door
 
-You are likely a model with a large context window, pointed at this repository
-to do mathematical work. This file routes you. Total orientation cost is
+This file routes agents working in this repository. Total orientation cost is
 ~35k tokens; the full repository text is ~900k tokens (1M-context agents:
-it all fits, but see the budget note below before eating it).
+it all fits; see the budget note below before loading it).
 
 ## What this repo is
 
@@ -15,29 +14,29 @@ these results to a resolution is established.
 
 ## Read order (do not skip the conduct file)
 
-1. [`README.md`](README.md) (~7.7k tok) — status table, claim boundaries,
+1. [`README.md`](README.md) (~7.7k tok): status table, claim boundaries,
    verification commands, full layout map. The rest of this file assumes it.
-2. [`meta/AGENT_CONDUCT.md`](meta/AGENT_CONDUCT.md) (~2.5k tok) — **read
-   before working**, start with §"Hidden insights: the failure classes
-   verification cannot catch". Every error ever found here was caught by
-   changing audience or direction, never by a green test suite.
-3. [`COLLATZ_ONE_PAGE.md`](COLLATZ_ONE_PAGE.md) (~5.3k tok) — the attack
-   brief, including **the single most important fact**: both strict
+2. [`meta/AGENT_CONDUCT.md`](meta/AGENT_CONDUCT.md) (~2.5k tok): **read
+   before working**, start with §"Failure classes verification cannot catch".
+   Every error ever found here was caught by changing audience or direction,
+   never by a green test suite.
+3. [`COLLATZ_ONE_PAGE.md`](COLLATZ_ONE_PAGE.md) (~5.3k tok): the attack
+   brief, including the remaining symbolic gap: both strict
    inequalities around `liminf s_L/L` vs `α = log₃2` are closed; `= α`
    exactly is the entire remaining symbolic gap.
-4. [`STATE.md`](STATE.md) (~7.1k tok) — frontier: established / blocked /
-   next, and the two-branch proof architecture (rigidity entered;
+4. [`STATE.md`](STATE.md) (~7.1k tok): frontier (established / blocked /
+   next), and the two-branch proof architecture (rigidity entered;
    amplification not entered).
-5. [`TARGETS.md`](TARGETS.md) (~5.9k tok) — ranked targets with odds,
+5. [`TARGETS.md`](TARGETS.md) (~5.9k tok): ranked targets with odds,
    fallbacks, kill criteria.
 6. If your task touches the critical stratum (the `= α` gap):
-   [`FORCING_QUESTION.md`](FORCING_QUESTION.md) (~2.7k tok) — preregistered
+   [`FORCING_QUESTION.md`](FORCING_QUESTION.md) (~2.7k tok): preregistered
    formulations T-A..T-D of the forcing question, with witnesses and kill
    criteria. Do not restate them informally mid-swing; amend by dated
    appendix only.
 7. If your task is a full attack: [`HAIL_MARY_PROMPT.md`](HAIL_MARY_PROMPT.md)
    §2 onward is the self-contained brief. Its four inversions of the CDC
-   prompt are deliberate — do not restore them.
+   prompt are deliberate. Do not restore them.
 8. As needed: [`COUNTEREXAMPLE_SHAPE.md`](COUNTEREXAMPLE_SHAPE.md),
    [`PRIORITY.md`](PRIORITY.md), [`PROVENANCE.md`](PROVENANCE.md).
 
@@ -58,7 +57,7 @@ these results to a resolution is established.
 ## Context budget note
 
 Do NOT load the JSON certificates (`contribution/packets/**/*.json`, up to
-~480 KB each) or the PNG/SVG figures into context — they are verifier
+~480 KB each) or the PNG/SVG figures into context: they are verifier
 outputs and rendered plots. Text you need: the read-order files above, the
 packet memo named by whichever target you pick, and the specific proof files
 the memo cites. Everything else is reachable by link when needed.

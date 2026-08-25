@@ -22,10 +22,9 @@ that cost behind a complex definition.
 
 ## 3. Why the problem is worth proving
 
-The value of the Collatz conjecture comes from what it represents. It does
-not come from the statement alone.
+The statement is short. The reasons to work on it are the properties below.
 
-### 3.1 A simple problem that resists every known technique
+### 3.1 The statement is elementary; a general argument is not
 
 State the rule in one sentence:
 
@@ -35,10 +34,8 @@ State the rule in one sentence:
 
 The claim is that every positive integer reaches 1.
 
-Most famous problems need years of background before a reader can understand
-them. Collatz does not. A middle-school student can understand it in minutes.
-No proof and no counterexample exists after decades of work. This mismatch
-between simplicity and difficulty is unusual.
+A middle-school student can understand the statement in minutes. No proof
+and no counterexample exists after decades of work.
 
 ### 3.2 It shows the limits of current mathematics
 
@@ -77,8 +74,7 @@ A proof can show new relations between these subjects.
 
 ### 3.5 It tests methods for hard problems
 
-Treat Collatz as a laboratory, not as an isolated puzzle. The questions are
-general:
+Collatz is used here as a test problem. The questions are general:
 
 - How do you organise a search through infinitely many cases?
 - How do you classify all possible behaviours?
@@ -119,14 +115,12 @@ Collatz for a technical benefit.
 
 The value is intellectual:
 
-- the problem is exceptionally clean;
+- the problem is short and fully specified;
 - it sits at the boundary of current proof methods;
 - it tests our understanding of simple deterministic systems.
 
-For these reasons many mathematicians treat Collatz as a benchmark. A
-solution does more than answer one question. It shows that we have learned a
-new way to reason about a class of problems that current methods cannot
-reach.
+It is used as a benchmark for proof methods. A solution would show a method
+that current techniques do not provide.
 
 ## 3.9 The shape of what is left, measured
 
@@ -143,11 +137,11 @@ G = { q ∈ {0,1}^ℕ  :  liminf_L s_L(q)/L = α }.
 `G` can be measured, and the measurement is worth stating because it explains
 the failure of an entire class of method.
 
-**It is null.** Under the uniform Bernoulli measure on `{0,1}^ℕ` — equivalently
-Lebesgue measure on `[0,1]` under binary expansion — almost every word has
-one-density `1/2 ≠ α`. So `G` has measure zero.
+`G` has measure zero. Under the uniform Bernoulli measure on `{0,1}^ℕ`
+(equivalently Lebesgue measure on `[0,1]` under binary expansion), almost
+every word has one-density `1/2 ≠ α`.
 
-**It is nearly full-dimensional.** `G` contains the Besicovitch–Eggleston level
+`G` is nearly full-dimensional. It contains the Besicovitch–Eggleston level
 set `{q : lim s_L/L = α}`, whose Hausdorff dimension is the binary entropy
 `H(α)` (Besicovitch 1934; Eggleston 1949). Hence
 
@@ -156,27 +150,25 @@ dim_H(G)  ≥  H(α)  ∈  ( 0.949952152 , 0.949957233 ).
 ```
 
 Those bounds are exact rationals, each certified by a single integer
-comparison — `a/b < log₃2 ⟺ 3^a < 2^b` for `α`, and
-`−log₂(p/q) ≥ c/d ⟺ p^d·2^c ≤ q^d` for the entropy terms. The decimals are
+comparison (`a/b < log₃2 ⟺ 3^a < 2^b` for `α`, and
+`−log₂(p/q) ≥ c/d ⟺ p^d·2^c ≤ q^d` for the entropy terms). The decimals are
 renderings of the exact bounds, not the certificate.
 Verifier: [`contribution/code/dimension_bracket.py`](contribution/code/dimension_bracket.py).
 
-**Why this matters.** The two facts together are a structural diagnosis, not a
-curiosity:
+The two facts together constrain method choice:
 
-- **Density and measure methods are blind to `G` by construction.** Tao's
+- Density and measure methods are blind to `G` by construction. Tao's
   theorem is a statement about logarithmic density; `G` is null. No sharpening
-  of a density estimate can ever see a null set. This is a category mismatch,
-  not a weak constant — and it is the precise reason the amplification branch
-  of the proof architecture has never been entered.
-- **`G` is not thin enough to dismiss.** Dimension at least `0.9499…` out of a
-  possible `1`. One cannot argue that the survivors are degenerate or
-  exceptional in any dimensional sense.
+  of a density estimate can see a null set. That is a category mismatch, not a
+  weak constant, and it is why the amplification branch of the proof
+  architecture has never been entered.
+- `G` is not thin enough to dismiss. Dimension at least `0.9499…` out of a
+  possible `1`. Survivors are not degenerate in any dimensional sense.
 
-A set that is invisible to measure and nearly full in dimension is exactly the
-kind of object for which one needs a pointwise, arithmetic instrument rather
-than a statistical one. That is the whole reason this repository's surviving
-result constrains factor complexity rather than letter frequency.
+A set that is invisible to measure and nearly full in dimension needs a
+pointwise arithmetic instrument rather than a statistical one. That is why
+the surviving result in this repository constrains factor complexity rather
+than letter frequency.
 
 **Not established.** Results on irregular sets (Barreira–Schmeling 2000) suggest
 `dim_H(G)` may be exactly `1`, since `G` contains words whose Birkhoff average
@@ -204,7 +196,7 @@ The following rules follow from this principle:
 
 ## 6. Working rule
 
-Progress is the target. A single breakthrough is not the target.
+The target is accumulated verified progress, not a single breakthrough.
 
 - Add small results. Each result must be rigorous and verifiable.
 - Enough verified progress raises the chance of a breakthrough.

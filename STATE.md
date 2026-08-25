@@ -8,7 +8,7 @@ conjecture remains open; nothing here proves or disproves it. Updated
 
 ## PROOF ARCHITECTURE (which branch each result serves)
 
-The organising structure is not in this file's history — it is
+The organising structure is not in this file's history. It is
 [`contribution/packets/2026-07-22-landmark-pointwise/LANDMARK_STRATEGIES_AND_COLLATZ_CONTINUATION.md`](contribution/packets/2026-07-22-landmark-pointwise/LANDMARK_STRATEGIES_AND_COLLATZ_CONTINUATION.md)
 §8. Restated here because a reader cannot otherwise tell what any single
 packet is *for*.
@@ -18,8 +18,8 @@ conjunction of two statements would prove Collatz:
 
 | Branch | Statement required | Status |
 |---|---|---|
-| **Rigidity** (zero-entropy / low-complexity closure) | every divergent orbit with zero-entropy symbolic closure violates positive-integer lift stabilization | **entered** — real theorems, several strata closed |
-| **Amplification** (positive-entropy / high-complexity closure) | every divergent orbit with positive-entropy symbolic closure contradicts logarithmic-density descent | **not entered** — no theorem; a located barrier only |
+| **Rigidity** (zero-entropy / low-complexity closure) | every divergent orbit with zero-entropy symbolic closure violates positive-integer lift stabilization | **entered**: real theorems, several strata closed |
+| **Amplification** (positive-entropy / high-complexity closure) | every divergent orbit with positive-entropy symbolic closure contradicts logarithmic-density descent | **not entered**: no theorem; a located barrier only |
 
 Rigidity is served by: the realizability criterion Φ(q) and eventual-periodicity
 decidability (`proofs/PARTIAL_THEOREMS.md`); the recurrence barrier and
@@ -33,41 +33,41 @@ rational-shadow deletion (`proofs/RATIONAL_IRRATIONAL_SHADOW.md`).
 Amplification is served by: the Tao structural refinement, syracuse-fourier,
 scalar-phase-second-moment, structure-randomness-transfer, plateau-escape-weight
 and plateau-drift-test packets. **Every one of these disclaims being a stronger
-density statement than Tao's.** They locate the obstruction — the 2–3 resonance
-lattice, which is the same object that blocks the symbolic side — and none
+density statement than Tao's.** They locate the obstruction (the 2–3 resonance
+lattice, which is the same object that blocks the symbolic side) and none
 crosses it.
 
-So the honest reading of the repo: the left branch has been entered with
-genuine theorems; the right branch is the exact remaining leap. Work that
-does not attach to one of these two statements is not on the critical path.
+The left branch has been entered with theorems; the right branch has not.
+Work that does not attach to one of these two statements is not on the
+critical path.
 
 ### The one place a measurement can still move the branch
 
 The plateau packet's **P6 dichotomy** is stated so that either resolution is a
-result — the "win–win" structure:
+result:
 
 - **(i) L(n) bounded** → uniform *exponential* decay of M_n → **strictly
   stronger than Tao's n^(−A)**;
 - **(ii) L(n) creeps** like ½log₂n → the measured e^(−c√n) law → Tao-strength.
 
 The drift test was built to poke this with a falsifiable prediction (p₂ > 0.95
-near n ≈ 22). The prediction failed on schedule — but **that reading has since
-been corrected twice** (2026-07-24 streaming packet):
+near n ≈ 22). The prediction failed on schedule, but that reading has since
+been corrected twice (2026-07-24 streaming packet):
 
 - the p₂ extrapolation was **misspecified**: p₂ is a sawtooth whose direction
   is fixed by Δk, not by n, so a linear-in-n fit could not have tested
   anything. On the correct subsequence the 0.95 crossing sits near n ≈ 32 and
   n = 21 is *above* trend, at an all-time high of 0.887281;
 - the M_n decay law, compared directly for the first time, fits
-  **branch (ii)** — Tao-strength — better: sum of squared residuals
+  **branch (ii)** (Tao-strength) better: sum of squared residuals
   **6.52× smaller** than branch (i) over n = 6..21 (16 points), and 4.22×
   smaller on n ≥ 13. Adding n = 21 made the gap larger, not smaller.
 
-**Read that as a fit quality, not as evidence about the branch.** ⚠ The
+Read that as a fit quality, not as evidence about the branch. ⚠ The
 packet also reports this as "ΔAIC +30.0", and that number carries no
 information the ratio does not: the code computes
-`ΔAIC = N·ln(SSR_i/SSR_ii)` exactly, so it is the SSR ratio in a likelihood
-costume. The likelihood is fictional here — M_n is an exact deterministic
+`ΔAIC = N·ln(SSR_i/SSR_ii)` exactly, so it is the SSR ratio written as a
+likelihood. The likelihood is fictional here: M_n is an exact deterministic
 max-reduction with no sampling noise, and the residuals are misspecification,
 not scatter (they drift monotonically). An information criterion that
 multiplies by N inflates a highly-correlated 16-point fit. The defensible
@@ -79,8 +79,8 @@ survive the comparison, and the current direction of *fit* is branch (ii).
 Neither resolution is confirmed. Branch (ii) is a statement about the
 asymptotics of L(n) for all n; **no float64 fit over n ≤ 21 can constrain
 it**, and any downstream packet that cites this section rather than the
-streaming packet's §5 "Honest scope" would be laundering a measurement into
-a premise. This remains the only live route whose success condition is
+streaming packet's §5 scope paragraph would be treating a measurement as a
+premise. This remains the only live route whose success condition is
 "beats Tao", and it is decided by depth measurements, not by a new idea.
 
 ## ESTABLISHED
@@ -118,13 +118,13 @@ a premise. This remains the only live route whose success condition is
   which is transcendental. Therefore any morphic parity word of a rational
   non-cyclic trajectory must have no natural one-frequency. Non-uniform
   morphic words without natural frequency remain open. Same packet.
-- **⚠ SUBSUMED — supercritical stratum.** The exclusion below is superseded:
+- **⚠ SUBSUMED: supercritical stratum.** The exclusion below is superseded:
   López–Stoll ([arXiv:2101.12747](https://arxiv.org/abs/2101.12747), 2021)
   already prove that aperiodic q with liminf s_L/L > log₃2 has Φ(q) ∉ ℚ_odd,
   which kills all 109 survivors directly. **The remaining gap is now the
-  single critical density liminf s_L/L = log₃2 exactly** — everything strictly
+  single critical density liminf s_L/L = log₃2 exactly**: everything strictly
   above and strictly below is closed. See [`PRIORITY.md`](PRIORITY.md) §1.
-  Retained below for the machinery, which is still the only tool that bites at
+  Retained below for the machinery, which is still the only tool that applies at
   the critical density.
 - **Supercritical stratum: 99 of 109 closed (machinery, not conclusion).** The enumerated supercritical
   survivors are excluded by a *proved* upper bound on the factor-complexity
@@ -132,20 +132,20 @@ a premise. This remains the only live route whose success condition is
   each fixed point (Lemma D) and fed into the landmark packet's existing
   Corollaries 4 and 7. 97/109 need no cited input; 99/109 with the unique
   ergodicity of primitive substitutions. All 56 binary-morphism survivors
-  closed; the 10 that remain are ternary-coded and are **not** bound slack —
+  closed; the 10 that remain are ternary-coded and are **not** bound slack:
   their exact p(1537)/1537 already exceeds α/(ρ−α). Witness 1 of the
   rigidity packet (σ(0)=11, σ(1)=10, ρ=2/3) dies on the single integer
   comparison 3²⁷ < 2⁴³. [`contribution/packets/2026-07-24-supercritical-automatic-closure/`](contribution/packets/2026-07-24-supercritical-automatic-closure/)
-- **⚠ REFRESH, not new — contraction onset.** Re-derives Terras (1976)
+- **⚠ REFRESH, not new: contraction onset.** Re-derives Terras (1976)
   coefficient stopping time; Garner (1981) reached κ(n) < 105,000. This is the
   same argument with Bařina's 2^71 in place of 2×10⁹. See [`PRIORITY.md`](PRIORITY.md) §5.
 - **Contraction onset, h ≤ 10⁶.** A minimal counterexample `m` satisfies
-  `2^(A_h) ≤ 3^h` for every `h ≤ 1,000,000` Syracuse steps — every prefix of
+  `2^(A_h) ≤ 3^h` for every `h ≤ 1,000,000` Syracuse steps: every prefix of
   its parity word is supercritical over the first ~1.58 × 10⁶ Terras steps,
   unconditionally and with no liminf. Two elementary lemmas (descent requires
   contraction; `C_h ≤ h·3^(h-1)` before onset) bound `m` by
   `M(h) = ⌊h·3^(h-1)/(2^(A*(h)) − 3^h)⌋`, whose max over that range is
-  `9.85 × 10¹¹` — nine orders below Bařina's `2^71`. Records of `M` sit at the
+  `9.85 × 10¹¹` (nine orders below Bařina's `2^71`). Records of `M` sit at the
   convergents and semiconvergents of `log₂3`, i.e. the resonance lattice.
   Separately, no odd `x > 1` up to `1.45 × 10⁹` contracts before it descends.
   [`contribution/packets/2026-07-24-contraction-onset/`](contribution/packets/2026-07-24-contraction-onset/)
@@ -160,7 +160,7 @@ a premise. This remains the only live route whose success condition is
   k(n) ≈ 1.343n − 1.774 (float64 measurement, not a theorem). [`contribution/packets/2026-07-22-deep-fourier-scan/`](contribution/packets/2026-07-22-deep-fourier-scan/)
 - **Lean 4 certificates (zero sorry).** `formal/` (plain Lean 4 core, no
   mathlib, toolchain v4.31.0): eight modules compile with empty axiom
-  bases beyond the classical triple — Terras bijection (Theorem 1),
+  bases beyond the classical triple: Terras bijection (Theorem 1),
   two-branch-family non-universality (Theorem 4), parity-block collision
   principle, pigeonhole, chain closure (the chain frequencies are an
   invariant subsystem of the proved recursion; k ↦ k−a index dynamics),
@@ -177,13 +177,13 @@ a premise. This remains the only live route whose success condition is
   layers (margin ≥ 0.239, w₁ ∈ [0.504, 0.647], flat tail slope
   −2.7e-7/layer); Δk ∈ {1,2} throughout (578/419). **The drift fork
   breaks toward slope log₂3:** the ≈0.118/layer δ drift does NOT
-  persist — full-range linear fit gives 4.35e-4/layer (tail 2.8e-5),
+  persist: full-range linear fit gives 4.35e-4/layer (tail 2.8e-5),
   ranking log > sqrt > linear on both full range and tail; δ(n) ∈ [3.09,
   7.26], implied k-slope 1.5845 vs log₂3 = 1.58496. The dominance ⇒
   odometer gap is real but closing: on Δk = 2 layers the feed sits one
   above the old peak with ρ_n ≥ 0.9387, fit slope +3.8e-6/layer. The
   single-threshold rule dies for n ≥ 500. Non-resonant background decays
-  ~3^{−n/2} while M_n ~ e^{−2.48√n} — the peak separates exponentially;
+  ~3^{−n/2} while M_n ~ e^{−2.48√n}: the peak separates exponentially;
   no chain-escape signature.
   [`contribution/packets/2026-08-01-odometer-dominance/`](contribution/packets/2026-08-01-odometer-dominance/)
 - **Plateau drift test to n = 20.** C-kernel layer recursion (n=17: 80 s →
@@ -191,7 +191,7 @@ a premise. This remains the only live route whose success condition is
   n ≈ 22 p₂ > 0.95 crossing prediction **falsified on schedule** (p₂(20) =
   0.8013 vs extrapolated 0.94); new parity alternation of w_n(0.05);
   decay and chain laws intact (float64 measurements). [`contribution/packets/2026-07-23-plateau-drift-test/`](contribution/packets/2026-07-23-plateau-drift-test/)
-  **⚠ The p₂ reading above is superseded** — see the streaming packet: the
+  **⚠ The p₂ reading above is superseded**: see the streaming packet. The
   p₂ extrapolation was misspecified (parity is a proxy for Δk), so the
   "falsification" was not evidence about the trend.
 - **Streaming depth n = 21.** Layer certified without ever materialising it
@@ -200,7 +200,7 @@ a premise. This remains the only live route whose success condition is
   M₂₁ = 0.0078721330, k = 28, p₂ = 0.887281 (**all-time high**), L(0.2) = 4;
   no kill criterion fired. Two corrections to the predecessor's reading:
   (1) p₂ direction is fixed by Δk(n) = k(n)−k(n−1), with Δk ≥ 2 ⟺ p₂ rises,
-  **15/15 transitions n = 7..21** — parity was a proxy that breaks at the
+  **15/15 transitions n = 7..21**: parity was a proxy that breaks at the
   first consecutive Δk = 2 pair (n = 20, 21); refit on the Δk = 2 subsequence
   puts the 0.95 crossing at n ≈ 32, with n = 21 above trend.
   (2) Direct P6 branch comparison on the M_n decay law (never run before)
@@ -222,19 +222,19 @@ a premise. This remains the only live route whose success condition is
   Bernoulli(1/2) measure **zero** but Hausdorff dimension
   **≥ H(α) ∈ (0.949952152, 0.949957233)**, by containment of the
   Besicovitch–Eggleston level set. Exact rational bounds, each certified by one
-  integer comparison. Consequence: density and measure arguments — Tao's
-  included — are **structurally blind** to the remaining gap, and it is far too
+  integer comparison. Consequence: density and measure arguments (Tao's
+  included) are **structurally blind** to the remaining gap, and it is far too
   large to dismiss as degenerate. [`contribution/code/dimension_bracket.py`](contribution/code/dimension_bracket.py)
 - **The Mahler tower, and where it breaks.** For every letter-coding of a
   fixed point of a k-uniform morphism, Φ(q) is the value at the rational point
   (z,y) = (2, 3^(−τ)) of an explicit d-dimensional functional system with
   substitution (z,y) ↦ (z^k, y^M), M the incidence matrix. **The mixed bases 2
-  and 3 do not obstruct the equation** — they are absorbed by the monomial
+  and 3 do not obstruct the equation**: they are absorbed by the monomial
   substitution. They obstruct the **evaluation point**: the y-coordinates are
   2-adic units, the boundary case excluded by every form of Mahler's method,
   and the induced one-variable tower converges iff τM^e → 0 in ℤ₂^d. Of the ten
   then-open supercritical survivors, **6 fail that condition and 4 satisfy it**
-  — a split no previous instrument here could see. All ten verdicts are proved
+  (a split no previous instrument here could see). All ten verdicts are proved
   (F₂ pigeonhole, not an extrapolation). Closes `TARGETS.md` bounded check 1
   affirmatively and relocates the obstruction. The 2026-08-01 automatic-density
   corollary now closes all ten without Mahler theory. Prior art searched:
@@ -252,13 +252,13 @@ a premise. This remains the only live route whose success condition is
 ## BLOCKED
 
 - **No complexity-consuming instrument exists.** Searched 2026-07-25. Every
-  saturation in `TARGETS.md` has one cause — Corollary 4 is a *lower* bound, so
-  it kills only simple objects — and the literature has no converse. Structural
+  saturation in `TARGETS.md` has one cause: Corollary 4 is a *lower* bound, so
+  it kills only simple objects, and the literature has no converse. Structural
   reason: factor complexity is an invariant of the **orbit closure**, while
   `Φ(q) ∈ ℚ_odd` is a condition on a **single point**; high complexity makes the
   closure large and the arithmetic hypothesis invisible. ×2×3 rigidity
   (Furstenberg, Rudolph, EKL) needs a jointly invariant measure of positive
-  entropy — which is what one would be proving. **Redirect:** change the
+  entropy (which is what one would be proving). **Redirect:** change the
   hypothesis from "low complexity" to "automatic/morphic" and switch to
   **Mahler's method**, which is indifferent to complexity level. Two bounded
   checks first: the mixed-base `(2,3)` functional equation, and a 2-adic form of
@@ -280,7 +280,7 @@ a premise. This remains the only live route whose success condition is
   families fail provably, the `TARGETS.md` §1 circularity criterion fired on
   the smallest case (`y=27, L=20`), and the missing implication is named:
   permanence past the handoff state. The branch itself remains open and
-  unentered — only the mechanism is dead.
+  unentered: only the mechanism is dead.
   [`contribution/packets/2026-08-01-amplification-cylinder-nogo/`](contribution/packets/2026-08-01-amplification-cylinder-nogo/)
 - **Theorem A machine-checked (tracking time = v₂(x−y)).** The nogo packet's
   Theorem A and Corollary A1 are now Lean results:
@@ -295,14 +295,14 @@ a premise. This remains the only live route whose success condition is
   packet instance (`y = 27`, `L = 20`) with zero mismatches.
   [`formal/Formal/TrackingTime.lean`](formal/Formal/TrackingTime.lean)
 - **Critical Sturmian shadow measured + connected to López–Stoll 2009.**
-  `Φ` on the characteristic Sturmian word of slope `log₃2` — the canonical
-  survivor at the exact critical density — shows generic digit statistics
+  `Φ` on the characteristic Sturmian word of slope `log₃2` (the canonical
+  survivor at the exact critical density) shows generic digit statistics
   to `K = 4096` (two exact computation paths, matched controls, K1–K3 all
   clean). Prior-art pass: López–Stoll, INTEGERS 9 (2009) 141–162 already
   give a CF-convergent series for `Φ(¹c_α)` and an explicit 2-adic
   continued fraction for `−1/Φ(¹c_α)`; the canonical critical word's
   realizability is thus equivalent to the arithmetic of one computable
-  expansion driven by the CF of `α = log₃2` — the reciprocal shift of the
+  expansion driven by the CF of `α = log₃2`: the reciprocal shift of the
   log₂3 prefix certified exact in `Formal.BeattyKill`
   (`[1;1,1,2,2,3,1,5,2,23,…]` ↔ `[0;1,1,1,2,2,3,1,5,2,23,…]`). Named
   follow-up in TARGETS §2.
@@ -321,7 +321,7 @@ a premise. This remains the only live route whose success condition is
   k(n) and M_n to 7.5 × 10⁻¹⁴ against the certified layer engines on the
   n = 6..21 window. Over that **shallow window only**, δ(n) in
   k(n) = n·log₂3 − δ(n) drifted ≈ 0.118/layer with δ ∈ [3.09, 6.12]. That
-  linear-δ reading **does not survive** to n = 1000 — see ESTABLISHED
+  linear-δ reading **does not survive** to n = 1000: see ESTABLISHED
   odometer-dominance (full-range slope ~4.35×10⁻⁴/layer; model ranking
   prefers logarithmic δ). a = 1 dominance and chain-mass closure remain
   theorem candidates; Lean certificates cover the Beatty kill and the
@@ -335,14 +335,14 @@ a premise. This remains the only live route whose success condition is
 - **The critical density, liminf s_L/L = log₃2 exactly.** The whole remaining
   gap on the symbolic side, once López–Stoll 2021 is combined with the drift
   wall. Frequency-based arguments are vacuous there by construction; the
-  factor-complexity bound is the only instrument that still bites, and it is
+  factor-complexity bound is the remaining instrument, and it is
   also the one thing in this repository the priority search did not find in
   prior art. [`PRIORITY.md`](PRIORITY.md)
 - **No bound on L(n).** No proved bound on L(n) beyond n ≤ 13; measurements
   run to n = 20 (drift-test packet). [`contribution/packets/2026-07-22-plateau-escape-weight/`](contribution/packets/2026-07-22-plateau-escape-weight/)
 - **Cycle exclusion wall at m = 21.** The next layer (21, 34) has
-  5.7 × 10⁸ valuation words per phase — feasible but not worthwhile: Hercher/Bařina
-  dominate the atlas bound by ~11 orders of magnitude. [`contribution/packets/2026-07-23-cycle-exclusion-extension/`](contribution/packets/2026-07-23-cycle-exclusion-extension/)
+  5.7 × 10⁸ valuation words per phase (feasible but not worthwhile: Hercher/Bařina
+  dominate the atlas bound by ~11 orders of magnitude). [`contribution/packets/2026-07-23-cycle-exclusion-extension/`](contribution/packets/2026-07-23-cycle-exclusion-extension/)
 - **Remaining formalization gaps.** The realizability criterion Φ(q)
   needs 2-adic machinery (mathlib `PadicInt`), and the fold non-conjugacy
   screen needs KMP-automaton formalization; cycle exclusion is
@@ -353,16 +353,16 @@ a premise. This remains the only live route whose success condition is
 ## NEXT
 
 **Session method, lessons and transfer audits: [`meta/`](meta/README.md).**
-Every session ends with a `meta/LEDGER.md` entry — strategy, what worked, what
-failed, mistakes, lesson. A session without one produces no compounding.
+Every session ends with a `meta/LEDGER.md` entry (strategy, what worked, what
+failed, mistakes, lesson). A session without one produces no compounding.
 
 **Ranked attack targets with odds, fallbacks and kill criteria:
 [`TARGETS.md`](TARGETS.md).** Read it before choosing work. Summary of the
-ranking by importance-if-landed: (1) amplification — the only never-entered
+ranking by importance-if-landed: (1) amplification, the only never-entered
 half of the architecture; (2) the critical-density gap for arbitrary
 non-automatic words; (3) non-uniform morphic transcripts; (4) contraction
-onset to infinity — **closed door**, capped by construction at ~10¹⁰ steps
-regardless of Diophantine input; (5) the formal-conjectures port. Automatic
+onset to infinity (**closed door**, capped by construction at ~10¹⁰ steps
+regardless of Diophantine input); (5) the formal-conjectures port. Automatic
 and uniform-morphic transcripts are closed by the 2026-08-01 density corollary.
 
 The individual entries below remain accurate; `TARGETS.md` orders them and
@@ -371,7 +371,7 @@ adds the ones that were missing.
 - **formal-conjectures contribution.** Target: the Collatz section of
   google-deepmind/formal-conjectures (one file today: bare `collatzStep` +
   conjecture). Route (corrected 2026-07-23 after external review; still
-  current): port **statements only** — their CONTRIBUTING caps in-repo
+  current): port **statements only**. Their CONTRIBUTING caps in-repo
   proofs at ~25–50 lines; longer proofs are hosted here and linked via
   `@[formal_proof using lean4 at "<commit url>"]`, which our zero-sorry
   `formal/` modules satisfy (two-branch, Terras, collision, chain, Beatty,
@@ -381,7 +381,7 @@ adds the ones that were missing.
   in scope as `API` support or belongs in mathlib. The stronger long-term
   contribution is a Terras-accelerated equivalent formulation of Collatz
   (`research open`), which first needs a Lean proof of
-  `collatzStep reaches 1 ↔ T reaches 1` — not yet formalized. Gates: Google
+  `collatzStep reaches 1 ↔ T reaches 1` (not yet formalized). Gates: Google
   CLA; pre-PR issue posted by the repo owner. [`formal/`](formal/)
 - **Shadow-barrier exploratory integration.** Exact two-metric barrier for
   rational shadows (real divergence vs 2-adic convergence along near-neutral

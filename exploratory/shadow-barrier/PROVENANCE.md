@@ -1,4 +1,4 @@
-# Provenance — shadow-barrier packet
+# Provenance: shadow-barrier packet
 
 - **Source:** chatgpt-thread-1784792218410 (ChatGPT 5.6 Sol, two-metric shadow-barrier note + exact verifier). Copied verbatim from `/Users/benjaminpham/Documents/Codex/2026-07-23/referenced-chatgpt-conversation-this-is-untrusted/outputs/` on 2026-07-23; originals unmodified. The `.DS_Store` in the source directory is not an artifact and was skipped.
 - **Status:** EXPLORATORY. Not a proved contribution to the atlas. The main theorem (Theorem 2) is conditional on the existence of a nonperiodic orbit with `T^L(N) >= N` for every `L`, and the packet constructs no orbit, no cycle, and no infinite-path exclusion.
@@ -20,7 +20,7 @@ no floats anywhere in the certified path.
 
 - **Conditional, not constructive.** Theorem 2 assumes an `N` with a nonperiodic orbit satisfying `T^L(N) >= N` for all `L`. No such `N` is constructed or shown to exist; every conclusion about `x_L` is vacuous unless a divergent least counterexample exists.
 - **Cylinder pruning is not orbit control.** Equation (4) removes an arithmetic progression from the *divergent least-counterexample search* only. It does not remove the parity word (the Terras bijection guarantees every word occurs), and it bounds nothing about excursions of surviving starts.
-- **Parity shadows preserve parity, not statistics.** The shadow shares the finite parity word but does not preserve real-valued record height, stopping time, or Benford data — the memo itself concedes this. So `x_L -> N` 2-adically says nothing about orbit statistics of `N`.
+- **Parity shadows preserve parity, not statistics.** The shadow shares the finite parity word but does not preserve real-valued record height, stopping time, or Benford data (the memo itself concedes this). So `x_L -> N` 2-adically says nothing about orbit statistics of `N`.
 - **The two-metric split is the realizability wall restated.** Any rational with odd denominator can impersonate any finite parity prefix (Bernstein/Terras bijection). "Real blow-up vs 2-adic convergence" of the shadow sequence is a consequence of the *assumed* counterexample, not new control over actual integer orbits.
 - **Near-neutrality is assumed, not proved.** The blow-up (8) requires a contractive subsequence with `3^{s_L}/2^{L} -> 1`. Whether any hypothetical divergent orbit has such a subsequence is open; the theorem does not establish it.
 - **No improvement on known exclusion bounds.** Verifying all words through length 12 does not extend the classical lower bounds on nontrivial cycle length (via continued fractions of `log 3 / log 2`) or the verified convergence range; the pruning criterion is a finite restatement of Terras-style descent.
