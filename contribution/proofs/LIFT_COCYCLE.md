@@ -1,4 +1,4 @@
-# Transcript lift cocycle — first realizability probe
+# Transcript lift cocycle: first realizability probe
 
 **Date:** 2026-07-19  
 **Status:** exact finite theorem + independently checked finite oracle; no Collatz
@@ -106,11 +106,11 @@ incremental, and machine-checkable. It does not make the decision problem easy.
 
 Files:
 
-- `contribution/code/fence/transcript_lift_oracle.py` — quotient recurrence plus independent
+- `contribution/code/fence/transcript_lift_oracle.py`: quotient recurrence plus independent
   modular-series path;
-- `contribution/code/fence/test_transcript_lift_oracle.py` — exhaustive direct Terras oracle for
+- `contribution/code/fence/test_transcript_lift_oracle.py`: exhaustive direct Terras oracle for
   all words through length 10 and positive integers `1..1000`;
-- `contribution/code/fence/lift_results.json` — exact structured-prefix readout.
+- `contribution/code/fence/lift_results.json`: exact structured-prefix readout.
 
 The two production paths share only input bits:
 
@@ -159,8 +159,8 @@ problem; dual annihilators cancel by counting each edge twice.
 
 That mechanism does **not** transplant directly. Collatz finite windows already
 glue exactly, so there is no remaining finite overlap defect for linear algebra
-to kill. The legitimate transfer is methodological: express the residual global
-condition as exact membership and search for an annihilator or rigidity theorem.
+to kill. Transfer the method: express the residual global condition as exact
+membership and search for an annihilator or rigidity theorem.
 
 ### IMO 2026 repository
 
@@ -168,8 +168,8 @@ The linked [README](https://github.com/AxiomMath/IMO2026/blob/main/README.md)
 attributes the six Lean solutions to **AxiomProver**, an autonomous multi-agent
 Lean system; the inspected source does not attribute them to ChatGPT. The useful
 transfer is artifact discipline: exact theorem statements, compositional proof
-files, pinned Lean version, and independent verification. The smallest honest
-Lean target here is the lift recurrence—not the Collatz conjecture.
+files, pinned Lean version, and independent verification. The smallest
+Lean target here is the lift recurrence, not the Collatz conjecture.
 
 ### Collatz Master Compilation
 
@@ -182,18 +182,17 @@ Retained:
 
 Rejected as proof steps: phenomenology, metaphysics, unsupported independence
 claims, general-Collatz undecidability transferred to fixed `3n+1`, and a demand
-for an “alien” formal language. Those are heuristics or category errors until
+for an “alien” formal language. Those remain heuristics or category errors until
 they produce exact lemmas.
 
 ## Metadynamical Geometry audit
 
 The first adversarial audit found that the initial field sketch largely renames
 parameterized dynamics, fibered total spaces, structural stability, and ordinary
-momentum. The document therefore fails its own novelty gate **at present**.
+momentum. It fails its own novelty gate **at present**.
 
-The lift cocycle is a useful stress test, not evidence of a new field. It fits
-better as transport across a tower of finite-resolution constraint sheets. The
-potentially useful general object is narrower:
+The lift cocycle is a stress test, not evidence of a new field. The useful
+object is narrower:
 
 > a machine-checkable certificate together with the exact radius or domain over
 > which it transports without losing validity.
@@ -209,14 +208,14 @@ structured-family ranking. Four returned only setup/status text and supplied no
 accepted mathematical content.
 
 ```text
-run-mrriwrth-acils2  substantive — gluing/section formulation
-run-mrriwrtu-eugnts  substantive — dual-path oracle design
-run-mrriwru9-aaggrg  substantive — novelty rejection/salvage
-run-mrriwrvd-tm20de  substantive — 2-automatic family ranking
-run-mrriwrur-x50yro  incomplete  — CDC transfer
-run-mrriwrto-8sbnbb  incomplete  — IMO/Lean target
-run-mrriwruc-f6nixr  incomplete  — compilation audit
-run-mrriwrv1-gf664u  incomplete  — independent prefix derivation
+run-mrriwrth-acils2  substantive: gluing/section formulation
+run-mrriwrtu-eugnts  substantive: dual-path oracle design
+run-mrriwru9-aaggrg  substantive: novelty rejection/salvage
+run-mrriwrvd-tm20de  substantive: 2-automatic family ranking
+run-mrriwrur-x50yro  incomplete:  CDC transfer
+run-mrriwrto-8sbnbb  incomplete:  IMO/Lean target
+run-mrriwruc-f6nixr  incomplete:  compilation audit
+run-mrriwrv1-gf664u  incomplete:  independent prefix derivation
 ```
 
 Incomplete worker output is a failure, not evidence. CDC, IMO, compilation, and

@@ -21,7 +21,7 @@ be its fixed point. Let \(\beta\) be the frequency of `1` in \(q\), and put
 \alpha=\log_3 2.
 \]
 
-### Theorem — primitive uniform subcritical obstruction
+### Theorem: primitive uniform subcritical obstruction
 
 If
 
@@ -187,20 +187,17 @@ Both \(1/2\) and \(1/3\) are already below the certified lower bound
 
 ## What was deleted from the search
 
-The theorem removes the entire family described above without enumerating
-starting integers or extending finite trajectories. In the five-step
-engineering language:
+The theorem removes the entire family without enumerating starting integers
+or extending finite trajectories.
 
-1. **Question:** replace "looks chaotic" with the exact rational-realization
-   predicate \(\Phi(q)\in\mathbb Q_{\mathrm{odd}}\).
-2. **Delete:** discard every primitive uniform aperiodic fixed point with
+1. **Question:** the exact predicate \(\Phi(q)\in\mathbb Q_{\mathrm{odd}}\).
+2. **Delete:** every primitive uniform aperiodic fixed point with
    \(\beta<\log_3 2\); it cannot even be rationally realized.
-3. **Simplify:** reduce each substitution to its incidence matrix, fixed-point
-   property, and factor language.
-4. **Accelerate:** use exact matrix arithmetic and bounded prefix diagnostics
-   only as controls for theorem hypotheses.
-5. **Automate:** emit a deterministic JSON record and targeted tests, while
-   leaving the infinite theorem in the proof layer.
+3. **Simplify:** incidence matrix, fixed-point property, and factor language.
+4. **Accelerate:** exact matrix arithmetic; bounded prefix diagnostics only
+   as controls for theorem hypotheses.
+5. **Automate:** deterministic JSON and targeted tests; the infinite theorem
+   stays in the proof layer.
 
 ## Exact boundary of the advance
 
@@ -215,11 +212,10 @@ This theorem does **not** cover:
 - high-entropy transcripts;
 - the proof that every positive integer eventually reaches `1`.
 
-The next promising split is therefore precise: investigate supercritical or
-critical automatic words through unbounded pressure, and investigate whether
-the ordinary-integer lift condition can coexist with that pressure. Extending
-the present theorem by merely testing longer prefixes is a kill path; the
-missing bridge is infinite and arithmetic.
+Next split: supercritical or critical automatic words through unbounded
+pressure, and whether the ordinary-integer lift condition can coexist with
+that pressure. Extending this theorem by testing longer prefixes is a kill
+path; the missing bridge is infinite and arithmetic.
 
 ## Executable evidence
 

@@ -5,7 +5,7 @@ WHY THIS EXISTS.  The plateau-drift-test engine holds the layer state
 resident: layer n costs 3^(n-1) complex128.  That is 17.3 GiB at n = 20 and
 52.0 GiB at n = 21, and the transport step needs the old and new layers
 simultaneously (69.3 GiB at n = 21).  The drift-test memo records n = 20 as
-"the honest ceiling of this engine on this machine" (36 GB).  The wall is
+"the ceiling of this engine on this machine" (36 GB).  The constraint is
 memory, not arithmetic: the n = 21 transport is only ~3x the n = 20 work.
 
 THE OBSERVATION.  Nothing downstream needs the layer as an array.  Per layer

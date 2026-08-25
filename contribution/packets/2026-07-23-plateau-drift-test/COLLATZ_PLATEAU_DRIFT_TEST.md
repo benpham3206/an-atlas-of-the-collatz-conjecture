@@ -1,14 +1,13 @@
-# Plateau drift test: the near-peak profile to depth n = 20, exact escape-weight sweeps at all depths, and the failure of the n ≈ 22 crossing on the current trend
+# Plateau drift test: near-peak profile to n = 20, exact escape-weight sweeps, n ≈ 22 crossing fails on the current trend
 
 **Date:** 23 July 2026
-**Status:** measurement packet. **No new theorems.** The proved statements
-of the predecessor packets (syracuse-fourier Lemma 2; scalar-phase
-Theorems S1/S3; plateau-escape-weight P1–P6) are re-verified here at
-greater depth and **asserted** by the verifier; everything else is a
-float64 hypothesis-generator and is labelled as such. **Not** a proof of
-Collatz, **not** a counterexample, **not** a proof of the conjectured
-\(\exp(-c\sqrt n)\) decay, and the \(n\le20\) window determines nothing
-about asymptotics (see §8). No literature-priority claim.
+**Status:** measurement packet. **No new theorems.** Predecessor proved
+statements (syracuse-fourier Lemma 2; scalar-phase Theorems S1/S3;
+plateau-escape-weight P1–P6) are re-verified at greater depth and asserted
+by the verifier. Everything else is a float64 hypothesis-generator and is
+labelled as such. Not a proof of Collatz, not a counterexample, and not a
+proof of the conjectured \(\exp(-c\sqrt n)\) decay. The \(n\le20\) window
+determines nothing about asymptotics (see §8). No literature-priority claim.
 
 **Companion executable evidence:** `verify_plateau_drift_test.py`,
 `plateau_drift_kernel.c`, `test_verify_plateau_drift_test.py`,
@@ -19,20 +18,20 @@ about asymptotics (see §8). No literature-priority claim.
 ## 1. The prediction under test (stated up front)
 
 The plateau-escape-weight packet (P6, memo §"Measured tightness" and
-closing discussion) measured an upward drift of the near-peak profile —
-\(p_1,p_2,p_3\) slopes \(+0.011,+0.024,+0.019\) per layer over
-\(n=8..14\) — and noted that *linear* extrapolation puts \(p_2>0.95\)
+closing discussion) measured an upward drift of the near-peak profile
+(\(p_1,p_2,p_3\) slopes \(+0.011,+0.024,+0.019\) per layer over
+\(n=8..14\)) and noted that linear extrapolation puts \(p_2>0.95\)
 (the first quantization-visible signature of L-creep at \(\varepsilon=0.05\),
 i.e. \(w_n(0.05)\) dropping below \(1/4\)) near \(n\approx22\): "a
 falsifiable float64 prediction, not a theorem." This packet exists to
 fire or confirm that prediction.
 
-**Result: the prediction FAILS on schedule.** Recomputing the fit from
+**Result:** the prediction fails on schedule. Recomputing the fit from
 the reproduced \(n=8..14\) table (same definitions, regression-checked to
 \(10^{-9}\)) gives slope \(+0.02375\), crossing \(n\approx20.4\). Measured:
-\(p_2(18)=0.8003\), \(p_2(19)=0.7213\), \(p_2(20)=0.8013\) — at the
+\(p_2(18)=0.8003\), \(p_2(19)=0.7213\), \(p_2(20)=0.8013\). At the
 predicted crossing layer, \(p_2\) reads \(0.80\), residual \(-0.140\)
-against the extrapolation. The drift *continues* but at roughly one
+against the extrapolation. The drift continues but at roughly one
 third of the old rate and with a dominant parity oscillation; refit
 crossings move to \(n\approx42\) (full window), \(n\approx33\) (even
 branch), \(n\approx79\) (odd branch). Correspondingly \(w_n(0.05)\)
@@ -47,11 +46,11 @@ Kill criteria for this packet (all **NOT FIRED**, §7):
    decay).
 3. \(p_j\) plateauing or reversing outright (favors the
    \(L\)-bounded \(\Rightarrow\) exponential branch). *Partially
-   observed — a stall, not a reversal; this is the packet's main
+   observed: a stall, not a reversal; this is the packet's main
    measurement, not an anomaly.*
 4. Any S1/S3/Lemma 2 control failure at any checked layer.
 
-## 2. Why the old engine died at n = 18 (diagnosis) and the new engine
+## 2. Why the old engine stopped at n = 18 (diagnosis) and the new engine
 
 The deep-fourier-scan engine certified \(n=17\) in 80 s and was killed
 past 300 s constructing layer 18. Post-mortem, three compounding costs:
@@ -59,19 +58,19 @@ past 300 s constructing layer 18. Post-mortem, three compounding costs:
 - **Dense layer construction.** \(P_n\) is a float64 array of length
   \(3^n\) built by 40 full-array uint64 multiply-mod passes; each pass
   materialises several \(3^n\)-sized temporaries (`X`, `t`, masks,
-  gathers) — \(\sim\)15 GB of live temporaries at \(n=18\) with heavy
+  gathers): \(\sim\)15 GB of live temporaries at \(n=18\) with heavy
   allocator churn, \(\sim\)40 sequential passes over 3.1 GB each.
-- **A full FFT nobody needed.** The Fourier transform of length
+- **A full FFT unused by the measurements.** The Fourier transform of length
   \(3^{18}=387{,}420{,}489\) (radix-3, non-power-of-two, large constant)
   allocates a 6.2 GB complex128 output plus internal twiddle/work
-  buffers — yet only the \(2\cdot3^{17}\) **unit** frequencies are ever
+  buffers, yet only the \(2\cdot3^{17}\) unit frequencies are ever
   read.
 - **Per-layer auxiliary arrays** of length \(2\cdot3^{n-1}\) for the
   escape-weight sweeps.
 
-**The replacement engine eliminates all three.** The character
-\(\widehat c_n\) itself is propagated — no dense \(P_n\), no FFT — by the
-*proved* recursion identity of the syracuse-fourier packet,
+The replacement engine eliminates all three. The character
+\(\widehat c_n\) itself is propagated (no dense \(P_n\), no FFT) by the
+proved recursion identity of the syracuse-fourier packet,
 \(\widehat c_n(\xi)=\sum_{a\le40}2^{-a}e(-\xi u_a/3^n)\,
 \widehat c_{n-1}(\xi u_a\bmod 3^{n-1})\), carried on **half-unit-indexed
 complex128 state**: units \(0<\xi<3^n/2\), index
@@ -80,7 +79,7 @@ half filled by conjugate symmetry (reality of \(P_n\)). The inner loop
 is a C kernel (`plateau_drift_kernel.c`, clang -O3, IEEE arithmetic, no
 fast-math, pthreads over disjoint output ranges, deterministic) with two
 structural tricks: \(\nu_a=\xi u_a\bmod 3^n\) is carried *incrementally*
-across consecutive outputs (one add + conditional subtract per tap — no
+across consecutive outputs (one add + conditional subtract per tap: no
 64-bit division in the hot loop), and the circle factor
 \(e^{-2\pi i\nu/3^n}\) is evaluated as a product of two exact
 root-of-unity tables (\(3^{\lfloor n/2\rfloor}\times
@@ -89,7 +88,7 @@ path over the alternatives: numpy vectorisation of the same transport is
 latency-bound on 40 random gathers per output (\(\sim\)45 min projected
 at \(n=19\)); a pruned FFT still needs the dense \(P_n\); the walk
 structure offers no log-coordinates shortcut because the phase factor is
-not a function of the discrete log — that non-smoothness *is* the
+not a function of the discrete log. That non-smoothness is the
 intrinsic-phase problem this program studies.
 
 Two further upgrades fall out of the structure:
@@ -104,9 +103,9 @@ Two further upgrades fall out of the structure:
   tightness identity \(w_n=2^{-L}-2^{-40}\) is now certified, not
   sampled, through \(n=20\).
 - **Memory.** Two state buffers at \(n=20\): \(3^{19}\) complex128
-  \(=18.6\) GB each, \(\sim\)25 GB peak — fits the 36 GB Mac. \(n=21\)
-  needs 56 GB per buffer (and 128-bit index arithmetic): it does **not**
-  fit. \(n=20\) is the honest ceiling of this engine on this machine;
+  \(=18.6\) GB each, \(\sim\)25 GB peak, which fits the 36 GB Mac. \(n=21\)
+  needs 56 GB per buffer (and 128-bit index arithmetic): it does not
+  fit. \(n=20\) is the ceiling of this engine on this machine;
   per the arithmetic discipline, nothing was downgraded to float32 /
   complex64 to get here.
 
@@ -127,9 +126,9 @@ published \(+0.0114/+0.0238/+0.0186\) to \(10^{-12}\).
 
 ## 3. What was extended (all float64 measurements unless labelled exact)
 
-Certified depth is now **\(n=20\)** (\(3^{20}=3{,}486{,}784{,}401\)
+Certified depth is now \(n=20\) (\(3^{20}=3{,}486{,}784{,}401\)
 residues; \(2\cdot3^{19}\) unit frequencies). Default verifier runtime
-**165 s** wall clock (36 GB Mac; transport 79 s for the \(n=20\) layer,
+165 s wall clock (36 GB Mac; transport 79 s for the \(n=20\) layer,
 \(23\) s for \(n=19\), everything else \(\le8\) s per layer; dense
 cross-check, regression, exact BSGS, and all measurements included).
 
@@ -151,20 +150,20 @@ cross-check, regression, exact BSGS, and all measurements included).
   \(\le4/\le6/\le8\) at \(\varepsilon=0.05/0.1/0.2\).
 - **Every near-peak frequency is on the chain, certified.** For
   \(j=0..8\), the profile point \(\xi^*2^{-j}\) equals
-  \(\pm2^{k(n)-j}\) by an exact integer check *and* an independent BSGS
+  \(\pm2^{k(n)-j}\) by an exact integer check and an independent BSGS
   discrete log, at every layer.
 - **Exact chain phases at depth (P1 machinery).** Dominant-pair scalar
   misalignment certified as exact Fractions: \(2^{21}/3^{18}\) at
   \(n=18\), \(2^{22}/3^{19}\) at \(n=19\), \(2^{24}/3^{20}\) at \(n=20\)
-  (\(0.00541,0.00361,0.00481\)) — the no-wrap hypothesis \(2^k<3^n\)
+  (\(0.00541,0.00361,0.00481\)). The no-wrap hypothesis \(2^k<3^n\)
   holds with margin at every new layer.
 - **Reduction machinery exact at depth.** S1 max error
   \(2.2\times10^{-19}\) (\(n=9\)), \(6.8\times10^{-21}\) (\(n=12\)); S3
-  holds at every resolved layer with *exact* escape weights; Lemma 2
+  holds at every resolved layer with exact escape weights; Lemma 2
   holds at every layer \(n\le15\) (dense control).
 - **Phase bite at the peak.** \(\rho/\)triangle-bound for the
   transitions \(14{\to}15\dots19{\to}20\): \(0.970,0.960,0.975,0.968,
-  0.980,0.974\) — a weaker intrinsic-phase contraction than the
+  0.980,0.974\). A weaker intrinsic-phase contraction than the
   \(0.90\)–\(0.95\) measured in the \(n\le13\) window (measured, not
   asserted).
 
@@ -173,13 +172,13 @@ cross-check, regression, exact BSGS, and all measurements included).
 Every near-peak quantity in the new window alternates with the parity of
 \(n\), exactly or near-exactly:
 
-- \(w_n(0.05)\) alternates **exactly** \(1/2,1/4\) for \(n=13..20\)
+- \(w_n(0.05)\) alternates exactly \(1/2,1/4\) for \(n=13..20\)
   (even/odd), i.e. \(L(n,0.05)=1+(n\bmod2)\) in that window; \(w_n(0.1)\)
   alternates \(1/4,1/8\); \(L(n,0.1)=3\) (even) vs \(2\) (odd).
 - \(p_2\) splits into two branches: even \(n\)
   \(0.787,0.800,0.801\) (\(n=16,18,20\)); odd \(n\)
-  \(0.684,0.709,0.721\) (\(n=15,17,19\)) — the even branch's last
-  two-layer increment is \(+0.0010\), i.e. **visibly saturating**.
+  \(0.684,0.709,0.721\) (\(n=15,17,19\)). The even branch's last
+  two-layer increment is \(+0.0010\), i.e. visibly saturating.
 - The bad chain blocks are parity-locked in the new window
   (\(n=14..20\)): at even \(n\), \(B(0.05)=\{\pm2^{k}\}\) (indices
   \(\{0,0\}\)); at odd \(n\), \(B(0.05)=\{\pm2^{k},\pm2^{k+1}\}\)
@@ -201,45 +200,45 @@ old \(+0.024\)/layer "drift" was oscillation phase, not trend.
 
 - **Old fit, recomputed** (window \(n=8..14\), reproduced table):
   slope \(+0.023753\)/layer, intercept \(0.46652\), crossing
-  \(p_2=0.95\) at \(n\approx20.35\) — sharper than the memo's rough
-  "\(\approx22\)", and it lands *inside* the newly measured window:
+  \(p_2=0.95\) at \(n\approx20.35\), sharper than the memo's rough
+  "\(\approx22\)", and it lands inside the newly measured window:
   the prediction is tested directly, not by further extrapolation.
-- **Verdict: NOT CONFIRMED — the crossing does not occur on the
-  predicted schedule.** \(p_2(20)=0.8013\) where the law requires
+- **Verdict: not confirmed.** The crossing does not occur on the
+  predicted schedule. \(p_2(20)=0.8013\) where the law requires
   \(\approx0.94\). All six new residuals are negative; the trend deficit
   is \(\sim0.14\) and grows on the odd branch.
 - **What replaces it:** new-layers-only slope (\(n=15..20\))
   \(+0.0138\)/layer; full-window (\(n=8..20\)) slope \(+0.0076\)/layer
   (crossing \(n\approx41.9\)); parity-branch slopes \(+0.0101\) (even,
   crossing \(n\approx33.3\)) and \(+0.0036\) (odd, crossing
-  \(n\approx79.0\)). Honest statement: the drift *toward* flatness
-  continues but weakened by a factor of \(\sim3\), the oscillation
-  dominates the trend, and the crossing time is now fit-dominated — the
-  data no longer constrain it within the window.
+  \(n\approx79.0\)). The drift toward flatness continues but weakened
+  by a factor of \(\sim3\); the oscillation dominates the trend; the
+  crossing time is now fit-dominated. The data no longer constrain it
+  within the window.
 - **Dichotomy reading (P6):** the window remains in resolution (ii) in
   direction (upward drift, L-creep at \(\varepsilon=0.2\)), but the
-  stall is *mild* evidence toward the stronger alternative
+  stall is mild evidence toward the stronger alternative
   (\(L\) bounded \(\Rightarrow\) uniform exponential decay) relative to
-  the linear-creep picture. The drift has **not** reversed, so
+  the linear-creep picture. The drift has not reversed, so
   resolution (i) is not confirmed either.
 
 ## 6. L-creep and \(w_n(0.05)\) vs the \(1/4\) threshold
 
 - \(L(n,0.2)\): \(2,2,3,3,3,3,3,4\) (\(n=6..13\)), then
-  \(3,4,3,4,4,4,4\) (\(n=14..20\)) — the creep that was \(2\to4\) over
-  \(n=6..13\) has *slowed*: \(L=4\) stable for four consecutive layers
+  \(3,4,3,4,4,4,4\) (\(n=14..20\)). The creep that was \(2\to4\) over
+  \(n=6..13\) has slowed: \(L=4\) stable for four consecutive layers
   (\(n=17..20\)), versus \(\tfrac12\log_2n\approx2.2\) at \(n=20\)
-  (creep remains *ahead* of the \(\tfrac12\log_2n\) reference at
+  (creep remains ahead of the \(\tfrac12\log_2n\) reference at
   \(\varepsilon=0.2\), but \(L\) is dyadic-quantized and the window is
   short).
 - \(w_n(0.05)\): never below \(1/4-2^{-40}\) through \(n=20\); the
   exact alternation \(1/2\leftrightarrow1/4\) (\(\S4\)) holds for
   \(n=13..20\). The \(c/\sqrt n\) law for \(w_n(0.05)\) remains
   quantization-invisible in the window, exactly as the plateau memo
-  predicted it would be until \(p_2>0.95\) — which has not happened.
+  predicted it would be until \(p_2>0.95\), which has not happened.
 - The tight identity \(w_n(\varepsilon)=2^{-L(n,\varepsilon)}-2^{-40}\)
-  holds **exactly** at every layer \(n\le20\) and every
-  \(\varepsilon\in\{0.05,0.1,0.2\}\) — now certified by full-sweep-exact
+  holds exactly at every layer \(n\le20\) and every
+  \(\varepsilon\in\{0.05,0.1,0.2\}\), now certified by full-sweep-exact
   minima (§2), extending the plateau packet's \(n\le13\) full sweeps.
   P4 remains tight; it cannot be improved without finer geometry.
 
@@ -270,7 +269,7 @@ old \(+0.024\)/layer "drift" was oscillation phase, not trend.
   (\(n\le15\)); the dense-FFT cross-check of the kernel agrees to
   \(9.7\times10^{-17}\) on all units (\(n\le15\)).
 
-## 8. What is measured vs what is proved; honest limits
+## 8. What is measured vs what is proved; limits
 
 - **Exact (integer/Fraction arithmetic):** chain exponents \(k(n)\) and
   all discrete logs; on-chain membership of every bad-set member and
@@ -306,12 +305,11 @@ every layer \(n\le15\).
 
 Methodological lineage: this program follows the structural-compression
 framing of the dialogue *A Structural-Compression Framework for the
-Collatz Conjecture* (**chatgpt-thread-1784792218410**) — its 'Terence
-Method' template *accelerate \(\to\) encode \(\to\) transport between
-scales \(\to\) classify persistent failure \(\to\) eliminate the rigid
-cases*: the resonance chain is precisely the "persistent failure" class
-of the layer-to-layer transport, and this packet is the classification
-step carried one depth increment further (its §14 translation ledger
+Collatz Conjecture* (**chatgpt-thread-1784792218410**): accelerate,
+encode, transport between scales, classify persistent failure, eliminate
+the rigid cases. The resonance chain is the persistent-failure class
+of the layer-to-layer transport, and this packet carries the
+classification one depth increment further (its §14 translation ledger
 maps to our P4/P5 reductions; its miracle ledger to our counterexample
 watch). The framework influenced motivation and framing only; every
 arithmetic control here is local to this repo and unchanged by it. The

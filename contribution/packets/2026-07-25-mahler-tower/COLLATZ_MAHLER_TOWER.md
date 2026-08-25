@@ -9,7 +9,7 @@
 
 **Date.** 2026-07-25.
 **Branch served.** Rigidity.
-**Target.** `TARGETS.md` § "The redirect that follows", bounded check 1 —
+**Target.** `TARGETS.md` § "The redirect that follows", bounded check 1:
 *is `Φ(q)` for a `k`-uniform morphic `q` the value at a specific point of a
 solution of a Mahler-type functional equation? The mixed bases 2 and 3 are the
 obstruction.*
@@ -22,18 +22,18 @@ obstruction.*
 > `k`-uniform morphism `σ` on `d` letters, `Φ(q)` is the value at the rational
 > point `(z, y) = (2, 3^{−τ})` of an explicit `d`-dimensional functional system
 > with substitution `(z, y) ↦ (z^k, y^M)`, where `M` is the incidence matrix of
-> `σ`. The mixed bases 2 and 3 do **not** obstruct the functional equation.
-> They obstruct the **evaluation point**: the `y`-coordinates are 2-adic units,
+> `σ`. The mixed bases 2 and 3 do not obstruct the functional equation.
+> They obstruct the evaluation point: the `y`-coordinates are 2-adic units,
 > which is the boundary case excluded by every form of Mahler's method, and the
 > induced one-variable tower converges only when `τ M^e → 0` in `ℤ₂^d`.
-> **Six of the ten remaining supercritical survivors fail that condition; four
-> satisfy it.**
+> Six of the ten remaining supercritical survivors fail that condition; four
+> satisfy it.
 
-The number in the claim is **6 of 10**. Every one of the ten verdicts is
-proved, not measured — see §7.
+The number in the claim is 6 of 10. Every one of the ten verdicts is
+proved, not measured: see §7.
 
-**This does not prove or disprove the Collatz conjecture, and produces no
-counterexample candidate.** The conjecture remains open.
+This does not prove or disprove the Collatz conjecture, and produces no
+counterexample candidate. The conjecture remains open.
 
 ---
 
@@ -41,12 +41,12 @@ counterexample candidate.** The conjecture remains open.
 
 | # | Criterion | Outcome |
 |---|---|---|
-| 1 | If no finite functional system exists, the redirect dies; report and stop. | **Did not fire.** The system exists for *every* uniform morphism (Theorem 1), verified on 240 random (morphism, point) pairs. |
+| 1 | If no finite functional system exists, the redirect dies; report and stop. | **Did not fire.** The system exists for every uniform morphism (Theorem 1), verified on 240 random (morphism, point) pairs. |
 | 2 | If a system exists but its `Φ` disagrees with the defining series anywhere mod `2^N`, the algebra is wrong; report and stop. | **Did not fire.** 240/240 agree mod `2^160`. |
-| 3 | If a system exists but the evaluation point violates the convergence hypothesis of Mahler's method, that is the real obstruction and must be stated as such, not buried. | **FIRED.** This is the packet's main content. See §6. |
+| 3 | If a system exists but the evaluation point violates the convergence hypothesis of Mahler's method, state the obstruction; do not bury it. | **FIRED.** This is the packet's main content. See §6. |
 
-Kill criterion 3 firing is the result. The redirect is not dead, but it is not
-what `TARGETS.md` described, and the reason it is blocked has moved.
+Kill criterion 3 firing is the result. The redirect is not killed. It is not
+the check `TARGETS.md` described; the obstruction has moved.
 
 ---
 
@@ -80,7 +80,7 @@ and `3^{−s_n}` carries the accumulated one-count.
 
 ---
 
-## 4. Theorem 1 — the functional system
+## 4. Theorem 1: the functional system
 
 Define, for each letter `b`, the generating function
 
@@ -112,7 +112,7 @@ and `z^{km+r} = z^r · (z^k)^m`. Summing over `m` with `u_m = a` and over the
 `r` with `σ(a)_r = b` gives the stated identity. ∎
 
 **The point.** The base-3 weight is not eliminated and is not left dangling.
-It is absorbed into a **monomial substitution** `y ↦ y^M` driven by the
+It is absorbed into a monomial substitution `y ↦ y^M` driven by the
 incidence matrix. That is why the mixed bases do not obstruct the equation.
 
 **Verified.** 240 random `(σ, y)` pairs over `d ∈ {2,3,4}`, `k ∈ {2,3}`, with
@@ -122,7 +122,7 @@ so the check is not passing vacuously.
 
 ---
 
-## 5. Theorem 2 — the bridge to `Φ`
+## 5. Theorem 2: the bridge to `Φ`
 
 **Theorem 2.** Let `y*_a = 3^{−τ(a)}`. Then
 
@@ -138,7 +138,7 @@ which is Theorem 2 of `PARTIAL_THEOREMS.md`. ∎
 
 **Verified.** 240 random cases, `Φ` from the system versus `Φ` from the
 Bernstein–Lagarias series over the first `2^12` letters, exact agreement mod
-`2^160`. The series route is an **independent re-implementation**: it never
+`2^160`. The series route is an independent re-implementation: it never
 forms `M`, `Q`, or the letter-count vectors. Floor checks: the all-ones word
 gives `Φ = −1`, the all-zeros word gives `Φ = 0`, a single one at position `p`
 gives `Φ = −2^p/3`, and `(10)^∞` gives `Φ = 1`.
@@ -154,19 +154,19 @@ z_e = 2^{k^e} ,        y_e(b) = 3^{−(τ M^e)_b} = 3^{−|τσ^e(b)|_1} .
 ```
 
 `z_e → 0` in `ℤ₂`, always: the driving variable behaves. The `y`-coordinates do
-not. **`3` is a 2-adic unit, so `|y_e(b)|_2 = 1` for every `e` and every `b`.**
+not. `3` is a 2-adic unit, so `|y_e(b)|_2 = 1` for every `e` and every `b`.
 
-Every transcendence statement in Mahler's method — Mahler, Loxton–van der
-Poorten, Nishioka, Adamczewski–Faverjon, and the recent `p`-adic work — requires
-the evaluation point to lie **strictly inside** the unit disc of the relevant
+Every transcendence statement in Mahler's method (Mahler, Loxton–van der
+Poorten, Nishioka, Adamczewski–Faverjon, and the recent `p`-adic work) requires
+the evaluation point to lie strictly inside the unit disc of the relevant
 absolute value. Our point lies exactly on the excluded boundary in the
 `y`-directions, and this is not an artifact of the parametrisation: the
 `y`-coordinates carry the base-3 weight, and base 3 is a unit in the base-2
-metric. **This is the precise sense in which the mixed bases 2 and 3 are the
-obstruction — an analytic one at the point, not an algebraic one at the
-equation.**
+metric. This is the precise sense in which the mixed bases 2 and 3 are the
+obstruction: an analytic one at the point, not an algebraic one at the
+equation.
 
-What remains is the induced **one-variable tower**. Specialising `y` at level
+What remains is the induced one-variable tower. Specialising `y` at level
 `e` gives `f_b^{(e)}(z) := f_b(z, y_e)`, and Theorem 1 becomes
 
 ```
@@ -181,14 +181,14 @@ governed by a single condition:
 
 When that holds, `Q^{(e)} → Q^{(∞)}` and `f^{(e)} → f^{(∞)}` coefficientwise
 2-adically, and `f^{(∞)}` is exactly the classical Mahler system of the
-automatic sequence `u` — the object the literature can handle. When it fails,
+automatic sequence `u`: the object the literature can handle. When it fails,
 the coefficient matrices do not converge and there is no single Mahler
 equation, even asymptotically.
 
 **Dichotomy.** Over `ℤ₂`, Fitting gives `ℤ₂^d = N ⊕ U` with `M` topologically
 nilpotent on `N` and invertible on `U`. Since `M|_U` preserves valuation,
-`v_2(τ M^e)` is either **eventually constant** (nonzero `U`-component) or tends
-to **infinity** (`τ ∈ N`). There is no third behaviour. So the tower either
+`v_2(τ M^e)` is either eventually constant (nonzero `U`-component) or tends
+to infinity (`τ ∈ N`). There is no third behaviour. So the tower either
 converges or is pinned; it cannot drift.
 
 ---
@@ -198,8 +198,8 @@ converges or is pinned; it cannot drift.
 The survivors are the ten ternary-coded automata left open by
 [`2026-07-24-supercritical-automatic-closure`](../2026-07-24-supercritical-automatic-closure/) §8.
 
-Three exact decision procedures are used. **Every answer any of them returns is
-a proof.**
+Three exact decision procedures are used. Every answer any of them returns is
+a proof.
 
 - **C1 (nilpotent).** If `M̄^d = 0` over `F₂` then `M^d = 2B`, so
   `M^{dj} = 2^j B_j → 0` and `τ M^e → 0` for *every* `τ`. Sufficient.
@@ -213,18 +213,18 @@ a proof.**
 
 | σ | seed | coding | ρ | verdict | decided by |
 |---|---:|---|---|---|---|
-| `01,02,10` | 0 | 110 | 5/6 | **STALLED** | C2, round 0 |
+| `01,02,10` | 0 | 110 | 5/6 | STALLED | C2, round 0 |
 | `01,02,20` | 0 | 110 | 3/4 | ATTRACTED | C1 |
 | `01,02,20` | 0 | 101 | 3/4 | ATTRACTED | C1 |
 | `01,02,20` | 2 | 110 | 3/4 | ATTRACTED | C1 |
 | `01,02,20` | 2 | 101 | 3/4 | ATTRACTED | C1 |
-| `01,12,00` | 0 | 110 | 4/5 | **STALLED** | C2, round 0 |
-| `01,12,00` | 1 | 110 | 4/5 | **STALLED** | C2, round 0 |
-| `01,20,00` | 0 | 110 | 6/7 | **STALLED** | C2, round 0 |
-| `01,20,10` | 0 | 110 | 5/6 | **STALLED** | C2, round 0 |
-| `01,20,11` | 0 | 110 | 4/5 | **STALLED** | C2, round 0 |
+| `01,12,00` | 0 | 110 | 4/5 | STALLED | C2, round 0 |
+| `01,12,00` | 1 | 110 | 4/5 | STALLED | C2, round 0 |
+| `01,20,00` | 0 | 110 | 6/7 | STALLED | C2, round 0 |
+| `01,20,10` | 0 | 110 | 5/6 | STALLED | C2, round 0 |
+| `01,20,11` | 0 | 110 | 4/5 | STALLED | C2, round 0 |
 
-**ATTRACTED 4 / STALLED 6.** The six stalled words have `v_2(τ M^e) = 0` for
+ATTRACTED 4 / STALLED 6. The six stalled words have `v_2(τ M^e) = 0` for
 every `e`: the tower parameter never moves off the unit sphere at all. The four
 attracted words have `v_2` growing linearly (`0, 0, 1, 2, 3, …`), so
 `y_e → 1` at rate `2^{−(e−2)}`.
@@ -234,17 +234,16 @@ exact valuation profile, which never consults C1, C2 or C3.
 
 **What the split means.** For the four attracted survivors, the object is a
 convergent deformation of the classical automatic Mahler system, so a `p`-adic
-Mahler theorem — if one existed covering the boundary point — would be pointed
+Mahler theorem (if one existed covering the boundary point) would be pointed
 at the right object. For the six stalled ones, there is no limiting Mahler
-system to point it at. **The stalled six are the harder half, and they were not
-previously distinguished from the other four by any instrument in this
-repository.**
+system to point it at. The stalled six were not previously distinguished from
+the other four by any instrument in this repository.
 
 ---
 
 ## 8. The two-variable collapse, and why it never happens here
 
-The `(d+1)`-variable system of Theorem 1 collapses to **two** variables exactly
+The `(d+1)`-variable system of Theorem 1 collapses to two variables exactly
 when the weight `w(a) = |τσ(a)|_1` is an affine function of `τ(a)`, i.e. when
 
 > **(AWC)** `|τσ(a)|_1` depends only on `τ(a)`.
@@ -253,10 +252,10 @@ If `w(a) = λτ(a) + μ` then `S_m = λ s_m + μ m`, so `z^{km} y^{S_m}` equals
 `(z^k y^μ)^m (y^λ)^{s_m}` and the system closes under
 `(z,y) ↦ (z^k y^μ, y^λ)` in two variables.
 
-- On a **two-letter** alphabet with a nonconstant coding, AWC holds
+- On a two-letter alphabet with a nonconstant coding, AWC holds
   automatically: each `τ`-class is a singleton, so the condition is vacuous.
-  Measured: **24/24** at `d = 2`.
-- **None of the ten survivors satisfies AWC** — 0/10. They are ternary-coded,
+  Measured: 24/24 at `d = 2`.
+- None of the ten survivors satisfies AWC: 0/10. They are ternary-coded,
   and in each case the two letters sharing a `τ`-value carry different weights.
 
 So the survivors require the full `(d+1)`-variable form. The convenient
@@ -280,10 +279,10 @@ dichotomy of §6, such a word is either attracted or pinned at valuation `≥ 64
 the procedure has not separated the two. Undecided words are reported, never
 counted as either verdict. At `d = 4` they are 0.23% of the class.
 
-Two readings, both worth stating:
+Two readings:
 
-- **The stalled fraction grows with alphabet size** — 50%, 64%, 73%. The
-  obstruction gets *more* common as the automaton grows, in the same direction
+- The stalled fraction grows with alphabet size: 50%, 64%, 73%. The
+  obstruction gets more common as the automaton grows, in the same direction
   as every other saturation recorded in `TARGETS.md` §3.
 - `M̄` nilpotent is strictly sufficient, not necessary: 798 versus 1,122 at
   `d = 3`. The gap is real and is why C2 and C3 are needed.
@@ -302,13 +301,13 @@ instrument 2.
   literature (Bernstein–Lagarias, Monks–Yazinski, López–Stoll 2009 and 2021),
   and the `p`-adic Mahler work.
 - **The unit-disc hypothesis is uniform across the literature.** Every
-  statement found — real or `p`-adic — restricts to nonzero algebraic points
+  statement found (real or `p`-adic) restricts to nonzero algebraic points
   strictly inside the unit disc. This is independent confirmation of §6 rather
   than a construction of this packet.
 - **`TARGETS.md` bounded check 2 is not closed by anything found.** The nearest
   hits are
-  [arXiv:2503.16330](https://arxiv.org/abs/2503.16330) (a `p`-adic dichotomy —
-  but for `p`-adic *continued fractions*, a different object) and
+  [arXiv:2503.16330](https://arxiv.org/abs/2503.16330) (a `p`-adic dichotomy,
+  but for `p`-adic continued fractions, a different object) and
   [arXiv:2512.14077](https://arxiv.org/abs/2512.14077) (Mahler's method with
   unbounded coefficients governed by `ν_p(n)`, at points inside the unit disc).
   Neither covers a boundary point.
@@ -320,15 +319,15 @@ Only abstracts and introductions were read; no review database was consulted.
 
 ## 11. What this does not do
 
-- It does **not** prove transcendence or irrationality of `Φ(q)` for any word.
+- It does not prove transcendence or irrationality of `Φ(q)` for any word.
   Theorem 1 supplies a functional equation; it supplies no transcendence
   machine, and §6 is the statement that the available machines do not apply.
-- It does **not** close any of the ten survivors. It splits them 4/6 by a
+- It does not close any of the ten survivors. It splits them 4/6 by a
   property none of them was known to have, and closes none.
-- For the four attracted survivors it does **not** follow that `Φ(q) ∉ ℤ_{>0}`.
+- For the four attracted survivors it does not follow that `Φ(q) ∉ ℤ_{>0}`.
   A convergent deformation of a Mahler system is not a Mahler system, and the
   value in question is the `e = 0` member of the tower, not the limit.
-- It does **not** touch the amplification branch, the critical density
+- It does not touch the amplification branch, the critical density
   `liminf s_L/L = log₃2`, or Witness 2.
 - It says nothing about non-automatic words. Theorem 1 needs `k`-uniformity.
 
@@ -341,7 +340,7 @@ of a fixed point of a `k`-uniform morphism*. That quantifier is **proved**
 (Theorem 1, by the `n = km + r` bijection), not assumed, and it is verified on
 240 random instances. In §7 the quantifier is *for every `e`*, over
 `τ M^e mod 2`; it is **proved** by the `F₂` pigeonhole bound `2^d + d`, which is
-finite — this is why the six stalled verdicts are proofs and not
+finite: this is why the six stalled verdicts are proofs and not
 extrapolations from an 80-step window.
 
 **Could the conclusion fail on some input?** Yes, and that is checked. The
@@ -365,7 +364,7 @@ The rate `2^{−(e−2)}` in §7 is read off an exact integer valuation profile.
 
 **Dominated results.** §10. No bound is claimed.
 
-**The honest weak point.** §6 asserts that the unit-disc hypothesis is
+**Load-bearing non-computational step.** §6 asserts that the unit-disc hypothesis is
 essential to Mahler's method rather than a convenience of the proofs found. That
 is a reading of the literature, not a theorem, and it is the load-bearing
 non-computational step in this packet. If a Mahler-type theorem tolerating

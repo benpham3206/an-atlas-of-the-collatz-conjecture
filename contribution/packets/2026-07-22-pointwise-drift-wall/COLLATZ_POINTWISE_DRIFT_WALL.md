@@ -1,33 +1,33 @@
-# Pointwise drift wall — subcritical aperiodic words are not positive-integer Collatz states
+# Pointwise drift wall: subcritical aperiodic words are not positive-integer Collatz states
 
 **Date:** 22 July 2026
 **Status:** proved deduction, pointwise, no density or randomness assumptions.
-This memo is **not** a proof of the Collatz conjecture and **not** a
-counterexample. It adds one atomic exclusion lemma with a number in it —
-the critical drift \(\alpha=\log_3 2\) — that needs **no structural
-hypothesis** on the parity word, and combines it with the packet's
-complexity-pressure theorem into a two-wall screen for every possible
-counterexample transcript. No literature-priority claim is made.
+Claim boundary: not a Collatz proof and not a counterexample. It adds one
+atomic exclusion lemma with a number in it (the critical drift
+\(\alpha=\log_3 2\)) that needs no structural hypothesis on the parity word,
+and combines it with the packet's complexity-pressure theorem into a two-wall
+screen for every possible counterexample transcript. No literature-priority
+claim is made.
 
-> ## ⚠ PRIORITY CORRECTION (25 July 2026) — prior art
+> ## ⚠ PRIORITY CORRECTION (25 July 2026): prior art
 >
 > Theorem 1 (`liminf s_L/L ≥ log₃2` for a divergent positive orbit) is **not
 > new**. Lagarias's Relation 2.31 and **Monks & Yazinski**, *The Autoconjugacy
 > of the 3x+1 Function*, Thm 2.7(b)
 > ([PDF](https://monks.scranton.edu/files/pubs/AutoConjV13.pdf)) give
-> `liminf h/ℓ ≥ ln2/ln3` for divergent **rationals** — strictly more general
+> `liminf h/ℓ ≥ ln2/ln3` for divergent **rationals**, strictly more general
 > than the positive-integer case here. The §6 named-family eliminations follow
 > from it and are therefore also not new.
 >
 > The complementary half is also now closed: López–Stoll
 > ([arXiv:2101.12747](https://arxiv.org/abs/2101.12747), 2021) handle
-> `liminf > α`. Together the whole remaining gap is `liminf = α` **exactly**,
+> `liminf > α`. Together the remaining gap is `liminf = α` **exactly**,
 > where this theorem is vacuous by construction.
 >
 > What remains this packet's own: the pointwise, structure-free presentation,
-> the exact verifier, and the two-wall screen of §5 — whose *complexity* half
-> (Corollary 4 of the landmark memo) is the one component the priority search
-> did not find in prior art. See [`PRIORITY.md`](../../../PRIORITY.md).
+> the exact verifier, and the two-wall screen of §5. The *complexity* half of
+> that screen (Corollary 4 of the landmark memo) is the one component the
+> priority search did not find in prior art. See [`PRIORITY.md`](../../../PRIORITY.md).
 
 **Companion executable evidence:** `verify_drift_wall.py`,
 `test_verify_drift_wall.py`, `verify_drift_wall.out`,
@@ -64,7 +64,7 @@ positive integer iff \(\Phi(q)\in\mathbb Z_{>0}\).
 
 ## 2. Lemmas
 
-### Lemma 1 — exact multiplicative expansion
+### Lemma 1: exact multiplicative expansion
 
 For every \(L\ge0\),
 
@@ -92,7 +92,7 @@ Multiplying the per-step identities gives (2.1). \(\square\)
 Every factor of the correction product is \(>1\), and each factor is
 \(\le 4/3\) because \(x_j\ge1\).
 
-### Lemma 2 — divergence kills the correction Cesàro mean
+### Lemma 2: divergence kills the correction Cesàro mean
 
 If \(x_j\to\infty\), then \(c_j=q_j\log(1+1/(3x_j))\to0\), hence
 
@@ -103,7 +103,7 @@ If \(x_j\to\infty\), then \(c_j=q_j\log(1+1/(3x_j))\to0\), hence
 **Proof.** \(0\le c_j\le\log(1+1/(3x_j))\) and \(x_j\to\infty\), so
 \(c_j\to0\); Cesàro means of a null sequence are null. \(\square\)
 
-### Lemma 3 — unconditional upper envelope
+### Lemma 3: unconditional upper envelope
 
 For every \(L\ge0\),
 
@@ -128,7 +128,7 @@ explicitly bounded number of steps.
 
 ---
 
-## 3. Theorem 1 — pointwise drift wall
+## 3. Theorem 1: pointwise drift wall
 
 **Statement.** If the Terras orbit of \(n\in\mathbb Z_{>0}\) diverges,
 \(x_j\to\infty\), then its parity word satisfies
@@ -161,7 +161,7 @@ correction Cesàro mean to zero.
 
 ---
 
-## 4. Theorem 2 — subcritical realizability obstruction
+## 4. Theorem 2: subcritical realizability obstruction
 
 **Statement.** Let \(q\in\{0,1\}^{\mathbb N}\) be **not eventually
 periodic** and satisfy
@@ -182,11 +182,11 @@ of the realizability criterion (`PARTIAL_THEOREMS.md` Theorem 2), \(q\)
 is the parity transcript of the orbit of \(n\). That orbit is not
 eventually periodic, for an eventually periodic orbit has an eventually
 periodic parity word. A positive-integer orbit that is not eventually
-periodic cannot be bounded — a bounded positive orbit repeats a state
-and cycles — so it diverges. Theorem 1 then gives
+periodic cannot be bounded. A bounded positive orbit repeats a state
+and cycles, so it diverges. Theorem 1 then gives
 \(\liminf s_L/L\ge\alpha\), contradicting the hypothesis. \(\square\)
 
-**Strength and scope, stated exactly.** The conclusion
+**Strength and scope.** The conclusion
 \(\Phi(q)\notin\mathbb Z_{>0}\) is weaker than the
 \(\Phi(q)\notin\mathbb Q_{\mathrm{odd}}\) conclusion of
 `PRIMITIVE_UNIFORM_OBSTRUCTION.md`. In exchange, the hypothesis is
@@ -194,13 +194,13 @@ empty of structure: \(q\) need not be substitutive, automatic, morphic,
 Toeplitz, recurrent, or uniquely ergodic. Where both theorems apply
 (primitive uniform fixed points with \(\beta<\alpha\)), the older
 theorem is strictly stronger and this one is a consistency check. Everywhere
-else — non-uniform morphisms, automatic sequences known only through a
-coding, normal words, ad hoc aperiodic words — this theorem is the first
+else (non-uniform morphisms, automatic sequences known only through a
+coding, normal words, ad hoc aperiodic words) this theorem is the first
 applicable wall, because it consumes only a one-density liminf.
 
 ---
 
-## 5. Corollary — the two-wall screen for any counterexample transcript
+## 5. Corollary: the two-wall screen for any counterexample transcript
 
 Let \(q\) be the parity transcript of a Collatz counterexample. Then
 exactly one of the following holds.
@@ -240,7 +240,7 @@ Theorem 1 above for the drift wall, and Corollary 4 (equation 5.1) of
 `COLLATZ_LANDMARK_STRATEGY_AND_POINTWISE_THEOREM.md` for the complexity
 wall; the bounded-discrepancy addendum is its Corollary 6. \(\square\)
 
-The critical line \(\alpha\) is therefore approached from **both** sides
+The critical line \(\alpha\) is therefore approached from both sides
 and from nowhere else: cycles are rational densities strictly below
 \(\alpha\) (constrained to continued-fraction near-resonances
 \(3^a\approx2^L\)), divergent orbits are liminf densities at or above
@@ -258,20 +258,20 @@ certified comparison suffices for all: \(63/100<\log_3 2\) because
 |---|---|---|---|
 | Thue–Morse | \(1/2\) | drift wall | also \(\notin\mathbb Q_{\mathrm{odd}}\) by primitive-uniform obstruction |
 | Period-doubling | \(1/3\) | drift wall | also \(\notin\mathbb Q_{\mathrm{odd}}\) ibid. |
-| Rudin–Shapiro | \(1/2\) | drift wall | **new**: automatic but not a pure primitive-uniform fixed point; complexity slope \(8\) is useless here — drift kills it |
+| Rudin–Shapiro | \(1/2\) | drift wall | **new**: automatic but not a pure primitive-uniform fixed point; complexity slope \(8\) is useless here: drift kills it |
 | Regular paperfolding | \(1/2\) | drift wall | **new**: same reason; slope \(4\) cannot save it |
 | Fibonacci word | \(2-\varphi=0.3819\ldots\) | drift wall | Sturmian; also killed by complexity wall |
 | Sturmian, slope \(\theta<\alpha\) | \(\theta\) | drift wall | **new half** of the Sturmian kill |
 | Sturmian, slope \(\theta\ge\alpha\) | \(\theta\) | complexity wall | packet Corollary 5; slope \(1<\kappa\) |
-| Binary Champernowne | \(1/2\) | drift wall | **new**: full entropy, maximal complexity — invisible to the complexity wall |
+| Binary Champernowne | \(1/2\) | drift wall | **new**: full entropy, maximal complexity: invisible to the complexity wall |
 | Any Borel-normal word | \(1/2\) | drift wall | **new**: no normal word is a divergent Collatz transcript |
 | Quasi-Sturmian (\(p(k)=k+c\)) | any | complexity wall | slope \(1<\kappa\) |
 
 The last row and the Sturmian rows together exhaust the classical
 subcritical-complexity zoo; the normal-word row shows the drift wall
 reaches where the complexity wall cannot. The surviving region of
-\(\{0,1\}^{\mathbb N}\) — words with liminf one-density \(\ge0.6309\)
-**and** complexity slope \(\ge1.7095\) — contains no classical named
+\(\{0,1\}^{\mathbb N}\) (words with liminf one-density \(\ge0.6309\)
+**and** complexity slope \(\ge1.7095\)) contains no classical named
 aperiodic word known to this project.
 
 ---
@@ -290,7 +290,7 @@ aperiodic word known to this project.
 
 **What this memo does not do.**
 
-- It does not prove Collatz and does not touch supercritical words.
+- It does not touch supercritical words.
 - It does not exclude \(\Phi(q)\in\mathbb Q_{\mathrm{odd}}\setminus\mathbb Z\)
   for subcritical aperiodic \(q\) (the primitive-uniform theorem does
   more, on a smaller class).
@@ -313,9 +313,9 @@ nevertheless eventually zero.
 
 ## 8. Related work
 
-The density tradition — Terras (1976), Everett (1977), Korec (1994),
+The density tradition (Terras (1976), Everett (1977), Korec (1994),
 Krasikov–Lagarias (*Math. Comp.* 72, 2003), and Tao
-(arXiv:1909.03562; *Forum of Mathematics, Pi* 10, 2022) — proves
+(arXiv:1909.03562; *Forum of Mathematics, Pi* 10, 2022)) proves
 statistical statements about almost all orbits. The realizability map
 \(\Phi(q)\) is classical in form (it is the inverse of the
 Bernstein–Lagarias \(3x+1\) conjugacy map, *Canad. J. Math.* 48, 1996),

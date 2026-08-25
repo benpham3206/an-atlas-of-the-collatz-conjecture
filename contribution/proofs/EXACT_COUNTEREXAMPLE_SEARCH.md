@@ -180,9 +180,8 @@ convergence through \(2^{71}\), which exceeds that hypothesis. Thus published
 work already dominates an extension from 18 to 19 by roughly ten orders of
 magnitude.
 
-The Musk-style deletion decision is therefore exact: delete further naive
-valuation-word enumeration. It cannot catch up with the known lower bound and
-cannot touch the divergent-orbit branch.
+Delete further naive valuation-word enumeration. It cannot catch up with the
+known lower bound and cannot touch the divergent-orbit branch.
 
 ## What remains for a complete counterexample
 
@@ -197,10 +196,9 @@ unconditional counterexample would require one of:
    to a bounded set. No finite prefix, cap exit, or apparent positive drift is
    sufficient.
 
-The exact obstruction is no longer search implementation. It is the absence
-of either certificate. Producing one would disprove a famous open conjecture;
-declaring one without the certificate would only rename an unverified finite
-observation.
+The obstruction is the absence of either certificate, not search
+implementation. Producing one would disprove the conjecture. Declaring one
+without the certificate only renames an unverified finite observation.
 
 ## Reproduction
 

@@ -1,5 +1,8 @@
 # Formalizing the computational-encoding fence
 
+These definitions locate decision questions for the fixed map `T`. They do
+not prove or disprove the Collatz conjecture.
+
 ## 1. The fixed map and three different decision questions
 
 Use the accelerated map
@@ -51,9 +54,9 @@ These are not interchangeable:
 
 Kurtz and Simon study a parameterized collection of generalized Collatz maps;
 the input includes the map description. Their global problem is
-`Pi^0_2`-complete. Their result does **not** classify this fixed `T`.
-Conflating the index problem for a family of maps with the one fixed Collatz
-sentence is the first fence error to avoid.
+`Pi^0_2`-complete. Their result does **not** classify this fixed `T`. Do not
+conflate the index problem for a family of maps with the one fixed Collatz
+sentence.
 
 ## 2. What “simulate a machine” must mean here
 
@@ -184,7 +187,7 @@ free-semigroup or single-matrix theorems answers it.
 
 ## 4. Formal fence questions
 
-The phrase “which side of the fence?” resolves into at least these questions:
+The fence question splits into at least these:
 
 1. Is `H_T` decidable? Is the stronger binary relation `R_T` decidable?
 2. Does `T` admit a uniform step-faithful embedding of a universal deterministic

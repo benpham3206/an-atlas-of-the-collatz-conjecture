@@ -1,10 +1,10 @@
-# Syracuse Fourier analysis: an exact recursion, exponential L² mixing, and the precise spectral barrier to "all"
+# Syracuse Fourier analysis: an exact recursion, exponential L² mixing, and the spectral barrier to "all"
 
 **Date:** 22 July 2026
-**Status:** three proved statements + one computed barrier. **Not** a
-proof of the conjectured \(\exp(-c\sqrt n)\) decay, **not** a stronger
-density theorem than Tao's, **not** Collatz progress per se. It isolates,
-with a number, exactly where the analytic route from "almost all" to
+**Status:** three proved statements + one computed barrier. Claim
+boundary: not a proof of the conjectured \(\exp(-c\sqrt n)\) decay, not a
+stronger density theorem than Tao's, not Collatz progress. It isolates,
+with a number, where the analytic route from "almost all" to
 "all" is blocked. No literature-priority claim: the recursion is
 implicit in Tao's Lemma 1.12 and the mass bound is likely folklore; the
 packet makes them explicit and machine-verified.
@@ -21,7 +21,7 @@ Z)/3^n)\) its characteristic function, \(e(t)=e^{2\pi it}\);
 
 ---
 
-## 1. Theorem 1 — exact characteristic-function recursion
+## 1. Theorem 1: exact characteristic-function recursion
 
 **Statement.** For \(n\ge0\) and \(\xi\in\mathbb Z/3^{n+1}\mathbb Z\),
 
@@ -67,7 +67,7 @@ The phases \(e(-\xi u_a/3^{n+1})\) discarded in (1.2) are where any
 uniform bound must find cancellation. Verified to \(5\times10^{-17}\)
 against FFT at \(n=3,5,9\) (see certificate).
 
-## 2. Lemma 2 — parity-class contraction of the maximum mass
+## 2. Lemma 2: parity-class contraction of the maximum mass
 
 **Statement.**
 
@@ -101,7 +101,7 @@ summand is at most \(r_n\). \(\square\)
 (certificate: \(r_{n+1}/r_n\to0.500\) by \(n=10\)), so (2.1) is
 within one parity class of optimal.
 
-## 3. Corollary 3 — exponential L² Fourier mixing (proved)
+## 3. Corollary 3: exponential L² Fourier mixing (proved)
 
 Parseval and (2.1):
 
@@ -117,12 +117,12 @@ Parseval and (2.1):
 \]
 
 i.e. the root-mean-square of \(\widehat c_n\) over **all** frequencies
-decays like \((2/3)^{n/2}=0.81650\ldots^n\) — exponential, unconditional,
+decays like \((2/3)^{n/2}=0.81650\ldots^n\): exponential, unconditional,
 and uniform in nothing. Verified numerically to \(n=14\).
 
-## 4. Theorem 4 — the spectral barrier, as a number
+## 4. Theorem 4: the spectral barrier, as a number
 
-The uniform question — \(\max_{3\nmid\xi}|\widehat c_n(\xi)|\) — is
+The uniform question (\(\max_{3\nmid\xi}|\widehat c_n(\xi)|\)) is
 governed by iterating (1.2). \(T\) acts on frequencies, and on
 \((\mathbb Z/3^n\mathbb Z)^*\) the map \(\xi\mapsto\xi u_a\) is
 multiplication by \(2^{-a}\). Since \(2\) is a primitive root mod
@@ -158,10 +158,10 @@ The top nontrivial eigenvalue (\(\ell=1\)) is
 \tag{4.2}
 \]
 
-so the frequency walk needs \(\Theta(9^n)\) steps to equidistribute —
-while only \(n\) layers are available. **Therefore the route "L² bound +
+so the frequency walk needs \(\Theta(9^n)\) steps to equidistribute,
+while only \(n\) layers are available. Therefore the route "L² bound +
 spectral equidistribution of the frequency walk ⇒ uniform max decay" is
-structurally blocked**: it cannot yield any decay of
+structurally blocked: it cannot yield any decay of
 \(\max_\xi|\widehat c_n|\) within \(n\) layers, let alone the measured
 \(\exp(-c\sqrt n)\). Moreover, L² alone cannot even recover Tao's
 Proposition 1.14: Cauchy–Schwarz on \(\mathrm{Osc}_{m,n}\) against
@@ -169,26 +169,25 @@ Proposition 1.14: Cauchy–Schwarz on \(\mathrm{Osc}_{m,n}\) against
 \(\lesssim2^{n/2}\).
 
 What remains as the only viable mechanism for the uniform bound is the
-scalar-phase cancellation in (1.1) — the discarded factors
-\(e(-\xi u_a/3^{n+1})\) — which is precisely the content of Tao's §7
+scalar-phase cancellation in (1.1) (the discarded factors
+\(e(-\xi u_a/3^{n+1})\)), which is the content of Tao's §7
 two-dimensional renewal geometry. Any proof of the conjectured
 \(\exp(-c\sqrt n)\) (measured: \(c\approx1.06\)) must extract
 cancellation there, not from equidistribution.
 
-## 5. What this buys the "almost all → all" program
+## 5. What this contributes to the "almost all → all" program
 
-1. A **cleaner formulation** of the problem's analytic heart: one exact
+1. A **cleaner formulation** of the analytic core: one exact
    recursion (1.1), replacing the renewal-process picture at the level
    of definitions.
-2. **Exponential L² mixing for free** (Corollary 3) — the strongest
+2. **Exponential L² mixing** (Corollary 3): the strongest
    unconditional Fourier statement in the packet, with an explicit
    constant.
 3. **The exact barrier** (4.2): the obstruction to upgrading "almost
    all" along the Fourier route is a spectral gap of
-   \(\pi^2/(2\cdot9^{n-1})\) in the frequency walk — not a vague
-   difficulty but a computed quantity, mirroring how the symbolic route
-   is blocked at the lift digits of \(q^*\). Both routes are now
-   blocked at named, quantified walls.
+   \(\pi^2/(2\cdot9^{n-1})\) in the frequency walk, a computed quantity,
+   mirroring how the symbolic route is blocked at the lift digits of
+   \(q^*\). Both routes are now blocked at named, quantified walls.
 
 ## 6. Kill criteria and exact boundary
 
@@ -209,9 +208,9 @@ renewal process on triangles; the exact self-similar recursion of
 Theorem 1, the parity-class contraction of Lemma 2, and the \(L^2\)
 mixing bound of Corollary 3 do not appear in his paper, where only the
 final \(n^{-A}\) bound is needed. Siegel's spectral theorem
-(arXiv:2412.02902) is non-Archimedean — the Fourier transforms there
+(arXiv:2412.02902) is non-Archimedean. The Fourier transforms there
 are \(C_q\)-valued and serve a Tauberian density criterion, not
-Archimedean decay — and no moment machinery for \(\varphi_3\) appears
+Archimedean decay, and no moment machinery for \(\varphi_3\) appears
 in his work. Theorem 4 (the spectral barrier) closes the naive
 \(L^2\)-to-uniform route explicitly; that this route fails is implicit
 in the structure of Tao's argument but is stated and verified here as a

@@ -1,4 +1,4 @@
-# F2 Report — Induced First-Return Maps + Collapse Search
+# F2 Report: Induced First-Return Maps + Collapse Search
 
 ## Budgets
 
@@ -8,7 +8,7 @@
 - global runtime cap = 20 minutes
 - collapse mass threshold = 2^{-10} = 1/1024
 
-**Note:** Completed full search for k=1..5.
+Completed full search for k=1..5. Enumeration record, not a Collatz proof.
 
 **Total runtime:** 644.440 s
 

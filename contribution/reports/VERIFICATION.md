@@ -1,5 +1,8 @@
 # F2b verification
 
+This is an independent computational check of the fold counting-law screen.
+It does not prove or disprove the Collatz conjecture.
+
 ## Verdicts
 
 | Deliverable | Verdict | Exact result |

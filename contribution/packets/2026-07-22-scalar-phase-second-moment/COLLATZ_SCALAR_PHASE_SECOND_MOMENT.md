@@ -2,10 +2,10 @@
 
 **Date:** 22 July 2026
 **Status:** three proved reductions + a measured structural
-classification. **Not** a proof of \(\exp(-c\sqrt n)\) uniform decay;
-**not** a stronger density theorem than Tao's. What it does: reduces the
+classification. Claim boundary: not a proof of \(\exp(-c\sqrt n)\) uniform
+decay, not a stronger density theorem than Tao's. What it does: reduces the
 uniform Fourier-decay conjecture to one explicit 1-parameter profile on
-a chain of powers of 2, and shows the obstruction is the *same* 2–3
+a chain of powers of 2, and shows the obstruction is the same 2–3
 resonance lattice that blocks the symbolic side of the program.
 Float64 data to \(n=14\); proved statements are marked.
 
@@ -18,7 +18,7 @@ c_n(\xi)|\), \(u_a=2^{-a}\bmod 3^{n+1}\), \(e(t)=e^{2\pi it}\).
 
 ---
 
-## 1. Theorem S1 — exact second-moment recursion (proved)
+## 1. Theorem S1: exact second-moment recursion (proved)
 
 For \(\xi\in\mathbb Z/3^{n+1}\mathbb Z\),
 
@@ -39,12 +39,12 @@ e\!\left(\frac{\xi(u_b-u_a)}{3^{n+1}}\right)
 \(\widehat c_{n+1}(\xi)=\sum_a2^{-a}e(-\xi u_a/3^{n+1})\widehat
 c_n(\xi u_a)\) (Theorem 1 of the syracuse-fourier packet). \(\square\)
 
-The diagonal has total weight \(\sum_a4^{-a}=1/3\): *one third of the
-mass self-contracts every layer for free.* The cross terms (weight
+The diagonal has total weight \(\sum_a4^{-a}=1/3\): one third of the
+mass self-contracts every layer. The cross terms (weight
 \(2/3\)) carry the entire obstruction. Verified to \(4\times10^{-11}\)
 against FFT.
 
-## 2. Theorem S2 — conditional contraction / coherence dichotomy (proved)
+## 2. Theorem S2: conditional contraction / coherence dichotomy (proved)
 
 Write the two dominant terms of the recursion as
 \(A=z_1w_1\), \(B=z_2w_2\) with \(z_a=e(-\xi u_a/3^{n+1})\),
@@ -77,7 +77,7 @@ persistent coherence chains along the multiplicative orbit
 \(u_2-u_1=-2^{-2}\) is a unit) and the intrinsic part
 \(\arg\widehat c_n(\xi u_1)-\arg\widehat c_n(\xi u_2)\).
 
-## 3. Theorem S3 — the bad-set escape criterion (proved)
+## 3. Theorem S3: the bad-set escape criterion (proved)
 
 For \(0<\varepsilon<1\) define the bad set
 \(B_n(\varepsilon)=\{\xi:|\widehat c_n(\xi)|>(1-\varepsilon)M_n\}\) and
@@ -108,8 +108,7 @@ M_{n+1}\le\bigl(1-\varepsilon\,w_n(\varepsilon)\bigr)M_n .
 (via this criterion) to a positive lower bound on escape weights; the
 measured \(\exp(-c\sqrt n)\) decay corresponds to escape weight
 \(\sim c'/\sqrt n\). The conjecture is thereby reduced to a statement
-about the geometry of the bad set and its multiplicative orbits —
-nothing else.
+about the geometry of the bad set and its multiplicative orbits.
 
 ## 4. The measured structure of the bad set (float64, \(n\le14\))
 
@@ -120,7 +119,7 @@ nothing else.
 **(ii) The bad set is a resonance chain.** Every measured near-max
 frequency is \(\pm2^{k}\bmod3^n\) with a *small* chain exponent
 \(k(n)\in[n,n+3]\) for \(6\le n\le14\) (linear fit slope \(\approx1.35\)
-over the window — recall \(2\) is a primitive root mod \(3^n\), so only
+over the window; recall \(2\) is a primitive root mod \(3^n\), so only
 the smallness of \(k\) is structural). The chain is
 *nearly walk-invariant*: the walk step \(\xi\mapsto\xi2^{-1}\) maps the
 chain onto itself, so the peak feeds on its own predecessors.
@@ -133,7 +132,7 @@ frequency's orbit leaves the bad set with full geometric weight. The
 **(iv) Scalar phases are aligned on the chain.** Along
 \(2^{K(n)}\mapsto2^{K(n)-1}\mapsto\cdots\) the relative scalar circle
 point \(\{\xi(u_2-u_1)/3^{n+1}\}\) is \(\ge0.97\) (i.e. \(\approx0\)).
-So Theorem S2's scalar part provides **no** contraction on the chain;
+So Theorem S2's scalar part provides no contraction on the chain;
 the intrinsic \(\widehat c\)-phases spread by only \(\sim54^\circ\)
 across the dominant terms (measured decomposition), contributing a
 \(\approx0.95\) factor per layer.
@@ -150,8 +149,8 @@ the shape \(M_n\approx e^{-c\sqrt n}\) (\(c\approx1.06\)) predicts:
 \(M_{n+1}/M_n\approx1-\frac{c}{2\sqrt n}\).
 
 **(vi) The obstruction is the 2–3 resonance lattice.** The bad
-frequencies are the 2-adic/3-adic near-resonances \(2^k\) vs \(3^n\) —
-the *same* lattice that forces cycle densities \(a/L\to\log_32\) from
+frequencies are the 2-adic/3-adic near-resonances \(2^k\) vs \(3^n\):
+the same lattice that forces cycle densities \(a/L\to\log_32\) from
 below (landmark packet, `collatz_resonance_lattice`) and that made
 \(\log_32\)'s continued fraction the critical line of the drift wall.
 One Diophantine obstruction, two shadows: symbolic (cycle equation
@@ -165,7 +164,7 @@ One Diophantine obstruction, two shadows: symbolic (cycle equation
 - **Not proved:** any lower bound on \(w_n(\varepsilon)\) independent of
   the profile. Circularity warning: proving the near-peak profile decay
   \(|\widehat c_n(2^{K-2})|\le0.9M_n\) *is* essentially the original
-  problem — but now localised to a 1-parameter chain with explicit
+  problem, now localised to a 1-parameter chain with explicit
   structure, rather than a max over \(2\cdot3^{n-1}\) frequencies.
 - **Measured only:** everything in §4, the \(e^{-1.06\sqrt n}\) shape,
   and the chain-exponent law \(k(n)\in[n,n+3]\).
@@ -175,12 +174,12 @@ One Diophantine obstruction, two shadows: symbolic (cycle equation
 1. Exhibit a layer where \(B_n(0.1)\) contains a frequency off the
    \(\pm2^k\) chain (kills (ii), redirects the attack).
 2. Prove \(w_n(\varepsilon)\ge w>0\) for some explicit
-   \(\varepsilon,w\) and all \(n\) — by S3 this **proves exponential
+   \(\varepsilon,w\) and all \(n\). By S3 this **proves exponential
    uniform decay** \(M_n\le(1-\varepsilon w)M_{n-1}\), strictly stronger
    than the conjectured \(e^{-c\sqrt n}\).
 3. Show the chain profile has flatness \(|\widehat c_n(2^{K-2})|/M_n\to1\);
    that would kill even the \(\exp(-c\sqrt n)\) shape and indicate
-   \(M_n\) decays sub-polynomially or not at all — contradicting Tao's
+   \(M_n\) decays sub-polynomially or not at all, contradicting Tao's
    proved \(n^{-A}\), hence impossible; the interesting regime is
    therefore exactly the measured one.
 
@@ -199,7 +198,7 @@ literature (Eliahou 1993; Simons–de Weger 2005), where the continued
 fraction of \(\log_3 2\) is the critical object; the same lattice
 appears in the bbchallenge "Antihydra" cryptid, a \(BB(6)\) holdout
 Turing machine whose behavior reduces to a Collatz-like odd/even count
-race — the computability-side shadow of the same obstruction.
+race: the computability-side shadow of the same obstruction.
 
 ## 8. Reproduce
 

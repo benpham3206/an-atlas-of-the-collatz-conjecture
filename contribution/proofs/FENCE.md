@@ -2,8 +2,8 @@
 
 ## Verdict
 
-No proof places the fixed `3n+1` map on a decidable or universal side. The
-useful boundary located here is more precise:
+No proof here places the fixed `3n+1` map on a decidable or universal side,
+or proves or disproves the Collatz conjecture. The useful boundary is:
 
 \[
 \text{finite control words}
@@ -25,7 +25,7 @@ and every proposed macro-step boundary must land back in the encoding set.
 That is the current constructive fence. It is a proved obligation, not a proof
 that the obligation is decidable or impossible.
 
-## 1. Known landscape, with scope
+## 1. Known results, with scope
 
 | Result | Exact use here | What it does not imply |
 |---|---|---|
@@ -49,10 +49,8 @@ The formal distinctions and one-way reductions are proved in
   `H_T` undecidable and therefore would imply that the Collatz conjecture is
   false. No such simulation is constructed here.
 
-The Busy Beaver connection is retained only at supported resolution: current
-BB(6) work contains Antihydra, whose halting is governed by a Collatz-like
-orbit and a parity-count inequality. The precise coefficient in the repo's
-literature map is disputed in §8 below.
+BB(6) contains Antihydra, whose halt test is a Collatz-like orbit plus a
+parity-count inequality. The coefficient correction is in §8.
 
 ## 2. Lemma 2 warm-up
 
@@ -86,17 +84,17 @@ conjugacy remains a separate proof obligation.
 Full statements and proofs are in
 [`PARTIAL_THEOREMS.md`](PARTIAL_THEOREMS.md).
 
-1. **Finite-cylinder saturation — VALID.** Every length-`L` parity word is
+1. **Finite-cylinder saturation (VALID).** Every length-`L` parity word is
    realized by exactly one residue modulo `2^L`; finite local forbidden-word
    obstructions do not exist.
-2. **Exact global realizability — VALID.** An infinite parity transcript `q`
+2. **Exact global realizability (VALID).** An infinite parity transcript `q`
    is realized by the unique 2-adic state `Phi(q)` above, and is realized by a
    positive integer exactly when `Phi(q)` is a positive ordinary integer.
-3. **Eventually periodic transcript island — VALID.** `Phi(q)` is an
+3. **Eventually periodic transcript island (VALID).** `Phi(q)` is an
    effectively computable rational for eventually periodic `q`; positive
    realizations have eventually periodic `T`-orbits and cannot carry an
    infinite injective configuration run.
-4. **The `a=1` family — VALID.** For positive odd `b`, the map
+4. **The `a=1` family (VALID).** For positive odd `b`, the map
    `n/2` (even), `(n+b)/2` (odd) enters the finite invariant set `[1,b]`;
    reachability is decidable and strict orbit-embedding universality is
    impossible. The fixed `3n+1` map is the first positive odd multiplier
@@ -138,12 +136,12 @@ this table proves convergence, divergence, decidability, or universality.
 | family | concrete object | status | kill condition / next obligation |
 |---|---|---|---|
 | Finite windows and automata | allowed parity words, KMP states, fold counts | **CLOSED AS A FENCE PROOF** | Theorem 1: every finite word occurs. Retain only for exact bookkeeping such as Lemma 2. |
-| Positive-integer realization | `Phi(q)` for machine-generated infinite transcripts | **LIVE — rank 1** | Prove decidability or a strict obstruction for a named transcript class; do not infer from finite prefixes. |
+| Positive-integer realization | `Phi(q)` for machine-generated infinite transcripts | **LIVE (rank 1)** | Prove decidability or a strict obstruction for a named transcript class; do not infer from finite prefixes. |
 | Transcript hierarchy | eventually periodic -> automatic -> morphic -> computable | **LIVE** | Theorem 3 settles only the first rung. Next rung must include an exact ordinary-integrality test. |
 | Descent/ranking subclasses | `T_{a,b}`, multistep residue rankings | **LIVE OUTSIDE `(3,1)`** | Extending a ranking all the way to `(3,1)` and target `1` is Collatz-strength and is **BLOCKED** unless a genuinely weaker intermediate theorem is named. |
 | Direct universal simulator | configuration codes and macro-step parity blocks | **BLOCKED after two gaps** | Gap 1: finite blocks give only residue cylinders. Gap 2: their concatenation has not been proved positive-integral or closed on codes. |
 | Free matrix-semigroup transfer | unrestricted products of `M_0,M_1`; generic mortality | **BLOCKED after two gaps** | Gap 1: witness words ignore the parity guard. Gap 2: generic hardness changes generators/dimension, while this fixed pair is invertible. |
-| Minimal generalized-map threshold | restrict modulus, branch count, coefficients, and guards in Conway/Kurtz–Simon compilers | **LIVE — rank 3** | Produce an explicit deterministic compiler at a stated parameter point or a decidability theorem below it. “Generalized maps are universal” is too coarse. |
+| Minimal generalized-map threshold | restrict modulus, branch count, coefficients, and guards in Conway/Kurtz–Simon compilers | **LIVE (rank 3)** | Produce an explicit deterministic compiler at a stated parameter point or a decidability theorem below it. “Generalized maps are universal” is too coarse. |
 | Fold/renormalization complexity | first-return branch languages and cross-depth laws | **CLOSED FOR THIS QUESTION** | It measures the free finite-word side. No link to positive-integer computational encoding has been proved. |
 | Finite parameter sweep | phase table in `contribution/code/fence/` | **COMPLETE AS TEXTURE** | No larger bound without a new invariant; finite-bound extrapolation is forbidden. |
 
@@ -186,7 +184,7 @@ Study target predecessor sets under the exact inverse rules `2m` and, when it
 is a positive odd integer, `(2m-1)/3`. Seek semilinear, automatic, or other
 decidable descriptions for restricted targets or restricted depth profiles.
 This keeps the parity guard inside the object instead of filtering a free
-semigroup afterward.
+semigroup.
 
 **What would change my mind:** a proof that even a sharply restricted target
 class already uniformly represents an undecidable reachability problem, or a
@@ -198,7 +196,7 @@ under one inverse step.
 Reconstruct the Conway/Kurtz–Simon encoding with every resource explicit:
 modulus, residue classes, coefficient signs, target type, and whether the map
 varies with the program. Then minimize one resource at a time. This can place
-rigorous upper points on the universality side without pretending they transfer
+rigorous upper points on the universality side without claiming they transfer
 to modulus `2`.
 
 **What would change my mind:** literature already contains a sharper minimal
@@ -249,7 +247,7 @@ cycles/cap exits and creates a theorem-sized classification question.
    orbit embedding, decidable-target reachability, and fixed-target-to-`1`
    simulation have different consequences. The last would already imply a
    counterexample to Collatz.
-3. **Antihydra coefficient mismatch — RESOLVED 2026-07-25.** The Cryptids page
+3. **Antihydra coefficient mismatch (RESOLVED 2026-07-25).** The Cryptids page
    was right and `contribution/reports/F3-literature-map.md` was wrong. The
    exact statement, from
    [bbchallenge](https://bbchallenge.org/antihydra) and the
@@ -259,18 +257,18 @@ cycles/cap exits and creates a theorem-sized classification question.
    > and loses 1 on odd `a_i`; **the machine halts iff `b` reaches −1.**
 
    Equivalently it halts iff at some prefix `O > 2E`, where `O` and `E` count
-   odd and even terms — **the factor 2 sits on the even count**, i.e.
+   odd and even terms: **the factor 2 sits on the even count**, i.e.
    `2E − O < 0`. Sligocki's transition rules confirm it:
    `A(2n,b) → A(3n,b+2)`, `A(2n+1,b+1) → A(3n+1,b)`, `A(2n+1,0) → Halt`.
    The `F3-literature-map.md` phrasing "odd-step count merely exceeds the
    even-step count" should be corrected to `O > 2E`.
 
-   **The more important correction is qualitative.** Antihydra iterates
-   `⌊3a/2⌋`, **not** `3n+1`. Its halting is a statement about the single orbit
-   of 8 under a *different* map, and is **not equivalent to any statement about
-   the fixed `3n+1` map** in either direction. It belongs in this file as
-   evidence that Collatz-*like* problems obstruct BB(6), and for no stronger
-   purpose. See [`COLLATZ_ONE_PAGE.md`](../../COLLATZ_ONE_PAGE.md) §8.
+   **Qualitative correction.** Antihydra iterates `⌊3a/2⌋`, **not** `3n+1`.
+   Its halting is a statement about the single orbit of 8 under a *different*
+   map, and is **not equivalent to any statement about the fixed `3n+1` map**
+   in either direction. It belongs here as evidence that Collatz-*like*
+   problems obstruct BB(6), and for no stronger purpose. See
+   [`COLLATZ_ONE_PAGE.md`](../../COLLATZ_ONE_PAGE.md) §8.
 4. **Lemma 2 does not by itself certify the whole fold theorem.** It proves the
    symbolic cylinder count. The draft's claim that affine conjugacy preserves
    that branch partition requires its own precise partition/maximality proof.

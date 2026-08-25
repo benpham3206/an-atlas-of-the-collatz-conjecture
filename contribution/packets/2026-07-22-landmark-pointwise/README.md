@@ -1,4 +1,4 @@
-# Complete research packet — 2026-07-22
+# Complete research packet: 2026-07-22
 
 Landmark-strategy + pointwise-theorem research packet for the fixed `3n+1`
 Collatz / Terras map. **This packet does not claim a proof or counterexample

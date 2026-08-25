@@ -2,21 +2,20 @@
 
 **Verdict:** the exact valuation-word search of
 `contribution/code/fence/exact_cycle_search.py` was extended from 18 to
-**20** odd members.  Every ordered composition in the exact window was
+20 odd members. Every ordered composition in the exact window was
 evaluated with exact integer arithmetic, in two independently implemented
-phases.  Zero divisibility hits and zero verified nontrivial cycles were
-found at m = 19 and m = 20.  Counterexample watch did not fire.
+phases. Zero divisibility hits and zero verified nontrivial cycles were
+found at m = 19 and m = 20. Counterexample watch did not fire.
 
 \[
 \boxed{\text{There is no nontrivial positive Collatz cycle with at most 20 odd members.}}
 \]
 
 This is a verified bounded exclusion over an explicitly enumerated finite
-class, not a resolution of the Collatz conjecture.  Published work
-(Hercher; Bařina — see *Dominance note* below) already implies a far
-stronger lower bound on cycle length; this packet's value is an
-atlas-verified, reproducible artifact at the enumeration frontier, not a
-new mathematical frontier.
+class, not a resolution of the Collatz conjecture. Published work
+(Hercher; Bařina: see *Dominance note* below) already implies a far
+stronger lower bound on cycle length. This packet is an atlas-verified,
+reproducible artifact at the enumeration frontier.
 
 ## Method
 
@@ -42,7 +41,7 @@ eleven surviving pairs for m ≤ 18 and yields exactly three new layers:
 | 20 | 32 | 141,120,525 |
 | 20 | 33 | 347,373,600 |
 
-Extension total: **574,987,350** ordered valuation words.  Boundary checks
+Extension total: 574,987,350 ordered valuation words.  Boundary checks
 are exact: \(2^{30}\le3^{19}<2^{31}\), \(2^{31}\le3^{20}<2^{32}\), and
 \(2^{33}\cdot7^{20}\le22^{20}<2^{34}\cdot7^{20}\).
 
@@ -60,10 +59,9 @@ ordered compositions; per word, one \(m\)-step affine accumulation and one
 divisibility test, all on integers below \(3^m\cdot 2^K\).  A timed sample
 of the Python oracle at (18,29) measured ≈ 550,000 words/s single-core,
 giving projections of ≈ 2.6 min (m = 19) and ≈ 14.8 min (m = 20)
-single-core — inside the ~40 minute compute budget with margin.  A C
-accelerator was therefore **not** the difference-maker and was **not**
-used; all acceptance arithmetic is the Python big-int oracle, the same
-code path that produced the m ≤ 18 exclusion.  The actual run was
+single-core, inside the ~40 minute compute budget with margin. A C
+accelerator was not used; all acceptance arithmetic is the Python big-int
+oracle, the same code path that produced the m ≤ 18 exclusion.  The actual run was
 chunk-parallelized (deterministic value-prefix partition, counts checked
 against \(\binom{K-1}{m-1}\) per pair) across 12 of the machine's 14 cores.
 
@@ -101,7 +99,7 @@ Regression pairs (12 pairs, 44,558,431 words incl. the (1,2) control):
 both phases, zero hits except the trivial control, matching the fence
 results.  Totals: 619,545,781 words per phase; 1,239,091,562 word-scans
 across both phases; aggregate wall 403 s (≈ 6.7 min) at ≈ 3.07 M
-word-scans/s on 12 workers; ≈ 37.5 single-core-minutes equivalent —
+word-scans/s on 12 workers; ≈ 37.5 single-core-minutes equivalent,
 within the ~40 minute compute budget.
 
 Wall-clock numbers are float64 measurements, labeled
@@ -119,7 +117,7 @@ JSON carries `counterexample_watch.fired = false` and an empty
 ## The next wall, quantified (m = 21)
 
 The m = 21 window is the single layer \((21,34)\) with
-\(\binom{33}{20}=573{,}166{,}440\) words — 1.17× the m = 20 layers
+\(\binom{33}{20}=573{,}166{,}440\) words: 1.17× the m = 20 layers
 (488,494,125 words), and 0.93× this packet's full per-phase corpus
 (619,545,781 words).
 At this packet's measured throughput that is ≈ 3.1 min wall (≈ 17
@@ -167,13 +165,13 @@ overlap).
 
 ## Files
 
-- `run_cycle_exclusion_extension.py` — runner, independent enumerator,
+- `run_cycle_exclusion_extension.py`: runner, independent enumerator,
   closed-form audit, chunk-parallel scan, finalize/regression logic
-- `cycle_exclusion_extension_results.json` — full persisted results
+- `cycle_exclusion_extension_results.json`: full persisted results
   (per-pair counts, both phases, cross-validation fields, regression vs
   the fence results, counterexample watch)
-- `test_cycle_exclusion_extension.py` — pytest suite (11 tests)
-- `CYCLE_EXCLUSION_EXTENSION.md` — this memo
+- `test_cycle_exclusion_extension.py`: pytest suite (11 tests)
+- `CYCLE_EXCLUSION_EXTENSION.md`: this memo
 
 ## Sources
 

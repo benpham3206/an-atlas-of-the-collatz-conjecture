@@ -2,38 +2,33 @@
 
 **A counting-law obstruction to cross-depth conjugacy of induced first-return maps**
 
-*Draft v2 — 2026-07-18; status reconciled 2026-08-24. Authors: B. Pham (program, questions, direction) and
-Claude Fable 5 (formalization, computation, this text); independent
-verification and the exact first-return formula by GPT-5.6 Sol
-(`fold/contribution/code/fence/`). Status: internal draft; machine-verified throughout;
-Lemma 2 now has a written general proof ([`../proofs/LEMMA2_PROOF.md`](../proofs/LEMMA2_PROOF.md),
-2026-08-01) — Theorem 3 remains conditioned on that proof's independent HUMAN review,
-which has not yet occurred (second-model verification is not independence for this
-purpose); NOT submitted anywhere.*
+*Draft v2, 2026-07-18; status reconciled 2026-08-24. Authors: B. Pham (program,
+questions, direction) and Claude Fable 5 (formalization, computation, this
+text); independent verification and the exact first-return formula by GPT-5.6
+Sol (`fold/contribution/code/fence/`). Status: internal draft; machine-verified
+throughout. Lemma 2 now has a written general proof
+([`../proofs/LEMMA2_PROOF.md`](../proofs/LEMMA2_PROOF.md), 2026-08-01). Theorem 3
+remains conditioned on that proof's independent HUMAN review, which has not yet
+occurred (second-model verification is not independence for this purpose). Not
+submitted anywhere.*
 
 ---
 
 ## Abstract
 
 For the Terras-accelerated Collatz map $T(n) = n/2$ ($n$ even), $(3n+1)/2$
-($n$ odd), we study the *fold operator*: the induced first-return map of $T$
-on a residue class mod $2^k$, renormalized to an exact system of affine
-branches indexed by return words. We ask whether the map is self-similar under
-folding — whether two folds at different depths $k \ne k'$ can be affinely
-conjugate ("collapse"). We prove a counting-law obstruction: affine conjugacy
-preserves branch slopes $3^a/2^L$, which encode return-word lengths, so
-conjugate folds must have identical branch-count sequences; and each class's
-count sequence obeys the linear recurrence of a pattern-avoidance language
-determined by its $k$-bit parity window (Guibas–Odlyzko correlation theory —
-the Fibonacci numbers $F_{24}, F_{25}$ appear verbatim in the depth-2 fold's
-computed statistics). An exact computation of the counting laws of all 2,046
-classes with $k \le 10$ — three independent implementations, including the
-corrected first-return counts — finds 85 distinct laws, none shared across
-depths. Consequently no cross-depth collapse exists for $k \le 10$, at any
-resolution — a question that
-exact enumeration provably cannot decide (truncation mass is bounded below by
-$(1-2^{-k})^s$). We are explicit about scope: this is a structural result
-about the fold operator, not progress on the Collatz conjecture.
+($n$ odd), the *fold operator* is the induced first-return map of $T$ on a
+residue class mod $2^k$, renormalized to affine branches indexed by return
+words. Collapse means two folds at depths $k \ne k'$ are affinely conjugate.
+Affine conjugacy preserves branch slopes $3^a/2^L$, hence branch-count
+sequences. Each class's count sequence obeys the linear recurrence of a
+pattern-avoidance language determined by its $k$-bit parity window
+(Guibas–Odlyzko; $F_{24}$, $F_{25}$ appear verbatim in the depth-2 fold).
+Exact computation of all 2,046 classes with $k \le 10$ (three independent
+implementations, including corrected first-return counts) finds 85 distinct
+laws, none shared across depths. So no cross-depth collapse exists for
+$k \le 10$. Truncated enumeration cannot decide the unrestricted question:
+truncation mass is bounded below by $(1-2^{-k})^s$.
 
 ---
 
@@ -41,7 +36,7 @@ about the fold operator, not progress on the Collatz conjecture.
 
 Let $T:\mathbb{Z}^{+}\to\mathbb{Z}^{+}$ be the Terras map. The **parity word**
 of $n$ of length $L$ is $w = (w_0,\dots,w_{L-1})$, $w_i \equiv T^i(n) \bmod 2$.
-Two classical facts anchor everything (Terras 1976; Everett 1977):
+Two classical facts (Terras 1976; Everett 1977):
 
 **Fact 1 (Terras bijection).** The length-$k$ parity word of $n$ depends only
 on $n \bmod 2^k$, and the induced map $\mathbb{Z}/2^k \to \{0,1\}^k$ is a
@@ -78,8 +73,8 @@ class in $\mathbb{Q}$).
 *collapse* if they are affinely conjugate: there is an affine bijection $h$
 between the index sets with $h \circ R_{k,r} = R_{k',r'} \circ h$.
 
-The question — does the Collatz map ever reproduce itself under folding? — is
-a renormalization question. We found no prior literature treating it
+This is a renormalization question: whether first-return maps at distinct
+depths can be affinely conjugate. No prior literature treating it was found
 (see `contribution/reports/F3-literature-map.md`; nearest neighbors are residue-decomposition
 studies without induced-map conjugacy).
 
@@ -104,14 +99,14 @@ cylinders. These coincide: two distinct cylinders could merge into one larger
 affine piece only if they were sibling classes $u,\, u+2^{t-1} \bmod 2^t$
 carrying the same affine map, but siblings share their length-$(t-1)$ parity
 prefix, hence the same automaton state before the final bit, and from any
-state at most one bit completes the window ($h_i \in \{0,1\}$) — so at most
+state at most one bit completes the window ($h_i \in \{0,1\}$). So at most
 one sibling is a first-return branch at time $t$. Merging is impossible, and
 the symbolic partition is exactly the maximal-piece partition. *(Flagged as a
-proof obligation by independent verification — `contribution/proofs/FENCE.md` §8.4 —
+proof obligation by independent verification (`contribution/proofs/FENCE.md` §8.4)
 and discharged here.)*
 
-So the **branch-count sequence** $\beta_{k,r}(L)$ — a purely combinatorial
-shadow of the fold — must coincide for conjugate folds.
+So the **branch-count sequence** $\beta_{k,r}(L)$ (a combinatorial shadow of
+the fold) must coincide for conjugate folds.
 
 ## 4. The counting law
 
@@ -125,39 +120,40 @@ linear recurrences determined by the window, and windows fall into finitely
 many correlation classes per depth.
 
 *Related folklore.* Fibonacci-like growth of aggregate level counts in
-residue-refinement trees over the Collatz map is a recurring amateur and
-folklore observation (binary refinement with a forbidden configuration). The
-contribution here is not the appearance of Fibonacci but the **per-class
-counting law** — different classes at the same depth obey different laws,
-Fibonacci versus linear, governed by the window's autocorrelation — and its
-use as a conjugacy invariant.
+residue-refinement trees is a recurring observation (binary refinement with a
+forbidden configuration). The contribution is the **per-class counting law**:
+different classes at the same depth obey different laws (Fibonacci versus
+linear), governed by the window's autocorrelation, used here as a conjugacy
+invariant.
 
 **Empirical anchor (exact).** At $k=2$ the two self-overlapping windows
-(`00`, `11` — classes $r \in \{0,3\}$, i.e., two consecutive even or odd
+(`00`, `11`; classes $r \in \{0,3\}$, two consecutive even or odd
 steps) yield the Fibonacci law: the enumerated fold has exactly
 $F_{24} = 46368$ resolved branches and $F_{25} = 75025$ unresolved leaves at
 truncation depth $24$, while the non-self-overlapping windows (`01`, `10`)
 yield the degenerate linear law (276 branches, 25 leaves). Both predictions
 and both mirror-symmetries come out exactly (`contribution/reports/F2_REPORT.md`).
 
-**Lemma 2 (window law — exact form; general proof outstanding).** Let $Q$ be
+**Lemma 2 (window law, exact form; written general proof in
+`../proofs/LEMMA2_PROOF.md`, independent human review pending).** Let $Q$ be
 the window's KMP transfer matrix with completion transitions deleted, $b$ the
 window's longest proper border state, and $h$ the completion-count vector.
 Then the branch count at return length $t$ is
 
 $$ \beta_{k,r}(t) \;=\; e_b\, Q^{\,t-1}\, h. $$
 
-The *naive* avoidance count $e_0 Q^n \mathbf{1}$ is **not** the branch count —
-the fold starts immediately after an occurrence of the window (state $b$, not
+The *naive* avoidance count $e_0 Q^n \mathbf{1}$ is **not** the branch count.
+The fold starts immediately after an occurrence of the window (state $b$, not
 state $0$) and counts completions, not survivors. The corrected formula was
 derived in independent verification (`contribution/reports/VERIFICATION.md`) and
 matches the exact fold enumeration in **196/196 positions** across all 14
 classes with $k \le 3$. Both count families share the annihilating structure
 of $Q$, which is why the avoidance-law screen and the corrected-count screen
-bucket identically (§5). What remains for full rigor is a short written proof
-that the Terras bijection identifies every first-return branch with exactly
-one accepted length-$t$ extension for arbitrary $k, t$ — a bookkeeping
-argument, machine-checked exhaustively at small scale, not yet written out.
+bucket identically (§5). The written general proof that the Terras bijection
+identifies every first-return branch with exactly one accepted length-$t$
+extension for arbitrary $k, t$ now exists
+([`../proofs/LEMMA2_PROOF.md`](../proofs/LEMMA2_PROOF.md), 2026-08-01); what
+remains is its independent human review.
 
 ## 5. The screen and the theorem
 
@@ -171,7 +167,7 @@ sequence equality.
 
 **Result.** $k \le 10$: 2,046 classes realize **85 distinct counting laws
 (and 85 distinct corrected $\beta$-sequences). None is shared between two
-different depths $k \ne k'$ — in any of the three screens.**
+different depths $k \ne k'$, in any of the three screens.**
 
 **Theorem 3 (written proof of Lemma 2 exists; conditioned on its independent
 human review).** *No two folds at
@@ -183,32 +179,28 @@ the computation no two classes at different depths share one. $\blacksquare$
 
 Two remarks on the computation. First, a growth-rate-only comparison would
 *not* suffice: each $k$-bonacci dominant root (golden ratio, tribonacci, …)
-reappears at depth $k+1$ inside a different minimal law — same leading
-eigenvalue, different sequence. The full-recurrence comparison separates
-these. Second, the analytic route decides what enumeration provably cannot:
-the unresolved mass of a truncated enumeration at depth $s$ is at least
+reappears at depth $k+1$ inside a different minimal law (same leading
+eigenvalue, different sequence). The full-recurrence comparison separates
+these. Second, the analytic route decides what enumeration cannot: the
+unresolved mass of a truncated enumeration at depth $s$ is at least
 $(1-2^{-k})^s$, so driving it below any fixed witness threshold requires
-$s = \Omega(2^k)$ — exponentially unattainable. The fog is intrinsic;
-the invariant sees through it.
+$s = \Omega(2^k)$, which is exponentially unattainable. Truncation cannot close
+the question; the counting-law invariant can.
 
-## 6. What this result is, and is not
+## 6. Scope
 
-- It is a structural theorem about the *fold operator*: the Collatz map does
-  not reproduce itself under first-return renormalization at small depth;
-  its fold complexity strictly increases, with entropy marching through the
-  $k$-bonacci constants toward $2$.
-- It is **not** progress on the Collatz conjecture. Every object here lives on
-  the "free" side of what we call the *realizability* constraint — the fact
-  that parity feedback selects exactly one infinite word per integer. Finite-
-  window combinatorics cannot exclude any asymptotic behavior (every finite
-  word is realized, by Fact 1). The conjecture's difficulty is untouched, in
-  the same way (and for the same reason) that statistical results (Tao 2019)
-  leave the measure-zero exceptional set untouched.
-- Its value, beyond the answer itself: it closes the "maybe it folds into
-  itself nicely" family of approaches with a certificate, it identifies the
-  correlation polynomial of the parity window as the fold's governing
-  invariant, and it demonstrates a case where an analytic invariant decides a
-  question that exact computation cannot reach.
+This is a structural theorem about the fold operator: first-return maps at
+distinct depths $k \le 10$ are not affinely conjugate. Fold complexity
+strictly increases; the growth rates of the counting laws are the
+$k$-bonacci constants, increasing toward $2$. The result closes the
+self-similar-collapse approach with a certificate and identifies the window
+correlation polynomial as the conjugacy invariant. Truncated enumeration
+cannot reach the same conclusion.
+
+These objects live on the free side of realizability: parity feedback selects
+one infinite word per integer. Finite-window combinatorics cannot exclude any
+asymptotic behavior (every finite word is realized, by Fact 1). This is not
+progress on the Collatz conjecture.
 
 ## 7. Computational appendix
 
@@ -231,8 +223,7 @@ Tao 2019 (almost-all orbits); Conway 1972; Kurtz–Simon 2007.
 
 ---
 
-*Provenance note: the fold question, the "fold it in on itself" framing, and
-the observation that 46368 is a Fibonacci number arose from B.P.'s riffing;
-formalization, probes, and this text by C.F. Every numeric claim above traces
-to a committed artifact in this repository. Draft awaiting: Lemma 2
-verification (agent task in flight), then human review.*
+*Provenance: B.P. posed the fold question and noticed that 46368 is Fibonacci;
+C.F. wrote the formalization, probes, and this text. Every numeric claim
+traces to a committed artifact. Remaining gate: independent human review of
+Lemma 2.*

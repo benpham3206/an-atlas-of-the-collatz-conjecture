@@ -1,7 +1,7 @@
 # Landmark Resolution Strategies and a Pointwise Collatz Advance
 
 **Date:** 22 July 2026  
-**Scope:** research strategy, exact partial theorems, and a sharply defined next bridge. This document does **not** claim a complete proof or counterexample to the Collatz conjecture. No claim of literature priority is made for the deductions below without a separate exhaustive review.
+**Scope:** research strategy, exact partial theorems, and a sharply defined next bridge. Claim boundary: this document does not claim a complete proof or counterexample to the Collatz conjecture. No claim of literature priority is made for the deductions below without a separate exhaustive review.
 
 ---
 
@@ -62,11 +62,11 @@ The remaining universal obstruction is consequently pushed into a narrower regio
 
 # Part I. What landmark resolutions actually did
 
-The point of studying solved problems is not to copy their surface mathematics. It is to extract the transformations that changed an intractable statement into a rigid or finite one.
+The point of studying solved problems is to extract the transformations that changed an intractable statement into a rigid or finite one.
 
 ## 1. Fermat's Last Theorem: transport the counterexample into a richer category
 
-A hypothetical Fermat solution was not attacked only as an integer equation. It was transported to a Frey elliptic curve. Modularity supplied an independent description of the same object, and the contradiction was completed by proving a stronger bridge theorem: semistable elliptic curves over \(\mathbb Q\) are modular. When a gap was found, Taylor and Wiles supplied the exact missing complete-intersection statement rather than weakening the goal.
+A hypothetical Fermat solution was transported to a Frey elliptic curve. Modularity supplied an independent description of the same object, and the contradiction was completed by proving a stronger bridge theorem: semistable elliptic curves over \(\mathbb Q\) are modular. When a gap was found, Taylor and Wiles supplied the missing complete-intersection statement rather than weakening the goal.
 
 **Reusable pattern**
 
@@ -94,7 +94,7 @@ The desired contradiction must compare two independent descriptions: symbolic su
 
 ## 2. Poincare/geometrization: build a monotone quantity and classify the singular boundary
 
-Ricci flow made geometry evolve. Perelman's entropy and noncollapsing estimates controlled the flow, while singular regions were classified and treated by surgery. Singularities were not discarded as an exceptional set; they became the central objects to understand. Finite extinction then closed the relevant branch.
+Ricci flow made geometry evolve. Perelman's entropy and noncollapsing estimates controlled the flow, while singular regions were classified and treated by surgery. Singularities became the central objects to understand. Finite extinction then closed the relevant branch.
 
 **Reusable pattern**
 
@@ -126,7 +126,7 @@ Hales replaced arbitrary infinite packings by finite-dimensional decomposition s
 \text{machine-checked inequalities}.
 \]
 
-**Collatz translation:** the ideal proof should reduce every exceptional parity language to finitely many grammars, automata, or cocycle cones. The ideal counterexample should itself be a finite certificate: a small grammar plus an invariant proving infinite expansion.
+**Collatz translation:** a proof should reduce every exceptional parity language to finitely many grammars, automata, or cocycle cones. A counterexample should itself be a finite certificate: a small grammar plus an invariant proving infinite expansion.
 
 ## 4. Lorenz/Smale 14: numerical exploration becomes proof only after interval certification
 
@@ -138,7 +138,7 @@ Tucker combined normal-form theory with a rigorous ODE solver based on partition
 
 ## 5. Smale 11: persistent nonhyperbolicity is converted into rigidity
 
-The density-of-hyperbolicity program in one-dimensional dynamics required rigidity and renormalization. Persistent failure of generic hyperbolicity was not treated as arbitrary noise; it forced combinatorial structure that could be controlled.
+The density-of-hyperbolicity program in one-dimensional dynamics required rigidity and renormalization. Persistent failure of generic hyperbolicity forced combinatorial structure that could be controlled.
 
 **Reusable pattern**
 
@@ -241,7 +241,7 @@ Treat near-neutral pairs \((a,L)\) as resonance tiles. Treat tail minima as boun
 
 ## Phase 5: stress-test
 
-Replace \(3n+1\) by \(An+B\). Identify the first parameter at which each argument fails. The complexity theorem below has real force for \(A=3\), but its key threshold becomes vacuous at \(A=5\). This isolates a genuinely exceptional feature of the coefficient three.
+Replace \(3n+1\) by \(An+B\). Identify the first parameter at which each argument fails. The complexity theorem below applies for \(A=3\), but its key threshold becomes vacuous at \(A=5\). This isolates an exceptional feature of the coefficient three.
 
 ---
 
@@ -511,10 +511,10 @@ Then \(2^{k_N}>2H_N\), so Lemma 2 gives \(p_q(k_N)\ge N+1\). Since
 (5.1) follows. \(\square\)
 
 > **⚠ Priority note (25 July 2026).** Corollary 4 above is **the one result in
-> this repository that a literature search failed to find in prior art** — every
+> this repository that a literature search failed to find in prior art**: every
 > prior partial result toward the Bernstein–Lagarias periodicity conjecture
-> constrains letter frequency, not factor complexity. Treat it as the centre of
-> the programme, and as provisional novelty pending a real review.
+> constrains letter frequency, not factor complexity. This is the centre of
+> the programme, and provisional novelty pending a real review.
 >
 > Corollary 5 below is **partly known**: a Sturmian word of slope `θ` has letter
 > density `θ`, so López–Stoll 2021 covers every `θ > log₃2` and Monks–Yazinski
@@ -667,13 +667,13 @@ For \(A=3\), the denominator \(\log_2(3/2)\) is below one, so the threshold is g
 
 For \(A=5\), \(\log_2(5/2)>1\); the threshold falls below one and becomes weaker than the elementary Morse-Hedlund lower bound for any aperiodic word.
 
-Hence \(A=3\) is the unique positive odd coefficient greater than one lying on the useful side of the symbolic-growth threshold \(A<4\). This is a genuine Phase-V stress-test result, not numerology.
+Hence \(A=3\) is the unique positive odd coefficient greater than one lying on the useful side of the symbolic-growth threshold \(A<4\). This is a Phase-V stress-test result.
 
 ---
 
 # Part VII. Natural-number probes
 
-Natural constants and prime families are useful when they expose exact dynamics. They are not useful merely because they are aesthetically prominent.
+Natural constants and prime families are useful when they expose exact dynamics.
 
 ## 1. The true critical constants
 
@@ -764,7 +764,7 @@ The plus/minus pair
 2^{2^r}-1
 \]
 
-therefore exposes a sharp binary boundary: immediate descent on the Fermat side and an enormous transient expansion on the Mersenne side.
+therefore exposes a sharp binary boundary: immediate descent on the Fermat side and a large transient expansion on the Mersenne side.
 
 ---
 
@@ -869,7 +869,7 @@ The first branch is now rigorously populated by Theorem 3 and its corollaries. T
 2. Use Mersenne shadows of negative 2-adic cycles as expansive modules.
 3. Search for a small directed grammar whose every recurrent component has positive total log multiplier.
 4. Attach the exact lift transducer and require eventual-zero lift digits.
-5. Prove an invariant cone for the affine offsets, not merely positive average drift.
+5. Prove an invariant cone for the affine offsets. Positive average drift is not enough.
 6. Emit a finite grammar, seed, and inductive inequality as a formal divergence certificate.
 
 ## C. Adversarial audit
@@ -910,17 +910,17 @@ For every claimed bridge ask:
 }
 \]
 
-The left half now contains a genuine theorem. The right half is the remaining leap.
+The left half now contains a theorem. The right half is still open.
 
 ---
 
 # Final assessment
 
-The study of landmark solutions changes the Collatz strategy in one decisive way: stop trying to improve a typical-drift estimate until it somehow becomes universal. Translate a hypothetical survivor into a richer object and force a collision between two descriptions.
+Typical-drift estimates do not become universal by sharpening. Translate a hypothetical survivor into a richer object and force a collision between two descriptions.
 
-That collision has now been achieved for low-complexity rational parity words. Symbolic repetition forces congruence modulo a large power of two; the affine growth bound keeps the corresponding rational orbit states too small to be distinct. This proves that Sturmian and all golden/Fibonacci mechanical transcripts are not merely unlikely: they are arithmetically unrealizable by any rational 2-adic Collatz state.
+That collision has now been achieved for low-complexity rational parity words. Symbolic repetition forces congruence modulo a large power of two; the affine growth bound keeps the corresponding rational orbit states too small to be distinct. Sturmian and all golden/Fibonacci mechanical transcripts are therefore arithmetically unrealizable by any rational 2-adic Collatz state.
 
-The remaining survivor, if one exists, must live in the high-complexity/high-pressure corner while possessing an eventually-zero ordinary lift. Proving that high arithmetic spreading forces infinitely many nonzero lift digits is the precise theorem that would complete the low-complexity/high-complexity dichotomy and make the universal leap.
+The remaining survivor, if one exists, must live in the high-complexity/high-pressure corner while possessing an eventually-zero ordinary lift. Proving that high arithmetic spreading forces infinitely many nonzero lift digits would complete the low-complexity/high-complexity dichotomy.
 
 ---
 

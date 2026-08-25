@@ -41,7 +41,7 @@ c_w=\sum_{j=1}^{s}3^{s-j}2^{d_j},
 
 where \(d_1<\cdots<d_s\) are the positions of the ones.
 
-## Proposition 1 — explicit periodic rational closure
+## Proposition 1: explicit periodic rational closure
 
 Every nonempty word \(w\) has the rational closure
 
@@ -75,7 +75,7 @@ the finite inverse-conjugacy sum
 Thus \(x_w\) follows \(w\). Substitution into the composite gives
 \(T^L(x_w)=x_w\). Therefore its full parity transcript is \(w^\omega\). ∎
 
-## Theorem 2 — rational shadows converge to the full behavior
+## Theorem 2: rational shadows converge to the full behavior
 
 Let \(q\in\{0,1\}^{\mathbb N}\), let \(w_L=q_0\cdots q_{L-1}\), and set
 \(x_L=x_{w_L}\). Then
@@ -105,7 +105,7 @@ Proposition 1 says \(x_L\) occupies the length-\(L\) residue cylinder of
 their difference is divisible by \(2^L\) in \(\mathbb Z_2\). The nested
 congruences are exactly convergence to the inverse-limit state \(\Phi(q)\). ∎
 
-## Proposition 3 — rational imitation has a height cost
+## Proposition 3: rational imitation has a height cost
 
 Let \(x=a/d\), with \(d>0\) odd and the fraction reduced, match an aperiodic
 word \(q\) through a finite observed depth. Suppose positions \(i<j\) have the
@@ -135,8 +135,7 @@ and hence
 
 Rearranging proves the claim. ∎
 
-This supplies a quantitative meaning for “approaching irrational behavior.” If
-an irrational word returns to a length-\(K\) block at shifts
+If an irrational word returns to a length-\(K\) block at shifts
 \(j\sim\rho K\) and later breaks the repetition, any rational state matching
 that observation must have height at least
 
@@ -176,12 +175,12 @@ Each row is rational and exactly periodic, each matches the irrational-limit
 transcript for its first \(L\) steps, and the rows converge to that irrational
 state 2-adically. This claim is not about convergence in the usual real metric.
 
-## Corollary 4 — finite-prefix counterexample searches cannot discriminate
+## Corollary 4: finite-prefix counterexample searches cannot discriminate
 
 Let a proposed anomaly score depend only on the first \(L\) parity symbols.
 Every state with that score has an exact rational periodic shadow with the same
-score. Therefore no finite-prefix score—entropy, apparent chaos, record height,
-Benford fit, recurrence, or compression ratio—can by itself certify either
+score. Therefore no finite-prefix score (entropy, apparent chaos, record height,
+Benford fit, recurrence, or compression ratio) can by itself certify either
 irrationality or a positive-integer divergent orbit.
 
 The obstruction was not solved by moving to rationals; it moved into the limit:
@@ -192,31 +191,28 @@ The obstruction was not solved by moving to rationals; it moved into the limit:
 \Phi(q)\in\mathbb Z_{>0}.
 \]
 
-## Chaos and emergent-complexity interpretation
+## Chaos signatures are structural on \(\mathbb Z_2\)
 
-On the enlarged compact space \(\mathbb Z_2\), the parity map conjugates Terras
-dynamics to the one-sided binary shift. The usual chaos signatures are
-therefore structural: arbitrary symbolic transcripts exist, periodic points are
-dense, and the full shift has base-2 topological entropy one. Proposition 1 is
-the explicit arithmetic form of dense periodic points.
+On \(\mathbb Z_2\), the parity map conjugates Terras dynamics to the one-sided
+binary shift. Arbitrary symbolic transcripts exist, periodic points are dense,
+and the full shift has base-2 topological entropy one. Proposition 1 is the
+arithmetic form of dense periodic points.
 
-That observation also prevents category drift:
+Category boundaries:
 
-- **Chaos theory:** explains why finite orbits can shadow arbitrary symbolic
-  behavior and why sensitive-looking traces are cheap in \(\mathbb Z_2\).
-- **Symbolic complexity:** the supplied pointwise theorem says an aperiodic
-  rational survivor needs high factor complexity **or** large pressure
-  excursions. It does not require both simultaneously.
+- **Chaos theory:** finite orbits can shadow arbitrary symbolic behavior;
+  sensitive-looking traces are cheap in \(\mathbb Z_2\).
+- **Symbolic complexity:** an aperiodic rational survivor needs high factor
+  complexity **or** large pressure excursions, not both at once.
 - **Computational complexity:** no NP-hardness, undecidability, or algorithmic
   lower bound for the fixed \(3n+1\) map follows.
-- **Arithmetic realization:** remains the hard layer. The full shift freely
-  realizes every word in \(\mathbb Z_2\); positive integers realize only states
-  whose lift digits eventually vanish.
+- **Arithmetic realization:** the remaining hard layer. The full shift realizes
+  every word in \(\mathbb Z_2\); positive integers realize only states whose
+  lift digits eventually vanish.
 
-So “emergence” is not the missing miracle. Symbolic complexity emerges
-automatically after enlarging the domain. The missing theorem must show that a
-permanently non-descending symbolic object cannot also satisfy the rigid
-ordinary-integer lift condition.
+Enlarging the domain produces the symbolic complexity automatically. The
+missing theorem must show that a permanently non-descending symbolic object
+cannot also satisfy the ordinary-integer lift condition.
 
 ## Exact cycle gate
 
@@ -233,9 +229,9 @@ cycle. If it is a noninteger rational, it is a **ghost shadow**, not a Collatz
 counterexample. Near-neutrality \(3^s\approx2^L\) can make the denominator
 interesting, but cannot replace divisibility.
 
-## Musk's five-step algorithm, with the quantifiers preserved
+## Search engineering, with the quantifiers preserved
 
-### 1. Make the requirements less dumb
+### 1. Requirements
 
 - A Collatz counterexample is a **positive integer**, not merely a 2-adic or
   odd-denominator rational state.
@@ -300,7 +296,7 @@ gate.
 
 `contribution/code/fence/test_rational_shadow.py` exhausts every word through length nine and
 checks 2-adic coherence of Fibonacci shadows. The next Lean target is
-Proposition 1 plus the nested-cylinder convergence statement—not the Collatz
+Proposition 1 plus the nested-cylinder convergence statement, not the Collatz
 conjecture.
 
 ## Kill criteria and next exact question

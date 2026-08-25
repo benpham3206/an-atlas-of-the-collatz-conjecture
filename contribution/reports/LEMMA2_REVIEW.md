@@ -1,4 +1,4 @@
-# Review of LEMMA2_PROOF.md — second-model pass, 2026-08-24
+# Review of LEMMA2_PROOF.md: second-model pass, 2026-08-24
 
 **Reviewer.** Session agent (ox-alpha), at Ben's direction ("read Lemma 2").
 **Status of this review.** Second-model verification under
@@ -9,7 +9,7 @@ remains Ben's.
 (symbolic-first-return-cylinder semantics, all `k ≥ 1`, `t ≥ 1`), and this
 review additionally supplies the small lemma that closes the one joint the
 proof's own audit bullet 4 leaves open (§3 below), verified numerically
-before it was proved.
+before it was proved. This review does not decide the Collatz conjecture.
 
 ## 1. Line-by-line assessment
 
@@ -32,7 +32,7 @@ brute-force first-return enumeration:
 Script: [`exploratory/eversion-probe/lemma2_review_check.py`](../../exploratory/eversion-probe/lemma2_review_check.py)
 (stdlib-only, exact integers). One harness bug was caught during bring-up
 (completion transitions conflated with stay-at-state-0 in a first-draft
-matrix encoding); fixed before any recorded result — noted for honesty.
+matrix encoding); fixed before any recorded result.
 
 ## 2. What the proof deliberately leaves open
 
@@ -63,14 +63,14 @@ branches merge into one affine piece; and each symbolic cylinder is exactly
 one affine piece (Step 3 of the proof shows the single formula holds on the
 whole cylinder). **Numerical confirmation before the proof was found:**
 158,844 accepted branches across all classes at depths 1–6, keyed on exact
-`(a, c/2^t)` rationals — **zero collisions**
+`(a, c/2^t)` rationals: **zero collisions**
 (`lemma2_review_check.py`, check 2).
 
 ## 4. Consequences for the status labels
 
 - Lemma 2: proof verified by this pass; **PROVEN** label supported.
 - Theorem 3 (fold non-conjugacy, `k ≤ 10`): with §3, the last acknowledged
-  joint is closed; the remaining gate is unchanged — **independent human
+  joint is closed; the remaining gate is unchanged: **independent human
   review of both the Lemma-2 proof and the three-line §3 argument above**,
   per the NOTE.md banner and CONTRIBUTORS.md limits statement.
 - This file is itself second-model work and inherits the same gate.

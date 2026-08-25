@@ -1,4 +1,4 @@
-# F4 Report — Symbolic-feature regression vs mod-2^B baseline
+# F4 Report: Symbolic-feature regression vs mod-2^B baseline
 
 ## Protocol
 
@@ -60,7 +60,7 @@ rank  name                                      bud    train%     test%   mB    
 
 On this domain, the long-glide label `y = [σ > 4]` is **constant on each residue class mod 2^8** (hence also mod 2^10 and 2^12): baseline test accuracy is exactly 100% at every budget B ∈ {8,10,12}. The empirical base rate is 18.75% = 3/16 on the test split, consistent with a pure function of `n mod 16` (or a slightly larger 2-power). No non-2-adic feature in the grammar can exceed a perfect 2-adic lookup; the strongest feature set (`popcount+nu2_np1`) reaches only 94.97% test accuracy (−5.03 pp vs B=10).
 
-This is the doctrine outcome: the difficulty is 2-adic; the grammar found no anomaly.
+The difficulty is 2-adic; the grammar found no anomaly. This is not a Collatz proof.
 
 ## Excursion records (sustained odd-step density)
 
@@ -85,9 +85,9 @@ A divergent orbit would need density `≥ log 2 / log 3 ≈ 0.630930` forever.
 
 ## Files
 
-- `contribution/code/f4_feature_regression.py` — experiment
-- `contribution/code/test_f4.py` — verification
-- `contribution/reports/F4_REPORT.md` — this report
+- `contribution/code/f4_feature_regression.py`: experiment
+- `contribution/code/test_f4.py`: verification
+- `contribution/reports/F4_REPORT.md`: this report
 
 ## Runtime note
 

@@ -1,13 +1,13 @@
-# Deep Fourier scan: the resonance-chain structure at depth n = 17, and one measured law that needed restating
+# Deep Fourier scan: resonance-chain structure at n = 17; chain-exponent window law restated
 
 **Date:** 22 July 2026
-**Status:** measurement packet. **No new theorems.** The proved
-statements of the predecessor packets (syracuse-fourier Lemma 2;
-scalar-phase Theorems S1 and S3) are re-verified here at greater depth
-and **asserted** by the verifier; everything else is a float64
-hypothesis-generator and is labelled as such. **Not** a proof of
-Collatz, **not** a counterexample, **not** a proof of the conjectured
-\(\exp(-c\sqrt n)\) decay. No literature-priority claim.
+**Status:** measurement packet. **No new theorems.** Predecessor proved
+statements (syracuse-fourier Lemma 2; scalar-phase Theorems S1 and S3)
+are re-verified at greater depth and **asserted** by the verifier.
+Everything else is a float64 hypothesis-generator and is labelled as
+such. Claim boundary: not a Collatz proof, not a counterexample, not a
+proof of the conjectured \(\exp(-c\sqrt n)\) decay. No literature-priority
+claim.
 
 **Companion executable evidence:** `verify_deep_fourier_scan.py`,
 `test_verify_deep_fourier_scan.py`, `verify_deep_fourier_scan.out`,
@@ -17,9 +17,9 @@ Collatz, **not** a counterexample, **not** a proof of the conjectured
 
 ## 1. Kill criteria, stated before build criteria
 
-This packet exists to *fire* one of the following, if the data allows:
+This packet exists to fire one of the following, if the data allows:
 
-1. **(scalar-phase kill criterion 1 — the counterexample hunt).** Find a
+1. **(scalar-phase kill criterion 1: the counterexample hunt).** Find a
    layer \(n\le17\) where \(B_n(0.1)\) contains a frequency off the
    \(\pm2^k\) resonance chain. **Result: NOT FIRED.** Every member of
    \(B_n(0.1)\), every layer \(6\le n\le17\), has an exact base-2
@@ -33,8 +33,8 @@ This packet exists to *fire* one of the following, if the data allows:
    \(6\le n\le11\) (and on sampled units above, \(n\le16\)).
 3. **Break the measured decay/shape laws.** Find a departure from
    \(M_n\approx e^{-c\sqrt n}\) (\(c\approx1.06\)) or from the chain
-   exponent law. **Result: the decay law SURVIVES; the chain-exponent
-   *window* law \(k(n)\in[n,n+3]\) BROKE at \(n=16\)** — see §4. This is
+   exponent law. **Result:** the decay law survives; the chain-exponent
+   *window* law \(k(n)\in[n,n+3]\) broke at \(n=16\). See §4. This is
    a falsification of a float64-measured regularity of the
    scalar-phase packet (its §4(ii)), not of any proved statement, and it
    does not redirect the program: the chain itself is intact.
@@ -64,7 +64,7 @@ multiples of 3.
 ## 3. What held (all float64 measurements, n = 6..17)
 
 **(i) The bad set stays tiny.** \(|B(0.05)|\le4\), \(|B(0.1)|\le6\),
-\(|B(0.2)|\le8\) at every layer — the scalar-phase bounds survive
+\(|B(0.2)|\le8\) at every layer. The scalar-phase bounds survive
 unchanged to \(n=17\).
 
 **(ii) The bad set stays on the chain.** Every \(B(0.1)\) member at
@@ -75,8 +75,8 @@ conjugate-symmetry defect of \(B(0.1)\) is \(\le2.8\times10^{-17}\)
 
 **(iii) The decay law survives.** \(M_n\) at \(n=14,15,16,17\):
 \(0.0191280,\ 0.0162845,\ 0.0144095,\ 0.0125107\). Per-layer
-\(c_n=-\ln M_n/\sqrt n\): \(1.0574,\ 1.0631,\ 1.0600,\ 1.0626\) —
-stable around the previously measured \(c\approx1.06\). Least squares
+\(c_n=-\ln M_n/\sqrt n\): \(1.0574,\ 1.0631,\ 1.0600,\ 1.0626\).
+These are stable around the previously measured \(c\approx1.06\). Least squares
 over \(n=6..17\): through-origin fit \(c=1.0394\) (max residual
 \(0.204\)); with-intercept fit slope \(1.2336\), intercept \(-0.6667\),
 \(R^2=0.99872\), max residual \(0.0385\). The \(e^{-c\sqrt n}\) picture
@@ -89,7 +89,7 @@ entire uniform problem remains the chain.
 
 **(v) The near-peak profile stays flat but not flattening.** For
 \(n\ge10\), flat1 ranges \(0.877\)–\(0.987\) and flat2 ranges
-\(0.684\)–\(0.838\) — inside the scalar-phase ranges, no drift toward 1
+\(0.684\)–\(0.838\): inside the scalar-phase ranges, no drift toward 1
 (compare kill criterion 3 of that packet, which remains far from
 firing).
 
@@ -105,7 +105,7 @@ every layer; \(r_{n+1}/r_n=0.50002\) at \(n=17\), still tending to
 
 **(vii) Sanity on the \(M_n\) definition.** Max \(|\widehat c_n|\) over
 *nonzero* multiples of 3 equals \(M_1=0.5773502692\) at every layer to
-within \(7.4\times10^{-12}\) — exactly as the layer marginalisation
+within \(7.4\times10^{-12}\), exactly as the layer marginalisation
 \(\widehat c_n(3\xi')=\widehat c_{n-1}(\xi')\) predicts, and a
 structural reminder that the max over **all** nonzero frequencies never
 decays: restricting to units is not a convenience, it is the theorem's
@@ -130,10 +130,10 @@ k(n)\approx 1.3427\,n-1.7739 ,
 
 consistent with that packet's in-window slope estimate \(\approx1.35\):
 the break is the predicted consequence of a super-unit slope, not a new
-phenomenon. The *structural* content — the peak lies on the
-\(\pm2^k\) chain with \(k=O(n)\), absurdly small against the period
-\(2\cdot3^{n-1}\) — is **strengthened**, not weakened, by this scan.
-The honest restatement for future packets: *the chain-exponent law is
+phenomenon. The structural content (the peak lies on the
+\(\pm2^k\) chain with \(k=O(n)\), small against the period
+\(2\cdot3^{n-1}\)) is strengthened by this scan.
+The restatement for future packets: *the chain-exponent law is
 \(k(n)\sim1.34\,n\), not \(k(n)\in[n,n+3]\).*
 
 ## 5. Verdict
@@ -151,7 +151,7 @@ The honest restatement for future packets: *the chain-exponent law is
   in-repo determinism test reproduces the certificate byte-identically
   at reduced depth, and an independent full-depth rerun also reproduced
   it byte-identically); the
-  remaining gap is unchanged — all of §3–§4 is float64 evidence about a
+  remaining gap is unchanged. All of §3–§4 is float64 evidence about a
   max over \(2\cdot3^{n-1}\) frequencies, and the proved route (S3)
   still needs a profile-independent lower bound on escape weights.
 

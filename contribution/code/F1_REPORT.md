@@ -1,6 +1,7 @@
-# F1 Report — Collatz word-fold calculus
+# F1 Report: Collatz word-fold calculus
 
-Packet F1 calibration: exact-arithmetic compositions of the Terras map.
+Exact-arithmetic compositions of the Terras map. Calibration record, not a
+Collatz proof.
 
 ## Definitions
 
@@ -106,6 +107,6 @@ An anomaly is a noteworthy result, not a test failure.
 
 ## Files
 
-- `contribution/code/f1_word_calculus.py` — library
-- `contribution/code/test_f1.py` — tests + report emitter
-- `contribution/reports/F1_REPORT.md` — this report
+- `contribution/code/f1_word_calculus.py`: library
+- `contribution/code/test_f1.py`: tests + report emitter
+- `contribution/reports/F1_REPORT.md`: this report

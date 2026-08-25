@@ -1,4 +1,6 @@
-# F4 Report — Symbolic-feature regression vs mod-2^B baseline
+# F4 Report: Symbolic-feature regression vs mod-2^B baseline
+
+This is a null regression record, not a Collatz proof.
 
 ## Protocol
 
@@ -79,10 +81,10 @@ A divergent orbit would need density `≥ log 2 / log 3 ≈ 0.630930` forever.
 
 ## Files
 
-- `contribution/code/f4_feature_regression.py` — experiment
-- `contribution/code/test_f4.py` — verification
-- `contribution/reports/F4_REPORT.md` — this report
+- `contribution/code/f4_feature_regression.py`: experiment
+- `contribution/code/test_f4.py`: verification
+- `contribution/reports/F4_REPORT.md`: this report
 
 ## Runtime note
 
-Full domain N=2^20=1048576; protocol as specified.
+Full domain N=2^20=1048576.

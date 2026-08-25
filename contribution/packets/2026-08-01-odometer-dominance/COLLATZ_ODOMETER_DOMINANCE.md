@@ -1,12 +1,12 @@
-# Odometer dominance to n = 1000: a=1 dominance survives, the drift flattens toward slope log₂ 3, and the Δk=2 feed gap is measured at ρ ≥ 0.94 and closing
+# Odometer dominance to n = 1000: a=1 dominance holds; drift flattens toward slope log₂ 3; Δk=2 feed gap measured at ρ ≥ 0.94 and closing
 
 **Date:** 1 August 2026
 **Status:** adjudication packet. **No new theorems.** All \(k(n)\),
 \(\Delta k\), \(x_n=2^{k(n)-1}/3^n\), and window-tail bounds are **exact
 integer / Fraction arithmetic**; every magnitude, weight, \(\delta(n)\),
 slope, and SSR below is a **measurement** (mpmath mpc at 660 decimal
-digits, gmpy backend; labelled). **Not** a proof of superpolynomial
-decay, **not** Collatz progress, **not** a counterexample to anything
+digits, gmpy backend; labelled). Not a proof of superpolynomial
+decay, not Collatz progress, and not a counterexample to anything
 proved. No literature-priority claim.
 
 **Companion executable evidence:** `verify_odometer_dominance.py`,
@@ -26,10 +26,10 @@ Structural tests require **no** heavy deps: `python3 test_odometer_dominance.py`
 
 ## 0. Verdict, up front
 
-**Part 1 — a=1 dominance SURVIVES to n = 1000 (measurement).** At every
+**Part 1: a=1 dominance holds to n = 1000 (measurement).** At every
 one of the 1000 layers, the dominant pullback at the recursion argmax is
 \(a=1\), with a unique maximum and a margin over the best competitor of
-at least **0.239** (min at \(n=21\)). \(w_1\in[0.5038,0.6474]\) over the
+at least 0.239 (min at \(n=21\)). \(w_1\in[0.5038,0.6474]\) over the
 chain regime \(n\ge6\) (the 0.647 is the \(n=6\) value; from \(n=21\)
 on, \(w_1\in[0.504,0.558]\), tail value \(w_1(1000)=0.5218\)).
 \(\Delta k(n)\in\{1,2\}\) at every layer \(n\ge6\), \(k(n)\) monotone.
@@ -37,33 +37,33 @@ No kill criterion fired. The recursion argmax matches the certified
 (exact BSGS) \(k(n)\) at all \(n=6..21\) and the certified \(M_n\) to
 max relative error \(7.5\times10^{-14}\).
 
-**Part 2 — the drift does NOT persist; the fork breaks toward slope
-\(\log_2 3\).** Over \(n=6..21\) \(\delta(n)\) drifted \(\approx0.118\)/layer;
+**Part 2: the drift does not persist.** The fork breaks toward slope
+\(\log_2 3\). Over \(n=6..21\) \(\delta(n)\) drifted \(\approx0.118\)/layer;
 over \(n=6..1000\) the best linear-\(\delta\) slope is only
-**\(4.35\times10^{-4}\)**/layer (implied \(k\)-slope \(1.5845\), vs
-\(\log_2 3 = 1.58496\)), and the model ranking prefers **logarithmic
-drift** \(\delta=\alpha\log n+\beta\) on both the full range (SSR ratio
-vs linear **0.805**) and the tail \(n>503\) (ratio **0.99995**, nearly
+\(4.35\times10^{-4}\)/layer (implied \(k\)-slope \(1.5845\), vs
+\(\log_2 3 = 1.58496\)), and the model ranking prefers logarithmic
+drift \(\delta=\alpha\log n+\beta\) on both the full range (SSR ratio
+vs linear 0.805) and the tail \(n>503\) (ratio 0.99995, nearly
 tied but same ranking). \(\delta(n)\in[3.09,7.26]\) over the full run.
 The dominance weight \(w_1\) is flat in the tail (slope
-\(-2.7\times10^{-7}\)/layer, consistent with 0): **no early warning of
-dominance failure**.
+\(-2.7\times10^{-7}\)/layer, consistent with 0): no early warning of
+dominance failure.
 
-**Part 3 — the implication "a=1 dominance ⇒ odometer (4.2)" has a real
+**Part 3: the implication "a=1 dominance ⇒ odometer (4.2)" has a real
 but small and closing gap.** On \(\Delta k=2\) layers the peak is fed
-from exponent \(k(n)-1=k(n-1)+1\), one **above** the previous peak, not
+from exponent \(k(n)-1=k(n-1)+1\), one above the previous peak, not
 from the peak itself. Measured: that feed cell's magnitude is a factor
-\(\rho_n\ge 0.9387\) of the previous peak (worst at \(n=10\)), **rising
-with \(n\)** (fit slope \(+3.8\times10^{-6}\)/layer; tail values
-\(0.96\)–\(0.9999\)). The strengthened statement that WOULD imply the
+\(\rho_n\ge 0.9387\) of the previous peak (worst at \(n=10\)), rising
+with \(n\) (fit slope \(+3.8\times10^{-6}\)/layer; tail values
+\(0.96\)–\(0.9999\)). The strengthened statement that would imply the
 odometer is: *"a=1 dominance from a near-peak exponent whose magnitude
 is within factor \(\rho\) of the peak"*, with \(\rho=0.93\) measured to
 hold to \(n=1000\) and the gap closing. Without it, the odometer (4.2)
 survives only as the definitional identity \(x_n=(2^{\Delta k}/3)x_{n-1}\)
 (exact), not as a consequence of dominance. Additional measured warning:
 the single-threshold rule "\(\Delta k=2\iff x_{n-1}<\theta\)", which
-separated the tail \(n\ge15\) in the predecessor packet, **stops
-separating in the deep tail** (\(n\ge500\): max \(x\) over \(\Delta k=2\)
+separated the tail \(n\ge15\) in the predecessor packet, stops
+separating in the deep tail (\(n\ge500\): max \(x\) over \(\Delta k=2\)
 precedents \(0.0049077\) > min \(x\) over \(\Delta k=1\) precedents
 \(0.0049025\), interleaved by \(\sim0.1\%\)).
 
@@ -100,7 +100,7 @@ are recorded in the results JSON (`transient_deviations_n_lt_100`); they
 are a diagnosed truncation effect, decaying, and never touch \(k(n)\)
 for \(n\ge6\).
 
-## 2. Setup and methodology (including two honest failure reports)
+## 2. Setup and methodology (including two failure reports)
 
 The recursion (4.1) is evaluated with **exact integer phases**: residues
 \(r_j=2^j\bmod 3^{n+1}\) are exact integers (iterated doubling; one
@@ -151,7 +151,7 @@ guidance). The argmax is canonicalised: \(c_n\) is exactly periodic in
 fixed \(k\approx-650\) decays like \(\sim3^{-n/2}\) (\(5.0\times10^{-1}\)
 of peak at \(n=6\), \(5.4\times10^{-24}\) at \(n=100\), below the
 truncation floor by \(n\approx120\)), while \(M_n\sim e^{-2.48\sqrt n}\)
-for \(n\ge100\) (float64 fit) — the peak separates from the background
+for \(n\ge100\) (float64 fit): the peak separates from the background
 exponentially. Consequently a "window truncates nothing above
 \(10^{-300}\) of peak" edge criterion is unattainable in principle at
 any computationally reachable depth; the substantive truncation
@@ -173,7 +173,7 @@ Headline rows (full per-layer data in the results JSON):
 | \(w_1\) | 0.647 | 0.512 | 0.518 | 0.511 | 0.510 | 0.516 | 0.522 |
 | \(w_2\) | – | 0.273 | 0.262 | – | 0.261 | – | 0.259 |
 
-- \(\arg\max_a=1\) at **all 1000 layers**; \(w_1\) margin over the best
+- \(\arg\max_a=1\) at all 1000 layers; \(w_1\) margin over the best
   other \(a\) \(\ge0.239\); \(w_2\le0.334\) (max at \(n=2\)),
   \(w_2\approx0.26\) and \(w_3\approx0.12\) stable, ordering
   \(w_1>w_2>w_3\) at every layer \(n\ge6\) (asserted by tests).
@@ -183,7 +183,7 @@ Headline rows (full per-layer data in the results JSON):
   exact-series \(\log_23\), float64 evaluation: measurement).
 - Odometer band (exact Fractions): \(x_n\in[0.00327,0.0585]\) for
   \(n\ge6\) (min at \(n=874\), max at \(n=7\)); over \(n\ge500\),
-  \(x_n\in[0.00327,0.00654]\) — the band keeps drifting down, i.e.
+  \(x_n\in[0.00327,0.00654]\): the band keeps drifting down, i.e.
   \(\delta\) keeps creeping up, slowly (see Part 2).
 
 ## 4. Part 2: drift discrimination (float64 least squares, measurement)
@@ -195,30 +195,29 @@ Fits of \(\delta(n)\) over the chain regime \(n=6..1000\) and the tail
 |---|---|---|---|---|---|---|
 | \(\delta=\alpha n+\beta\) (linear) | \(4.35\times10^{-4}\) | 152.85 | \(2.8\times10^{-5}\) | 41.345 | 1.000 | 1.000000 |
 | \(\delta=\alpha\sqrt n+\beta\) | \(2.18\times10^{-2}\) | 142.97 | \(1.6\times10^{-3}\) | 41.344 | 0.935 | 0.999974 |
-| \(\delta=\alpha\log n+\beta\) | 0.2316 | 123.09 | \(2.29\times10^{-2}\) | 41.342 | **0.805** | **0.999947** |
+| \(\delta=\alpha\log n+\beta\) | 0.2316 | 123.09 | \(2.29\times10^{-2}\) | 41.342 | 0.805 | 0.999947 |
 
-- Ranking **log > sqrt > linear on both ranges** (stable). The tail is
+- Ranking log > sqrt > linear on both ranges (stable). The tail is
   nearly tied (all SSR ≈ 41.34), but the log model wins on both, and
   the full-range margin is substantial (20%).
-- The \(0.118\)/layer drift measured over \(n=6..21\) **did not
-  persist**: full-range linear slope \(4.35\times10^{-4}\), tail slope
+- The \(0.118\)/layer drift measured over \(n=6..21\) did not
+  persist: full-range linear slope \(4.35\times10^{-4}\), tail slope
   \(2.8\times10^{-5}\). The implied \(k\)-slope from the linear model is
   \(1.5845\), and the measured mean \(\Delta k=1.5809\) is still
   creeping toward \(\log_23\). The data now favour the
-  **sublinear-drift branch** (asymptotic slope \(\log_23\)) — this is
-  the "beat-Tao-favourable" outcome — but only as a measurement on
-  \(n\le1000\); nothing here bounds \(\delta(n)\).
+  sublinear-drift branch (asymptotic slope \(\log_23\)), but only as a
+  measurement on \(n\le1000\); nothing here bounds \(\delta(n)\).
 - Dominance-weight early warning: \(w_1\) fit slope
   \(-7.6\times10^{-6}\)/layer over \(n=6..1000\) (driven by the
-  \(n=6..21\) descent from 0.65), **\(-2.7\times10^{-7}\)/layer over the
-  tail** — flat. No evidence of declining dominance.
+  \(n=6..21\) descent from 0.65), \(-2.7\times10^{-7}\)/layer over the
+  tail: flat. No evidence of declining dominance.
 
 ## 5. Part 3: the \(\Delta k=2\) logic gap (Kill C), quantified
 
 The claim "a=1 dominance ⇒ odometer (4.2)" requires the peak's \(a=1\)
 feed \(k(n)-1\) to coincide with the previous peak \(k(n-1)\), i.e.
 \(\Delta k=1\). On \(\Delta k=2\) layers (58% of layers),
-\(k(n)-1=k(n-1)+1\): the feed is the cell **one above** the old peak.
+\(k(n)-1=k(n-1)+1\): the feed is the cell one above the old peak.
 
 **Measured.** \(\rho_n=|c_{n-1}[k(n)-1]|/M_{n-1}\) on \(\Delta k=2\)
 layers: min **0.93872** (at \(n=10\)), max 0.99992 (at \(n=875\)),
@@ -236,7 +235,7 @@ deep-tail values (\(n=984..999\)) range \(0.962\)–\(0.997\). Over all
 Measured to hold with \(\rho=0.93\) to \(n=1000\), with the gap closing
 (slowly). Under (D\(_\rho\)), the peak phase recursion
 \(x_n=(2^{\Delta k}/3)x_{n-1}\) inherits from dominance up to a
-multiplicative \(\rho\)-factor per \(\Delta k=2\) step — an odometer
+multiplicative \(\rho\)-factor per \(\Delta k=2\) step: an odometer
 with a bounded relative slip, which integrates to at most
 \((1/\rho)^{\#\{\Delta k=2\}}\) distortion of any magnitude estimate
 derived purely from dominance. Without (D\(_\rho\)), the odometer
@@ -246,11 +245,11 @@ content: dominance alone says nothing about \(\Delta k=2\) layers.
 
 **Additional structural warning (measurement).** The predecessor
 packet's tail-separated threshold rule "\(\Delta k=2\iff x_{n-1}<\theta\)"
-(separated for \(n\ge15\), window \(n\le21\)) **fails to separate for
-\(n\ge500\)**: max \(x\) over \(\Delta k=2\) precedents
-\(0.0049077 > 0.0049025\) min \(x\) over \(\Delta k=1\) precedents —
-the bands interleave by \(\sim0.1\%\). A pure-threshold odometer law is
-therefore also dead in the deep tail; the odometer survives only with
+(separated for \(n\ge15\), window \(n\le21\)) fails to separate for
+\(n\ge500\): max \(x\) over \(\Delta k=2\) precedents
+\(0.0049077 > 0.0049025\) min \(x\) over \(\Delta k=1\) precedents.
+The bands interleave by \(\sim0.1\%\). A pure-threshold odometer law is
+therefore also killed in the deep tail; the odometer survives only with
 the drifting, non-threshold dynamics (4.2).
 
 ## 6. Kill criteria: outcomes
@@ -269,8 +268,8 @@ the drifting, non-threshold dynamics (4.2).
 
 **Leaving the chain.** Nothing new against the chain: the recursion
 argmax stays on the 2–3 ray to \(n=1000\), and the non-resonant
-background decays like \(3^{-n/2}\) — exponentially faster than
-\(M_n\sim e^{-2.48\sqrt n}\) (both measurements) — so the peak
+background decays like \(3^{-n/2}\), exponentially faster than
+\(M_n\sim e^{-2.48\sqrt n}\) (both measurements), so the peak
 separates further with depth, the opposite of an escape signature.
 The one soft spot is unchanged and now sharper: (4.1)'s equality with
 the true peak is *measured* (to \(7.5\times10^{-14}\) at \(n\le21\));
@@ -289,8 +288,8 @@ counterexample-compatible profile. Both are measurements on \(n\le1000\)
 only; no proof content. Nothing here bears on the aperiodicity or
 complexity-\(\ge1.71k\) constraints.
 
-**What would kill the program next.** (i) Prove or refute (D\(_\rho\))
-— it is now the precise missing lemma for the odometer. (ii) The
+**Next checks.** (i) Prove or refute (D\(_\rho\)):
+it is now the precise missing lemma for the odometer. (ii) The
 deep-tail threshold interleaving (§5) means any future "rotation-like"
 law for \(k(n)\) must come from drift estimates on (4.1), not from a
 threshold rule.

@@ -1,9 +1,9 @@
-# A structural refinement of Tao's exceptional set, and the honest route map beyond it
+# A structural refinement of Tao's exceptional set, and the route map beyond it
 
 **Date:** 22 July 2026
 **Status:** assessment + one combination theorem + numerical evidence.
-**Not** a proof of Collatz, **not** a counterexample, **not** a
-re-proof of Tao's theorem, and **not** a stronger density statement than
+Claim boundary: not a Collatz proof, not a counterexample, not a
+re-proof of Tao's theorem, and not a stronger density statement than
 Tao's. The strengthening offered here is in the *description* of the
 exceptional set, not its size.
 Source: T. Tao, *Almost all orbits of the Collatz map attain almost
@@ -18,7 +18,7 @@ bounded values*, arXiv:1909.03562 **v7 (16 Jul 2026)**, read in full.
 
 **Theorem 1.3 (Tao).** For any \(f:\mathbb N_{+1}\to\mathbb R\) with
 \(f(N)\to+\infty\), \(\mathrm{Col}_{\min}(N)<f(N)\) for almost all
-\(N\) — in the sense of **logarithmic density**.
+\(N\), in the sense of **logarithmic density**.
 
 Proof skeleton (his numbering):
 
@@ -42,13 +42,13 @@ Proof skeleton (his numbering):
 
 ## 2. Where "all" degrades to "almost all" (his own markers)
 
-1. **Remark 1.4 — the constant barrier.** Getting
+1. **Remark 1.4: the constant barrier.** Getting
    \(\mathrm{Col}_{\min}(N)\le C_0\) for almost all \(N\) is "likely to
    be almost as hard as the full Collatz conjecture": one orbit that
    never drops below \(C_0\) should, by his heuristics, *infect* a
-   positive-density set of starting values. This is precisely the
+   positive-density set of starting values. This is the
    atlas's attack item 1 (parser-density amplification), and it remains
-   a heuristic — proving infection is the missing bridge.
+   a heuristic. Proving infection is the missing bridge.
 2. **Logarithmic vs natural density.** Forced by the
    \(\exp(O(\sqrt n))\) random-walk fluctuations (his (1.17)). He notes
    the upgrade to natural density is plausible but needs fine-scale
@@ -62,7 +62,7 @@ Proof skeleton (his numbering):
    footnote observes an explicit version + numerics could give Collatz
    on a positive-log-density set.
 
-## 3. Theorem A — the exceptional set is density-zero AND symbolically rigid
+## 3. Theorem A: the exceptional set is density-zero AND symbolically rigid
 
 Fix \(f(N)\to\infty\) and let
 \(E_f=\{N\in\mathbb N_{+1}:\mathrm{Col}_{\min}(N)\ge f(N)\}\) be Tao's
@@ -97,17 +97,17 @@ packet, Theorem 1) and the complexity wall (landmark memo, Corollaries 4
 and 6). \(\square\)
 
 This is the structure–randomness *inverse theorem* form of Tao's
-result: **defiance of the almost-bounded behaviour forces rigid symbolic
-structure**, and each type has its own kill program — finite certified
-cycle search for Type P, lift-digit arithmetic for Type D. Tao bounds
+result: defiance of the almost-bounded behaviour forces rigid symbolic
+structure, and each type has its own kill program (finite certified
+cycle search for Type P, lift-digit arithmetic for Type D). Tao bounds
 the *size* of \(E_f\); this bounds its *shape*. The two are
-complementary, and the combination is strictly sharper than either.
+complementary, and the combination is sharper than either.
 
-**Honest weighting:** (ii) is a restating of already-proved walls into
-Tao's language. Its value is the combination and the explicitness of
-the two types, not new hard analysis.
+**Weighting:** (ii) restates already-proved walls in Tao's language.
+Its value is the combination and the explicitness of the two types, not
+new hard analysis.
 
-## 4. Observation B — Tao's deepest proposition is a Bernoulli-convolution problem
+## 4. Observation B: Tao's deepest proposition is a Bernoulli-convolution problem
 
 The Syracuse random variable is (his Remark 1.13)
 \[
@@ -116,13 +116,13 @@ The Syracuse random variable is (his Remark 1.13)
 \]
 the stationary measure of the Markov chain \(x\mapsto(3x+1)/2^a\)
 with transition probability \(2^{-a}\) on \(\mathbb Z_3\). This is a
-**3-adic self-affine random series — a Bernoulli-convolution-type
+**3-adic self-affine random series: a Bernoulli-convolution-type
 object**. Proposition 1.17 is a Fourier-decay statement about it, and
-the conjectured \(\exp(-cm)\) strengthening (his Remark 1.15) is exactly
+the conjectured \(\exp(-cm)\) strengthening (his Remark 1.15) is
 the kind of question that is famously hard for classical Bernoulli
 convolutions (Erdős–Kahane–Solomyak–Hochman–Varjú). Reframing:
-**the analytic heart of Tao's paper is the Fourier decay of one
-explicit self-affine 3-adic measure**, and upgrading Tao likely equals
+Tao's analytic core is the Fourier decay of one
+explicit self-affine 3-adic measure, and upgrading Tao likely equals
 upgrading that decay.
 
 **Numerical window (hypothesis generator only).** The verifier computes
@@ -137,10 +137,10 @@ in float64 up to \(n=14\):
   \(-\ln M_n/\sqrt n\) stabilising at \(\approx 1.06\) for \(n\ge9\)
   while \(-\ln M_n/n\) steadily decreases and \(-\ln M_n/\ln n\) steadily
   grows. The data is therefore consistent with **stretched-exponential
-  decay \(M_n\approx e^{-c\sqrt n}\)** (\(c\approx1.06\)) — faster than
+  decay \(M_n\approx e^{-c\sqrt n}\)** (\(c\approx1.06\)): faster than
   the proved superpolynomial bound for large \(n\), slower than the
   conjectured \(\exp(-cm)\). The worst frequencies are near powers of
-  \(2\) (e.g. \(\xi=2^{17}\) at \(n=14\)) — the \(2\)-adic/\(3\)-adic
+  \(2\) (e.g. \(\xi=2^{17}\) at \(n=14\)): the \(2\)-adic/\(3\)-adic
   resonance surfacing as the obstruction to mixing.
 - **Oscillations** \(\mathrm{Osc}_{m,n}\): at fixed \(m\) they grow
   toward limits below \(1\) as \(n\to\infty\); at fixed \(n\) they decay
@@ -152,22 +152,22 @@ See the certificate JSON for the full tables. These measurements are a
 hypothesis generator, not a proof; the exact-verified content stops at
 the recursion, the paper vectors, and the \(n\le5\) cross-check.
 
-## 5. The route map beyond Tao, ranked by honesty
+## 5. The route map beyond Tao
 
 | route | statement | status | blocker |
 |---|---|---|---|
 | R1 | natural density instead of log density | plausible per Remark 1.16 | mixing of full affine map, not just offset |
 | R2 | \(\exp(-cm)\) Fourier decay (Prop 1.17) | heuristic-supported; Bernoulli-convolution-hard | 70 years of BC literature |
-| R3 | one bad orbit ⇒ positive-density infection (kills Collatz via Theorem 1.3) | **the real prize** | proving infection = the same wall as attack item 1; currently heuristic |
+| R3 | one bad orbit ⇒ positive-density infection (kills Collatz via Theorem 1.3) | **the infection route** | proving infection = the same wall as attack item 1; currently heuristic |
 | R4 | effective \(C_\delta\) (currently \(\exp(\delta^{-O(1)})\)) | incremental | effective Proposition 1.17 |
 | R5 | Theorem A above: rigidity of exceptions | **done here** | — |
 
 R3 is the strategically important one: Theorem 1.3's density-zero
 conclusion is *incompatible* with a positive-density infection set, so a
 rigorous infection theorem would end the conjecture. Tao's machinery
-(Proposition 1.11 stabilisation) is precisely the kind of tool that
-could prove infection — the first passage map \(\mathrm{Pass}_x\) is
-approximately transport-invariant — but applying it to the *wake* of a
+(Proposition 1.11 stabilisation) is the kind of tool that
+could prove infection. The first passage map \(\mathrm{Pass}_x\) is
+approximately transport-invariant. Applying it to the *wake* of a
 hypothetical bad orbit requires controlling \(\mathrm{Pass}_x\) at
 \(x\) comparable to orbit elements, where the current estimates lose
 pointwise control (total-variation errors, again).
@@ -175,21 +175,21 @@ pointwise control (total-variation errors, again).
 ## 6. Kill criteria and exact boundary
 
 - Theorem A dies if an exception is exhibited outside Types P/D (that
-  would refute the drift or complexity walls — i.e., would itself be
+  would refute the drift or complexity walls: it would itself be
   major).
 - Observation B is a reframing, not a theorem; the numerical decay
   table is openly heuristic (float64 beyond \(n=5\), exact Fraction
   cross-check at \(n\le5\) against the paper's tabulated vectors).
-- Nothing here re-proves Tao's theorem, strengthens his density
-  statement, or touches the all-\(N\) question.
+- Nothing here re-proves Tao's theorem or strengthens his density
+  statement.
 
 ## 7. Related work
 
 The base text is Tao (arXiv:1909.03562; *Forum of Mathematics, Pi* 10,
 2022); the density-zero lineage is Terras (1976), Everett (1977), Korec
-(1994), Krasikov–Lagarias (2003). Observation B — that Proposition 1.17
+(1994), Krasikov–Lagarias (2003). Observation B (that Proposition 1.17
 of Tao is a decay statement for the Fourier transform \(\varphi_3\) of
-the self-affine Syracuse measure on \(\mathbb Z_3\) — coincides with
+the self-affine Syracuse measure on \(\mathbb Z_3\)) coincides with
 Siegel's identification (arXiv:2412.02902, eq. (2.167); distilled in
 *p-Adic Numbers Ultrametric Anal. Appl.* 16 (2024) 143–199 and 17
 (2025) 187–232). Siegel explicitly names the Archimedean study of

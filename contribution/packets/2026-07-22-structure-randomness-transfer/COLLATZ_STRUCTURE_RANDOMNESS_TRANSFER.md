@@ -1,8 +1,8 @@
-# Structure–randomness transfer assessment, and an isolated test object for the remaining leap
+# Structure–randomness transfer assessment, and an isolated test object
 
 **Date:** 22 July 2026
 **Status:** assessment + one proved theorem + one explicit open test
-question. **Not** a proof of Collatz, **not** a counterexample.
+question. Claim boundary: not a Collatz proof, not a counterexample.
 Sources read for this memo: Tao, *Structure and randomness in
 combinatorics* (arXiv:0707.4269v2) and *Structure and randomness in the
 prime numbers* (2009 expository). The repo's existing anchor, Tao's
@@ -16,7 +16,7 @@ work; nothing here conflicts with it.
 
 ## 1. The question
 
-What, if anything, does the structure–randomness method buy the Collatz
+What, if anything, does the structure–randomness method add to the Collatz
 program beyond what the atlas already contains?
 
 ## 2. The crosswalk
@@ -30,14 +30,14 @@ program beyond what the atlas already contains?
 | Pseudorandom residual after structure removal is computable-as-random | New content of this memo: the residual survives *every* symbolic wall, explicitly | §3 below |
 
 The primes-paper playbook is already the atlas's architecture: the walls
-**are** a conspiracy classification, and each exclusion theorem kills one
-conspiracy class. So the honest question becomes: after all current
+are a conspiracy classification, and each exclusion theorem kills one
+conspiracy class. The remaining question is: after all current
 symbolic conspiracies are killed, what does the surviving region actually
 contain? If it contained only pathological, unnamable words, one could
 hope the next wall closes it. Theorem 1 below shows it contains an
-absolutely explicit word.
+explicit word.
 
-## 3. Theorem 1 — the walls do not separate: an explicit survivor of every symbolic screen
+## 3. Theorem 1: the walls do not separate: an explicit survivor of every symbolic screen
 
 Let \(C_3\in\{0,1,2\}^{\mathbb N}\) be the base-3 Champernowne word
 (concatenation of the base-3 representations of \(1,2,3,\ldots\)), and
@@ -74,11 +74,11 @@ word of period \(p\) has at most \(p\) factors of each length, while
 The drift comparison is certified exactly:
 \(2^3<3^2\Rightarrow\log_3 2<2/3\).
 
-## 4. Corollary — symbolic closure is impossible; the residual is arithmetic
+## 4. Corollary: symbolic closure is impossible; the residual is arithmetic
 
-No exclusion criterion phrased purely in symbolic terms — factor
+No exclusion criterion phrased purely in symbolic terms (factor
 complexity, subword densities, critical discrepancy, topological entropy,
-substitution/automatic/Toeplitz structure — can ever exclude \(q^{*}\),
+substitution/automatic/Toeplitz structure) can exclude \(q^{*}\),
 because \(q^{*}\) extremalizes all of those statistics in the "guilty"
 direction. The structure–randomness dichotomy, applied to the parity
 word, therefore terminates with a pseudorandom-at-biased-level residual
@@ -95,26 +95,22 @@ q^{*}\text{ is the parity transcript of a positive integer}
 \text{Collatz is false (divergent orbit).}
 \]
 
-**The entire residual difficulty of the conjecture is therefore witnessed
-by one explicit, combinatorially trivial question:**
+The remaining arithmetic question is:
 
 \[
 \boxed{\;\text{Is }\Phi\bigl(\varphi(C_3)\bigr)\text{ a positive integer? (Expected: no.)}\;}
 \]
 
 - If **yes**: \(q^{*}\) is aperiodic with a positive-integer realization,
-  hence a divergent Collatz orbit exists — the conjecture falls.
+  hence a divergent Collatz orbit exists. The conjecture falls.
 - If **no**: the proof cannot use any symbolic statistic (Theorem 1) and
-  must attack the lift digits \(\varepsilon_L\) directly — i.e. it must
-  invent precisely the machinery the landmark memo's target theorem (9.1)
+  must attack the lift digits \(\varepsilon_L\) directly: it must
+  invent the machinery the landmark memo's target theorem (9.1)
   asks for. A technique that settles this one word very likely settles
   the class.
 
-This is the structure–randomness method's real gift to the program: not a
-new wall, but a **minimal explicit carrier** of everything that is still
-hard, in the spirit of isolating a conjecture in one finite gadget —
-except that here the gadget is one infinite word with a two-line
-definition.
+The transfer is a **minimal explicit carrier** of the remaining difficulty:
+one infinite word with a two-line definition.
 
 ## 5. Lift-digit excursion statistics (numerical, non-rigorous)
 
@@ -125,12 +121,12 @@ for \(N=2^{16}\) via
 with two controls:
 
 - periodic transcript \((10)^\infty\): \(\Phi=1\), digits
-  \(1,0,0,0,\ldots\) — eventually zero, as realizability requires;
+  \(1,0,0,0,\ldots\): eventually zero, as realizability requires;
 - Fibonacci word: aperiodic, \(\Phi\) irrational by the complexity wall.
 
 Observed (see certificate JSON): the digits of \(\Phi(q^{*})\) are
-statistically indistinguishable from fair coin flips — one-density near
-\(1/2\), longest zero-run of order \(\log_2 N\) — exactly like the
+statistically indistinguishable from fair coin flips: one-density near
+\(1/2\), longest zero-run of order \(\log_2 N\), exactly like the
 Fibonacci control and exactly unlike the realizable periodic control.
 This is the numerical shape of the wall: nothing in the first \(2^{16}\)
 lift digits of \(q^{*}\) is tending toward permanent zero. **These
@@ -157,13 +153,13 @@ sense; no finite computation can certify an eventually-zero tail.**
 ## 7. What *does* transfer
 
 1. The **conspiracy-classification architecture** (already the atlas's
-   design) — now with a proved endpoint: the classification is complete
+   design), now with a proved endpoint: the classification is complete
    on the symbolic side, and the last conspiracy is arithmetic.
 2. The **isolation move**: reduce the residual difficulty to one
    explicit test object before building machinery. All future lift-digit
    work has a concrete benchmark: prove
    \(\Phi(\varphi(C_3))\notin\mathbb Z_{>0}\).
-3. The **honesty norm** of both Tao texts: heuristic models are labeled
+3. The labelling convention of both Tao texts: heuristic models are labeled
    heuristic; finite computations are controls, not proofs. Applied
    throughout.
 
@@ -172,12 +168,11 @@ sense; no finite computation can certify an eventually-zero tail.**
 - Theorem 1 dies if an error is found in the normality argument or in
   the verifier's complexity/density certificates.
 - The isolation claim (§4) dies if some symbolic statistic not yet
-  considered separates \(q^{*}\) from realizability — by (3) of
+  considered separates \(q^{*}\) from realizability. By (3) of
   Theorem 1 it must be a statistic in which \(q^{*}\) is *not*
   extremal; we know of none.
 - This memo proves nothing about \(\Phi(q^{*})\) itself; §5 is openly
-  heuristic; no Collatz progress on the all-integers statement is
-  claimed.
+  heuristic.
 
 ## 9. Related work
 
@@ -194,7 +189,7 @@ from non-integers. This is the symbolic analogue of the fence question
 in the computability literature: Conway's generalized Collatz maps
 encode universal computation (1972) and Kurtz–Simon (2007) prove a
 \(\Pi^0_2\)-completeness result that explicitly does not apply to the
-\(3n+1\) map itself — which side of the encoding fence \(3n+1\) sits on
+\(3n+1\) map itself. Which side of the encoding fence \(3n+1\) sits on
 is open, and is the subject of the atlas's fence program.
 
 ## 10. Reproduce

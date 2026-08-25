@@ -16,7 +16,7 @@ word. This closes the full automatic class. It also closes every
 uniform-morphic parity-word target, because a coding of a fixed point of a
 `k`-uniform morphism is `k`-automatic.
 
-This does **not** prove the Collatz conjecture. The critical-density class for
+This does not prove the Collatz conjecture. The critical-density class for
 arbitrary, non-automatic words remains open. Cycle exclusion remains a
 separate obligation.
 
@@ -74,8 +74,8 @@ arbitrary. ∎
 ## What this changes
 
 - `PRIORITY.md` §7 stopped at “a divergent 2-automatic transcript has no
-  natural density.” Bell's theorem controls the **lower density even when the
-  natural density does not exist**. That closes the residual case.
+  natural density.” Bell's theorem controls the lower density even when the
+  natural density does not exist. That closes the residual case.
 - The 26 three-state survivors and all larger bounded-DFAO censuses are no
   longer open Collatz candidates. Their lower density cannot equal
   `log₃2`.

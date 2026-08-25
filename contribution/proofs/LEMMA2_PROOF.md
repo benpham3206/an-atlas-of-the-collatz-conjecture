@@ -3,6 +3,8 @@
 **Status: PROVEN.** The statement is true for every `k >= 1` and `t >= 1`
 when “branch” has the meaning used by the fold implementation and by
 `contribution/note/NOTE.md`: a symbolic first-return cylinder in the index `m`.
+This is a counting identity for the fold operator. It does not decide the
+Collatz conjecture.
 
 ## Statement with all conventions fixed
 

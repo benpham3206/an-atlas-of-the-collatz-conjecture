@@ -8,42 +8,40 @@
 
 **Date:** 22 July 2026
 **Status:** five proved statements (Lemmas A–C, Theorems 1–4) + one exact
-counterexample hunt over all small 2-automatic words. **Not** a proof of
-the Collatz conjecture, **not** a counterexample, and **not** a proof of
-the full 2-automatic rigidity conjecture: the supercritical stratum of
-the 2-automatic class is shown to be nonempty and exactly equivalent to
-"a divergent Collatz orbit with a 2-automatic parity word". The rigidity
-theorem is proved for every 2-automatic word outside that stratum. No
-literature-priority claim is made.
+counterexample hunt over all small 2-automatic words. Claim boundary: not a
+Collatz proof, not a counterexample, not a proof of full 2-automatic rigidity.
+The supercritical stratum is nonempty and equivalent to a divergent Collatz
+orbit with a 2-automatic parity word. Rigidity is proved outside that stratum.
+No literature-priority claim.
 
-> ## ⚠ PRIORITY CORRECTION (25 July 2026) — the framing is superseded
+> ## ⚠ PRIORITY CORRECTION (25 July 2026): framing superseded
 >
 > This memo's central claim is that the **supercritical stratum is "exactly the
-> whole remaining gap"**. That is no longer accurate, and the correction is
-> favourable.
+> whole remaining gap"**. That is no longer accurate. The remaining gap is
+> smaller.
 >
 > López & Stoll, *The 3x+1 Periodicity Conjecture in ℝ*,
 > [arXiv:2101.12747](https://arxiv.org/abs/2101.12747) (2021), prove that `Φ`
 > maps an aperiodic `v` to an **aperiodic** (irrational, so `∉ ℚ_odd`) 2-adic
 > integer whenever `liminf s_L/L > log₃2`. Combined with the drift wall
-> (`liminf < α`), **both strict inequalities are closed**, and the whole
-> remaining gap is the single critical density `liminf s_L/L = log₃2` exactly —
-> for any word, automatic or not.
+> (`liminf < α`), **both strict inequalities are closed**. The remaining gap
+> is the single critical density `liminf s_L/L = log₃2` exactly, for any word,
+> automatic or not.
 >
 > Consequences for this memo specifically:
 >
 > - **Case (S) of Theorem 1 is closed except at the critical density.** All 109
 >   supercritical survivors of §9 have exact rational `ρ > α` and fall to
 >   López–Stoll directly.
-> - **Theorem 3 stands and is now more pointed.** Its witnesses show no
->   *averaged-density* argument closes the stratum; López–Stoll close it by a
->   liminf argument, which is consistent — and what remains at `liminf = α`
->   exactly is where density arguments are vacuous by construction.
+> - **Theorem 3 stands.** Its witnesses show no *averaged-density* argument
+>   closes the stratum. López–Stoll close it by a liminf argument, which is
+>   consistent. What remains at `liminf = α` exactly is where density arguments
+>   are vacuous by construction.
 > - **Theorem 2 stands** (no 2-automatic word has natural density exactly `α`,
->   since automatic densities are rational and `α` is transcendental). Note the
->   sharp consequence: **a 2-automatic word cannot sit at the critical density
->   with a natural density at all** — so the surviving case needs a word whose
->   natural density does not exist, like this memo's own Witness 2.
+>   since automatic densities are rational and `α` is transcendental). A
+>   2-automatic word cannot sit at the critical density with a natural density
+>   at all. The surviving case needs a word whose natural density does not
+>   exist, like this memo's own Witness 2.
 > - The `ℓ ≤ 4` sweep is labelled "2-automatic"; for `ℓ = 3` those fixed points
 >   are 3-automatic, and by Cobham 1969 not 2-automatic unless eventually
 >   periodic.
@@ -82,11 +80,11 @@ have \(\liminf s_L/L\ge\alpha\), and aperiodic words with
 ## 2. Kill criteria (stated before everything else)
 
 1. Exhibit a 2-automatic, not eventually periodic word \(q\) with
-   \(\Phi(q)\in\mathbb Z_{>0}\). This kills the rigidity conjecture — and
+   \(\Phi(q)\in\mathbb Z_{>0}\). This kills the rigidity conjecture and
    is simultaneously a Collatz counterexample (a divergent orbit). The
    hunt below searched and found none.
 2. Exhibit a 2-automatic word whose natural one-density equals
-   \(\alpha\) exactly. This kills Theorem 2 — and also
+   \(\alpha\) exactly. This kills Theorem 2, and also
    Gelfond–Schneider, since automatic densities are rational (Lemma B).
 3. Exhibit a primitive uniform fixed point whose measured letter
    frequencies deviate from the rational Perron eigenvector beyond
@@ -99,14 +97,14 @@ have \(\liminf s_L/L\ge\alpha\), and aperiodic words with
    \(\Phi(\text{transcript of }n)\equiv n\pmod{2^{64}}\) for
    \(1\le n\le2000\).
 
-Kill criterion 2 cannot fire without a mathematical revolution; criteria
+Kill criterion 2 cannot fire without a change of the underlying theorems; criteria
 3–5 are engineering checks that all pass; criterion 1 is the conjecture
 itself and remains **open on the supercritical stratum** (Theorem 3 shows
 this is not an artifact of weak walls).
 
 ---
 
-## 3. Lemma A — \(\log_3 2\) is transcendental (PROVED)
+## 3. Lemma A: \(\log_3 2\) is transcendental (PROVED)
 
 **Proof.** \(\log_3 2\) is irrational: \(\log_3 2 = a/b\) with positive
 integers would give \(2^b = 3^a\), contradicting unique factorization
@@ -115,7 +113,7 @@ Suppose \(\beta=\log_3 2\) were algebraic irrational. By the
 Gelfond–Schneider theorem, for algebraic \(\gamma\notin\{0,1\}\) and
 algebraic irrational \(\beta\), every value of \(\gamma^\beta\) is
 transcendental. Taking \(\gamma=3\): \(3^\beta = 3^{\log_3 2} = 2\)
-would be transcendental — but \(2\) is algebraic. Contradiction.
+would be transcendental, but \(2\) is algebraic. Contradiction.
 \(\square\)
 
 **Consequence used everywhere.** For \(a/b\in\mathbb Q\) in lowest
@@ -124,7 +122,7 @@ terms, \(a/b<\alpha\iff 3^a<2^b\), an exact integer comparison; equality
 classification in the certificate with this comparison and no floating
 point.
 
-## 4. Lemma B — automatic frequencies are rational (PROVED modulo the classical existence half)
+## 4. Lemma B: automatic frequencies are rational (PROVED modulo the classical existence half)
 
 **Statement.** Let \(\sigma\) be a primitive uniform morphism of length
 \(\ell\) on an alphabet \(A\), \(u\) a fixed point, \(\tau:A\to\{0,1\}\)
@@ -135,7 +133,7 @@ a coding, \(q=\tau(u)\). Then the natural one-density
 and their identification with the normalized right Perron eigenvector of
 the incidence matrix \(M\), is the standard Perron–Frobenius theory of
 substitutions (Allouche–Shallit, *Automatic Sequences*, §8.4; Queffélec,
-*Substitution Dynamical Systems*, §5) — this is the cited half. For
+*Substitution Dynamical Systems*, §5). This is the cited half. For
 rationality (proved here): \(M\) has integer entries and every column sum
 equals \(\ell\), so \((1,\ldots,1)M=\ell(1,\ldots,1)\); hence \(\ell\) is
 an eigenvalue of \(M\), and since the spectral radius is at most the
@@ -156,14 +154,14 @@ tag sequences*, 1972; Allouche–Shallit, Thm 8.4.5). Lemma B is the
 self-contained primitive case; Cobham's theorem is used only to extend
 Theorem 1 to automatic words outside the primitive-morphism presentation.
 
-## 5. Theorem 1 — the automatic rigidity trichotomy (PROVED)
+## 5. Theorem 1: the automatic rigidity trichotomy (PROVED)
 
 **Statement.** Let \(q\in\{0,1\}^{\mathbb N}\) be 2-automatic with
 \(\Phi(q)\in\mathbb Z_{>0}\). Then exactly one of the following holds.
 
 - **(P)** \(q\) is eventually periodic. Then the orbit of \(\Phi(q)\)
-  enters a Collatz cycle (the eventual period — not necessarily
-  \(\Phi(q)\) itself, e.g. \(\Phi(000(10)^\omega)=8\) — lies on it):
+  enters a Collatz cycle (the eventual period, not necessarily
+  \(\Phi(q)\) itself, e.g. \(\Phi(000(10)^\omega)=8\), lies on it):
   the period has \(a\) ones in length \(L\) with \(a/L<\alpha\), and
   either it is the trivial cycle (\(a=1\), \(\Phi\in\{1,2\}\)) or it is
   nontrivial with \(a>1.375\times10^{11}\) (Hercher–Bařina).
@@ -174,7 +172,7 @@ Theorem 1 to automatic words outside the primitive-morphism presentation.
 
 **Proof.** \(\Phi(q)=n\in\mathbb Z_{>0}\) makes \(q\) the parity
 transcript of the orbit of \(n\) (uniqueness in `PARTIAL_THEOREMS.md`
-Theorem 2). If that orbit is eventually periodic, so is \(q\) — case (P);
+Theorem 2). If that orbit is eventually periodic, so is \(q\): case (P);
 the density bound is the cycle equation (packet 1, §5). Otherwise the
 orbit is not eventually periodic; a bounded positive orbit repeats a
 state and cycles, so the orbit diverges, and the drift wall (packet 1,
@@ -183,8 +181,8 @@ exists it equals that liminf, is rational by Lemma B (primitive
 presentation) or Cobham's theorem (general 2-automatic), and cannot equal
 \(\alpha\) by Lemma A; hence it is \(>\alpha\). \(\square\)
 
-So the full rigidity conjecture — *every* 2-automatic \(q\) with
-\(\Phi(q)\in\mathbb Z_{>0}\) is eventually periodic — is equivalent to
+So the full rigidity conjecture (every 2-automatic \(q\) with
+\(\Phi(q)\in\mathbb Z_{>0}\) is eventually periodic) is equivalent to
 the emptiness of case (S), i.e. to:
 
 > **(Gap)** No divergent Collatz orbit has a 2-automatic parity word.
@@ -192,10 +190,10 @@ the emptiness of case (S), i.e. to:
 Case (P) is the classical cycle fence, decidable word-by-word
 (`PARTIAL_THEOREMS.md` Theorem 3); our hunt's periodic branch found
 exactly the trivial cycle values \(\Phi\in\{1,2\}\). Case (S) is the
-entire remaining gap, and Theorem 3 shows it cannot be removed by any
-density argument.
+remaining gap of the trichotomy, and Theorem 3 shows it cannot be
+removed by any density argument.
 
-## 6. Theorem 2 — the critical density is forbidden to automatic words (PROVED)
+## 6. Theorem 2: the critical density is forbidden to automatic words (PROVED)
 
 **Statement.** No 2-automatic word has natural one-density exactly
 \(\alpha=\log_3 2\).
@@ -212,11 +210,11 @@ critical automatic word to analyze. The verifier asserts
 `cmp_fraction_vs_alpha(rho) != 0` for every one of the exact rational
 frequencies in the enumeration.
 
-## 7. Theorem 3 — the supercritical stratum is nonempty and density-proof (PROVED)
+## 7. Theorem 3: the supercritical stratum is nonempty and density-proof (PROVED)
 
 The two walls of packet 1 consume a liminf. The following two witnesses
 show that the surviving stratum of Theorem 1 is inhabited by explicit
-2-automatic words, one of them *uniformly* supercritical — so no
+2-automatic words, one of them *uniformly* supercritical. So no
 strengthening of the wall to logarithmic, Cesàro, Abel, or any other
 averaged density can close the gap.
 
@@ -240,12 +238,12 @@ odd-\(r\) class does). On the intersection write \(n=4m+3\): then \(m\)
 ranges over an arithmetic progression with odd difference (\(p\) when
 \(p\) is odd, \(p/2\) when \(p\equiv2\ (4)\)), so it contains both even
 \(m\), where \(u_m=u_{2i}=1\), and \(m\equiv1\ (4)\), where
-\(u_m=u_{4i+1}=0\). Hence \(u_n=u_m\) takes both values on the class —
-contradiction. (Classes avoiding \(E\) entirely are even-indexed, where
+\(u_m=u_{4i+1}=0\). Hence \(u_n=u_m\) takes both values on the class.
+Contradiction. (Classes avoiding \(E\) entirely are even-indexed, where
 \(u=1\) consistently, so they give no contradiction.) Hence \(4\mid p\).
 Then \(u_m=u_{4m+3}\) shows \(p/4\) is again an eventual period:
 \(u_{m+p/4}=u_{4m+p+3}=u_{4m+3}=u_m\) for large \(m\). Iterating,
-\(4^t\mid p\) for all \(t\) — impossible. \(\square\)
+\(4^t\mid p\) for all \(t\). Impossible. \(\square\)
 
 **Witness 2 (no natural density at all).** Let
 \(q(n)=1\) iff \(n\) is even or \(\operatorname{bitlength}(n)\) is odd
@@ -273,23 +271,23 @@ the even elements are. Counting on \([1,2^{2K})\): evens contribute
 \(\tfrac12\cdot\tfrac13=\tfrac16+o(1)\) (the even shells carry
 \(\tfrac13\) of the mass up to \(2^{2K}\)), total \(\tfrac23+o(1)\); on
 \([1,2^{2K+1})\) the full top shell lifts this to \(\tfrac56+o(1)\).
-Within an odd shell the running ratio is not monotone — each odd shell
+Within an odd shell the running ratio is not monotone. Each odd shell
 opens with an even index (value \(1\)), a one-step transient above the
 endpoint value (e.g. \(s_{129}/129=108/129=0.8372>5/6\), recurring at
-every scale as \(5/6+O(2^{-2K})\)) — so the shell endpoints give the
+every scale as \(5/6+O(2^{-2K})\)), so the shell endpoints give the
 global extrema only up to that additive transient, which vanishes as
 \(L\to\infty\). Hence \(\liminf=2/3\), \(\limsup=5/6\), and the uniform
 bound \(s_L/L\ge2/3-o(1)\) (numeric control: \(\min_{L\ge64}s_L/L>0.66\)
 on the \(2^{14}\) prefix). \(2/3>\alpha\) since \(3^2>2^3\). \(\square\)
 
 **Corollary (the gap is exact).** Full 2-automatic rigidity is
-equivalent to the Gap statement of Theorem 1, and the drift wall — in
-any averaged-density strengthening — provably cannot settle it: Witness 2
+equivalent to the Gap statement of Theorem 1, and the drift wall (in
+any averaged-density strengthening) provably cannot settle it: Witness 2
 passes every density-based screen while being aperiodic and automatic.
 What would kill the stratum is a genuinely different argument
 (finite-state vs. 2-adic integrality), see §10.
 
-## 8. Theorem 4 — the exact modular lift and stabilization certificates (PROVED)
+## 8. Theorem 4: the exact modular lift and stabilization certificates (PROVED)
 
 **Statement.** For every \(L\ge1\),
 
@@ -383,23 +381,23 @@ Results (certificate, full mode; 514 distinct words):
   (top zero run \(\ge32\) bits): the maximum top zero run over all
   aperiodic words is **12 bits**, consistent with fair-bit lift digits
   (\(\sim\log_2\) of the sample size). An aperiodic automatic word with
-  \(\Phi(q)\in\mathbb Z_{>0}\) would have been, verbatim, a Collatz
-  counterexample; none exists in this class, and none was expected.
+  \(\Phi(q)\in\mathbb Z_{>0}\) would have been a Collatz
+  counterexample; none exists in this class.
 - **Periodic branch.** The only positive-integral \(\Phi\) values among
-  exactly-witnessed periodic words are \(1\) and \(2\) — the trivial
-  cycle transcripts \((10)^\omega,(01)^\omega\) — recovering the
+  exactly-witnessed periodic words are \(1\) and \(2\): the trivial
+  cycle transcripts \((10)^\omega,(01)^\omega\), recovering the
   \(a\le18\) box of the atlas's exact cycle search from the automatic
   side.
 - **Supercritical survivors.** All 109 primitive supercritical words
   have rational \(\rho\in\{2/3,3/4,4/5,5/6,5/7,6/7\}\), each certified
   \(>\alpha\) by the exact witness \(3^a>2^b\). Their lift bits change at
   every level up to \(L=505\)–\(511\), so by (8.2) each is certified
-  \(\Phi(q)\notin\{1,\ldots,2^{505}-1\}\) (worst case): **if any of them
-  is realized, it is by an integer \(\ge2^{505}\).** For the two proved
+  \(\Phi(q)\notin\{1,\ldots,2^{505}-1\}\) (worst case): if any of them
+  is realized, it is by an integer \(\ge2^{505}\). For the two proved
   witnesses of Theorem 3: \(\Phi(u)\) changes up to level 507
   (\(\ge2^{507}\) if realized), \(\Phi(\text{Witness 2})\) up to 511.
   These are exact finite-window certificates, **not** proofs of
-  non-realizability — the Gap of Theorem 1 is precisely that no such
+  non-realizability. The Gap of Theorem 1 is that no such
   proof currently exists.
   **Superseded 2026-07-24 for 99 of these 109 words.**
   [`../2026-07-24-supercritical-automatic-closure/`](../2026-07-24-supercritical-automatic-closure/)
@@ -420,9 +418,9 @@ Results (certificate, full mode; 514 distinct words):
   (\(2-\varphi<63/100<\alpha\); witnesses \(\sqrt5>87/50\iff12500>7569\)
   and \(3^{63}<2^{100}\)): killed, as a non-automatic control.
   **New:** the block oscillator
-  \(a(n)=[\operatorname{bitlength}(n)\text{ odd}]\) — the canonical
+  \(a(n)=[\operatorname{bitlength}(n)\text{ odd}]\): the canonical
   2-automatic word *without* a natural density (oscillation
-  \(1/3\leftrightarrow2/3\)) — is killed all the same, because the drift
+  \(1/3\leftrightarrow2/3\)) is killed all the same, because the drift
   wall consumes only \(\liminf s_L/L=1/3<\alpha\) (exact,
   \(3^1<2^3\)). This is the first entry in the atlas killed in the
   no-natural-density regime; the liminf form of packet 1's wall is
@@ -430,12 +428,12 @@ Results (certificate, full mode; 514 distinct words):
 
 ## 10. Route 4 assessment: the lift is not a finite transduction
 
-A natural hope: 2-adic addition is finite-state (Büchi automata), so
-perhaps \(q\mapsto\Phi(q)\) is a finite transduction and
+One possible finite-state route: 2-adic addition is finite-state (Büchi
+automata), so perhaps \(q\mapsto\Phi(q)\) is a finite transduction and
 \(\Phi(q)\in\mathbb Z\) (terminating expansion) would force periodicity.
-It is not, for a precise reason: the term \(2^{d_j}3^{-(j+1)}\) is gated
+It is not. The term \(2^{d_j}3^{-(j+1)}\) is gated
 by the **threshold** \(d_j<L\), i.e. by the unbounded *count* of ones,
-not by a congruence. (The counting residue *is* finite-state — for any
+not by a congruence. (The counting residue *is* finite-state: for any
 2-automatic \(q\) and any modulus \(m\), the running sum
 \((\sum_{i<n}q_i)\bmod m\) is 2-automatic, by the standard kernel
 argument: running sums of kernel elements form a finite set closed under
@@ -443,8 +441,8 @@ decimation. What fails is the comparison \(d_j<L\) against a growing
 threshold, which no fixed automaton reads off the binary expansion of the
 index.) Consequently the lift-bit sequence of a 2-automatic word need not
 be automatic, and the integrality of \(\Phi(q)\) is not a finite-state
-property of \(q\). A finite-state obstruction to case (S) — if one
-exists — must come from the *interaction* of the DFAO with the
+property of \(q\). A finite-state obstruction to case (S), if one
+exists, must come from the *interaction* of the DFAO with the
 recursion \(x\mapsto T(x)\) itself, not from a transduction.
 
 ## 11. Confidence and the remaining gap, stated exactly
@@ -454,11 +452,11 @@ recursion \(x\mapsto T(x)\) itself, not from a transduction.
   (\(\Phi\notin\mathbb Z_{>0}\)); the critical stratum is empty; the
   periodic stratum is the classical cycle fence and shows only the
   trivial cycle in this sweep.
-- **Not proved:** case (S) — *no divergent Collatz orbit has a
-  2-automatic parity word*. Theorem 3 proves this is exactly the whole
-  gap, that the gap class is inhabited, and that no averaged-density
-  wall can close it. Confidence in the trichotomy itself: complete (it
-  is a deduction from packet 1 plus Lemmas A–B).
+- **Not proved:** case (S): *no divergent Collatz orbit has a
+  2-automatic parity word*. Theorem 3 proves this is the remaining gap
+  of the trichotomy, that the gap class is inhabited, and that no
+  averaged-density wall can close it. Confidence in the trichotomy
+  itself: complete (it is a deduction from packet 1 plus Lemmas A–B).
 - **Numeric-only elements (labeled):** prefix densities (float64
   controls of the exact eigenvectors), KMP periodicity detection for
   words without a Lemma C witness (periods \(\le\) prefix/4 on 8192
@@ -471,17 +469,17 @@ recursion \(x\mapsto T(x)\) itself, not from a transduction.
 
 ## 12. Related work
 
-Automatic-sequence theory: Cobham (1972, *Uniform tag sequences*) —
-the DFAO/uniform-morphism equivalence and the rationality of automatic
-letter frequencies; Allouche–Shallit (*Automatic Sequences*, 2003) —
+Automatic-sequence theory: Cobham (1972, *Uniform tag sequences*).
+The DFAO/uniform-morphism equivalence and the rationality of automatic
+letter frequencies; Allouche–Shallit (*Automatic Sequences*, 2003):
 the frequency theory of §8.4 and the standard no-natural-density
 examples of which our Witness 2 is a Collatz-tuned variant. The
 transcendence input is Gelfond–Schneider (1934). The realizability map
 is the inverse of the Bernstein–Lagarias \(3x+1\) conjugacy map (*Canad.
-J. Math.* 48, 1996), whose **periodicity conjecture** —
-\(\Phi(q)\in\mathbb Q\iff q\) eventually periodic — contains our
+J. Math.* 48, 1996), whose **periodicity conjecture**
+(\(\Phi(q)\in\mathbb Q\iff q\) eventually periodic) contains our
 rigidity statement as its automatic restriction to positive integer
-values; Theorem 1 localizes the difficulty of that restriction to the
+values. Theorem 1 localizes the difficulty of that restriction to the
 supercritical stratum, and Theorem 3 shows the restriction is already
 sharp for density methods. The walls consumed are the atlas's own:
 packet 1 (drift wall), whose named-family table this packet confirms and

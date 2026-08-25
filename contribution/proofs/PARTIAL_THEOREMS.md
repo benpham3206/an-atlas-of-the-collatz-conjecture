@@ -4,7 +4,7 @@ These results locate exact weak regions and exact obligations on any encoding.
 None decides the Collatz conjecture or the reachability relations of the fixed
 `3n+1` map.
 
-## Theorem 1 — finite-cylinder saturation
+## Theorem 1: finite-cylinder saturation
 
 **Statement.** For every `L>=1` and every binary word `w` of length `L`, there
 is exactly one residue `rho_L(w) mod 2^L` such that
@@ -35,7 +35,7 @@ a positive integer, nor that all finite-state analyses are useless. It rules
 out only arguments whose obstruction is a missing finite parity word or a
 proper finite-window subshift.
 
-## Theorem 2 — exact global realizability criterion
+## Theorem 2: exact global realizability criterion
 
 Let `q=q_0q_1...` be an infinite binary sequence, and let
 
@@ -103,7 +103,7 @@ back in the code set. This is the realizability wall in a single formula.
 about convergence in the ordinary real metric. It makes no assertion that the
 positive-integer membership test is decidable for arbitrary computable `q`.
 
-## Theorem 3 — eventually periodic transcripts are a decidable weak island
+## Theorem 3: eventually periodic transcripts are a decidable weak island
 
 **Statement.** If `q` is eventually periodic, `Phi(q)` is an effectively
 computable rational number. Whether it is a positive integer is decidable.
@@ -140,7 +140,7 @@ infinite distinct machine run into it. `\square`
 It does not quantify over all encodings or over automatic, morphic, or general
 computable transcripts.
 
-## Theorem 4 — the `a=1` two-branch family is nonuniversal under orbit embedding
+## Theorem 4: the `a=1` two-branch family is nonuniversal under orbit embedding
 
 For a fixed positive odd `b`, define
 

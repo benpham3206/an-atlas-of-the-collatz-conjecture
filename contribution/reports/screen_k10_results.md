@@ -1,5 +1,8 @@
 # F2b independent screen through k = 10
 
+This is a counting-law table for the fold operator. It does not prove or
+disprove the Collatz conjecture.
+
 ## Verdict
 
 **MATCH** for all 510 classes with `k <= 8`: the independently constructed transfer-matrix sequence and its exact Berlekamp–Massey recurrence agree class-by-class with a separately coded KMP/Hankel oracle matching `f2b_analytic_screen.py`. Mismatches: **0**.

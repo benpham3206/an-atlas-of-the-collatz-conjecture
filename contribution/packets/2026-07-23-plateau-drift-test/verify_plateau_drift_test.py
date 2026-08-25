@@ -796,7 +796,7 @@ def main():
         drift["p2_new_layer_values"] = [v[1] for v in new_vals]
     # parity split: the near-peak profile alternates strongly with the
     # parity of n (visible in every window); per-branch linear fits are
-    # the honest continuation of the drift
+    # the continuation that respects the alternation
     for parity, label in ((0, "even"), (1, "odd")):
         pts = [(r["n"], r["p"]["2"]) for r in profile_rows
                if r["n"] >= 8 and r["n"] % 2 == parity]

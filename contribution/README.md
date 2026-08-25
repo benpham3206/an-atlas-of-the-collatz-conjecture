@@ -65,7 +65,7 @@ Each `test_*.py` recomputes the values it checks.
    `packets/2026-08-01-chain-exponent-law/`,
    `packets/2026-08-01-odometer-dominance/`.
 9. Lean 4 zero-sorry certificates in `../formal/` (scopes in
-   `../formal/README.md` — not every packet bound is kernel-checked).
+   `../formal/README.md`: not every packet bound is kernel-checked).
 
 Independent verification: `reports/VERIFICATION.md` (GPT-5.6 Sol).
 Agent one-pager: [`../COLLATZ_ONE_PAGE.md`](../COLLATZ_ONE_PAGE.md).

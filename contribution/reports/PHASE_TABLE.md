@@ -6,7 +6,7 @@ The labels are observations at the recorded caps, not asymptotic theorems:
 
 - `all-converge`: all tested seeds reached `1`.
 - `cycles`: every seed resolved, but some entered a cycle not containing `1`.
-- `apparent-divergence`: some seed exceeded the step or bit-length cap; this   does not prove divergence.
+- `apparent-divergence`: some seed exceeded the step or bit-length cap; this does not prove divergence.
 
 Caps: `10000` new steps per path; current value unresolved when bit length exceeds `64`. The memoization cap `1000000000` changes performance only, not classification.
 

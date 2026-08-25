@@ -13,7 +13,7 @@ At `β = 1` this recovers Corollary 4 with `1/g = 1/log₂(3/2) = κ`.
 **Status.** Proved. Closes the proof gap flagged 2026-07-25 in the landmark
 memo and in `REFEREE_NOTE.md`.
 
-This does **not** prove or disprove the Collatz conjecture.
+This does not prove or disprove the Collatz conjecture.
 
 ---
 
@@ -23,7 +23,7 @@ This does **not** prove or disprove the Collatz conjecture.
 |---|---|---|
 | 1 | If the ones-cap does not improve the homogeneous growth rate past `(3/2)^N`, the refinement is vacuous; stop. | **Did not fire.** Rate becomes `(3^β/2)^N = 2^{gN}` with `g = β log₂3 − 1`, strictly smaller exponent than `log₂(3/2)` whenever `β < 1`. |
 | 2 | If the inhomogeneous sum is not absorbed into a polynomial times the same exponential, the rate is lost; stop. | **Did not fire.** At most `N` summands, each `O((3^β/2)^{N})`, total `O(N · 2^{gN})`. |
-| 3 | If `β ≤ α = log₃2`, then `g ≤ 0` and the argument cannot produce a positive linear complexity floor; report and stop. | **Boundary correct.** The hypothesis requires `β > α` so that `g > 0`. At critical density the ones-cap method is vacuous — consistent with every frequency tool failing at `liminf = α`. |
+| 3 | If `β ≤ α = log₃2`, then `g ≤ 0` and the argument cannot produce a positive linear complexity floor; report and stop. | **Boundary correct.** The hypothesis requires `β > α` so that `g > 0`. At critical density the ones-cap method is vacuous (consistent with every frequency tool failing at `liminf = α`). |
 | 4 | If an independent exact reimplementation of the segment growth bound disagrees with the recursive orbit on any tested word, the algebra is wrong; stop. | **Did not fire.** See `verify_corollary_7.py` (exact integers only). |
 
 ---
@@ -205,7 +205,7 @@ limsup_k p_q(k)/k
 **Does.**
 
 - Supplies the missing proof that the supercritical-automatic-closure packet
-  used for **114 of 116** exact kills (those routed through Corollary 7 rather
+  used for 114 of 116 exact kills (those routed through Corollary 7 rather
   than Corollary 4). Those kills are now on a fully proved inequality, not an
   unproved citation.
 - Makes the density-refined complexity floor a theorem. Monotonicity:
@@ -216,15 +216,15 @@ limsup_k p_q(k)/k
 
 **Does not.**
 
-- Does **not** close the critical-density gap `liminf s_L/L = α`. At `β = α`
+- Does not close the critical-density gap `liminf s_L/L = α`. At `β = α`
   one has `g = 0` and the exponential becomes a constant; the argument produces
   no positive linear complexity floor. This is the same structural wall every
   frequency instrument hits.
-- Does **not** consume high complexity. It remains a *lower* bound on
+- Does not consume high complexity. It remains a lower bound on
   `limsup p_q(k)/k`. Words whose complexity already exceeds `1/g` are
-  untouched — including the former ternary-coded survivors, which the
+  untouched, including the former ternary-coded survivors, which the
   2026-08-01 automatic-density corollary closed by a different route.
-- Does **not** imply Collatz. The residual class is still: aperiodic
+- Does not imply Collatz. The residual class is still: aperiodic
   non-automatic `q` with `Φ(q) ∈ ℤ_{>0}`, `liminf s_L/L = α`, and
   `limsup p_q(k)/k ≥ κ`.
 
@@ -238,7 +238,7 @@ annotated bibliographies) plus Allouche–Shallit Ch. 8–10. No source found th
 states this density-refined complexity lower bound for rational Terras states.
 The mechanism is the same pigeonhole-plus-unit as Corollary 4, with the
 ones-cap inserted into the unrolled Green formula (3.1). **Provisional
-novelty** — a negative search is not a priority claim.
+novelty:** a negative search is not a priority claim.
 
 ---
 
@@ -258,8 +258,8 @@ display of `κ` and `1/g`.
 **Correction (2026-08-01, independent audit).** The first version of
 `bound_4_3` dropped a factor 2 when clearing the inhomogeneous term to the
 common denominator `2^{N+1}`; it tested `|y| ≤ T1 + T2/2`, a bound *stronger*
-than (4.3). The direction was benign — a stricter test passing still
-validates (4.3) on those instances — and an adversarial hunt (~38,000
+than (4.3). The direction was benign: a stricter test passing still
+validates (4.3) on those instances, and an adversarial hunt (~38,000
 full-cap instances, including cap-saturating all-ones words; max ratio to the
 true bound 0.884) never made the stricter bound fail. Fixed at source; the
 coded formula now equals (4.3) exactly. The proof itself was not affected.

@@ -18,13 +18,13 @@ This report has four layers.
 - **New exact deductions in this continuation:** a factor-complexity barrier, a complexity–pressure inequality, a divergence blow-up theorem, an adapted odd-run energy, and several diagnostic no-go results.
 - **Prospective:** the precise lemmas still needed to turn “almost all” into “all.”
 
-No universal Collatz proof or counterexample is claimed. No literature-priority claim is made for the new deductions without a dedicated priority search.
+Claim boundary: no universal Collatz proof or counterexample is claimed. No literature-priority claim is made for the new deductions without a dedicated priority search.
 
 ---
 
 # 1. What solved landmark problems actually did
 
-The common pattern is not “try harder on the original formula.” Successful solutions usually changed the object, the scale, or the certificate.
+Successful solutions usually changed the object, the scale, or the certificate.
 
 | Problem | Decisive move | Final certificate style | Transfer to Collatz |
 |---|---|---|---|
@@ -97,7 +97,7 @@ This is the exact lesson for Collatz counterexample search:
 
 \[
 \boxed{
-\text{A decisive counterexample should have a tiny verifier and a structural reason, not merely a long trace.}
+\text{A decisive counterexample needs a small verifier and a structural reason. A long trace is not enough.}
 }
 \]
 
@@ -166,7 +166,7 @@ x_j=T^j(n),\qquad q_j=x_j\bmod2.
 
 For an infinite binary word `q`, let `p_q(L)` be the number of distinct contiguous factors of length `L`.
 
-## Theorem 4.1 — Recurrence forces a `2^L` excursion
+## Theorem 4.1: Recurrence forces a `2^L` excursion
 
 Let `n` be a positive integer. If its Terras parity word `q` is not eventually periodic, then for every `L>=1`,
 
@@ -205,7 +205,7 @@ x_i\equiv x_j\pmod{2^L}.
 
 If both states were strictly below `2^L`, this congruence would force `x_i=x_j`. Determinism would then make the orbit, and hence its parity word, eventually periodic. This contradicts the hypothesis. Therefore at least one of `x_i,x_j` is at least `2^L`. ∎
 
-## Corollary 4.2 — Universal factor-complexity lower bound
+## Corollary 4.2: Universal factor-complexity lower bound
 
 For every Terras step,
 
@@ -248,7 +248,7 @@ c_*:=\frac{\log2}{\log(3/2)}
 2. In particular, Fibonacci words and irrational-rotation codings based on the golden angle are excluded as complete counterexample transcripts.
 3. More generally, every aperiodic positive-realizable transcript must have linear factor-complexity coefficient at least `c_*`.
 
-This crosses the realizability wall for a broad symbolic class using only exact positive-integer arithmetic. It does not merely say that a structured word is statistically unlikely.
+This crosses the realizability wall for a broad symbolic class using only exact positive-integer arithmetic. The exclusion is arithmetic, not statistical.
 
 ---
 
@@ -283,7 +283,7 @@ R_q(N)=
 \min_{0\le j\le N}D_j.
 \]
 
-## Theorem 5.1 — Complexity–pressure inequality
+## Theorem 5.1: Complexity–pressure inequality
 
 For every `N`,
 
@@ -313,7 +313,7 @@ R_q(p_q(L))
 
 Because `D_0=0`, the maximum of the `D_j` is nonnegative and the minimum is nonpositive. Hence every exponent `D_j` and every difference `D_j-D_{i+1}` in (5.1) is at most `R_q(N)` when `j<=N`. There are at most `N` additive terms. This proves (5.2). Combining (5.2) with Theorem 4.1 at `N=p_q(L)` proves (5.3). ∎
 
-## Corollary 5.2 — Critical low-complexity transcripts are impossible
+## Corollary 5.2: Critical low-complexity transcripts are impossible
 
 If
 
@@ -355,7 +355,7 @@ This eliminates low-complexity balanced models at the exact critical slope, not 
 
 A nonperiodic Collatz counterexample must diverge to infinity. A divergent orbit has a canonical family of “tail-minimum” basepoints.
 
-## Theorem 6.1 — Supercritical boundary blow-up
+## Theorem 6.1: Supercritical boundary blow-up
 
 Assume
 
@@ -440,7 +440,7 @@ The pointwise universal problem becomes:
 
 # 7. Natural-pattern probes used correctly
 
-The relevant natural constants are not decorative. Each must enter an exact equation.
+Each relevant natural constant must enter an exact equation.
 
 ## 7.1 Golden ratio and golden angle
 
@@ -472,7 +472,7 @@ The first convergents include
 \frac{1054}{665},\ldots
 \]
 
-These are the correct exponent pairs for cycle and near-neutral-block searches. Fibonacci/Sturmian codings remain useful as extremal low-complexity models—but Theorem 4.1 now excludes them as complete positive Collatz transcripts.
+These are the correct exponent pairs for cycle and near-neutral-block searches. Fibonacci/Sturmian codings remain useful as extremal low-complexity models. Theorem 4.1 now excludes them as complete positive Collatz transcripts.
 
 ## 7.2 Mersenne excursions
 
@@ -632,7 +632,7 @@ The conjunction of the following two statements would prove the conjecture, afte
 1. **Amplification:** every divergent orbit with positive-entropy symbolic closure contradicts logarithmic-density descent.
 2. **Rigidity:** every divergent orbit with zero-entropy symbolic closure violates positive-integer lift stabilization.
 
-This is sharper than “improve the almost-all estimate.” It names the two precise pointwise mechanisms required.
+This names the two pointwise mechanisms required, rather than a stronger almost-all estimate.
 
 ---
 
@@ -669,7 +669,7 @@ No such certificate was found in this continuation.
 
 # 10. Progress from “almost all” toward “all”
 
-The progress is not a universal proof, but the exceptional set has been narrowed in a new exact way.
+The exceptional set has been narrowed in a new exact way.
 
 A nonperiodic positive Collatz transcript cannot be:
 
@@ -681,7 +681,7 @@ A nonperiodic positive Collatz transcript cannot be:
 
 A divergent trajectory would additionally have to produce a supercritical boundary blow-up at every tail-minimum scaling limit.
 
-Thus a counterexample cannot be a simple natural quasiperiodic skeleton. It must combine:
+Thus a counterexample cannot be a quasiperiodic skeleton. It must combine:
 
 \[
 \boxed{
