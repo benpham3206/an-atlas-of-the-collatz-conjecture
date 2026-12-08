@@ -30,6 +30,23 @@ Plain Lean 4 core only; no mathlib.  Modules:
   per-word exclusion checker matching the external verifier's gate, and
   kernel-checked exclusion layers for word lengths m ≤ 4 (fence doc +
   packet `2026-07-23-cycle-exclusion-extension`), all fully proved.
+* `Formal.TrackingTime` — Theorem A and Corollary A1 of the amplification
+  cylinder no-go packet (`tracking_identity`, `shared_prefix`,
+  `handoff_differs`, `supercritical_floor`), all fully proved.
+* `Formal.RationalComplexity` — integer-scaled rational Terras dynamics over
+  `Int` for all `a / d ∈ ℚ_odd`: exact Green segment unrolling, Lemma 1,
+  Lemma 2, universal linear-complexity lower bound (Corollary 4, full `liminf`
+  rational-cut form), Sturmian rationality obstruction including critical slope
+  `log_3 2` (Corollary 5), bounded-discrepancy full entropy (Theorem 3 &
+  Corollary 6), ones-cap refinement (Corollary 7, full `liminf` rational-cut
+  form), `2^b ≠ 3^a`, and rational periodic shadows / height-cost bounds
+  (Propositions 1 & 3), all fully proved.
+* `Formal.FoldCounting` — Fold Operator Lemma 2 (`B_w(t) = e_b Q^{t-1} h`)
+  proved for all `k ≥ 1`, `r < 2^k`, `t ≥ 1` via the Terras-to-extension
+  bijection and computable KMP automaton, together with branch-slope unique
+  factorization (`3^a / 2^L`), the sibling no-merge remark (`h_i ≤ 1`), and
+  kernel-checked `decide` depth-2 Fibonacci/linear laws and `k ≤ 3` cross-depth
+  separation, all fully proved.
 -/
 import Formal.Pigeonhole
 import Formal.TwoBranchFamily
@@ -40,3 +57,5 @@ import Formal.ContractionOnset
 import Formal.BeattyKill
 import Formal.CycleExclusion
 import Formal.TrackingTime
+import Formal.RationalComplexity
+import Formal.FoldCounting

@@ -22,6 +22,8 @@ formal/
     ContractionOnset.lean     # Syracuse cocycle, Lemma 1, and the M(h) onset bound
     CycleExclusion.lean       # cycle equation + verified per-word exclusion checker
     TrackingTime.lean         # Theorem A: tracking time = v2(x-y) (nogo packet)
+    RationalComplexity.lean   # Corollaries 4-7 (liminf), Sturmian kill, rational shadows
+    FoldCounting.lean         # Fold Operator Lemma 2 (B_w(t) = e_b Q^{t-1} h) & no-merge
 ```
 
 ## How to build
@@ -151,11 +153,12 @@ and it is what the factor-complexity lower bounds
 (`limsup p_q(k)/k ≥ κ`, and the density-refined version) are built on. It is
 consumed by `contribution/packets/2026-07-24-supercritical-automatic-closure/`.
 
-**Not formalized, and deliberately so:** the terminal statements of those
-packets are asymptotic inequalities involving `limsup` and `log_3 2`. Plain
-Lean 4 core has no reals, no limits and no logarithms, so they cannot be
-stated here at all. The finite step above is the part with arithmetic
-content. Axiom base: `[propext, Quot.sound]`.
+**Not formalized here, now covered in `Formal/RationalComplexity.lean`:** the
+`Nat`-only module above stops at the finite height-collision step; the full
+integer-scaled `Int` versions of Corollaries 4, 5, 6, and 7 (including the
+all-`k` `liminf` inequalities stated via exact rational cuts, which are
+equivalent to the real-valued `liminf` bounds by density of `ℚ` in `ℝ`) live in
+`Formal/RationalComplexity.lean`. Axiom base here: `[propext, Quot.sound]`.
 
 ## What is proved (plain language): chain closure
 
@@ -422,6 +425,78 @@ replay: an exact-arithmetic Python re-implementation checked word
 agreement, identity, handoff and floor over 20,000 randomized triples plus
 460 supercritical cases plus the packet instance (`y = 27`, `L = 20`) with
 zero mismatches.
+
+## What is proved (plain language): rational-state factor complexity (Corollaries 4–7 & shadows)
+
+Sources: `REFEREE_NOTE.md` (Corollaries 4–5), `contribution/packets/2026-07-22-landmark-pointwise/`
+(Theorem 3, Corollary 6, Lean blueprint), `contribution/packets/2026-08-01-corollary-7-proof/COROLLARY_7_PROOF.md`
+(Corollary 7), `contribution/packets/2026-08-01-automatic-density-closure/` (`2^b ≠ 3^a`),
+and `contribution/proofs/RATIONAL_IRRATIONAL_SHADOW.md` (Propositions 1 & 3).
+The file `Formal/RationalComplexity.lean` proves 35 public theorems in namespace
+`CollatzAtlas.RationalComplexity` over `Int` for all `a / d ∈ ℚ_odd` (`d > 0` odd,
+positive or negative `a`), plain Lean 4 core only:
+
+1. **Exact segment unrolling & Lemma 1–2** (`scaled_affine_block`,
+   `same_block_congruent`, `height_block_injective`, `height_complexity_lower`):
+   `2^k y_{i+k} = 3^s y_i + d · greenOffset(w)`, equal length-`k` factors force
+   `2^k ∣ (y_i − y_j)`, and aperiodicity with `2 H_N < 2^k` forces `p_q(k) ≥ N + 1`.
+2. **Corollary 4, full all-`k` `liminf` form** (`corollary4_liminf_complexity`):
+   for every rational cut `p / r < 1 / log_2(3/2)` (exact integer condition
+   `0 < r ∧ 3^p < 2^(p + r)`), `∃ K0, ∀ k ≥ K0, p * k ≤ r * p_q(k)`. By density
+   of `ℚ` in `ℝ`, this is equivalent to `liminf p_q(k)/k ≥ 1 / log_2(3/2)`.
+3. **Corollary 5, Sturmian rationality obstruction** (`sturmian_not_rational_terras_parity`):
+   no aperiodic word with `p_q(k) ≤ k + 1` (including the critical-slope Sturmian
+   word of slope `log_3 2`) is the Terras parity transcript of any `a / d ∈ ℚ_odd`.
+   Closed in 10 lines via the single rational cut `3 / 2` (`3^3 < 2^5`).
+4. **Theorem 3 & Corollary 6, bounded-discrepancy full entropy**
+   (`height_bound_of_discrepancy`, `corollary6_bounded_discrepancy_full_entropy`):
+   `3^s(i, j) ≤ M · 2^(j − i)` forces `2^k ≤ (2 M d) · p_q(k)` for all large `k`.
+5. **Corollary 7, ones-cap refinement in full `liminf` form**
+   (`greenOffset_pow_bound_of_ones_cap`, `ones_cap_height_bound`,
+   `corollary7_ones_cap_liminf_complexity`): under `v * ones(factor) ≤ u * ℓ + v * C`
+   with `0 < v`, `2^v < 3^u`, every rational cut `3^(p*u) < 2^((p+r)*v)` holds
+   eventually for all `k ≥ K0`.
+6. **Irrationality core & rational shadows** (`two_pow_ne_three_pow`,
+   `periodic_rational_shadow`, `rational_imitation_height_cost`): `2^b ≠ 3^a`
+   for `b > 0`, exact periodic rational closure `x_w = c_w / (2^L − 3^s)`
+   returning after `L` steps with parity block `w`, and the rational-imitation
+   height-cost lower bound `2^K · 2^j < 2 · 3^j · (|a| + d)`.
+
+Axioms: `[propext, Classical.choice, Quot.sound]` at most (`scaledOrbit_add`
+uses no axioms; `Classical.choice` enters via pigeonhole/classical contradiction
+in `length_ge_of_injective_mem`, `height_complexity_lower`, Corollaries 4–7, and
+`periodic_rational_shadow`). Zero `sorryAx`, zero custom axioms.
+
+## What is proved (plain language): fold operator counting law (Lemma 2)
+
+Sources: `contribution/proofs/LEMMA2_PROOF.md` and `contribution/note/NOTE.md`
+(§2–§4). The file `Formal/FoldCounting.lean` proves 11 public theorems in
+namespace `CollatzAtlas.FoldCounting` (building on `Formal.TerrasBijection`):
+
+1. **Branch-slope unique factorization** (`slope_unique_factorization`,
+   Proposition 1 arithmetic core): `3^a₁ · 2^L₂ = 3^a₂ · 2^L₁ → a₁ = a₂ ∧ L₁ = L₂`.
+2. **Computable KMP automaton & no-merge remark** (`longestPrefixSuffix_spec`,
+   `borderLen_spec`, `h_le_one`, `no_sibling_merge`): from any nonterminal state
+   `i < w.length`, at most one bit completes `w` (`h w i ≤ 1`), so sibling
+   cylinders `u` and `u + 2^(t−1)` mod `2^t` cannot both be first-return branches
+   at time `t`.
+3. **Terras-to-extension bijection & KMP correspondence**
+   (`fold_cylinder_bijection`, `return_iff_window_eq`, `kmpRun_spec`):
+   cylinders `u < 2^t` biject with length-`t` extensions `x` of `w`, and first
+   positive return of `r* + 2^k · u` to `r mod 2^k` at time `t` holds iff the
+   KMP automaton starting from `borderLen w` accepts `x` on bit `t`.
+4. **Lemma 2** (`fold_branch_count_eq_transfer_matrix`): for every `k ≥ 1`,
+   `r < 2^k`, and `t ≥ 1`, `foldBranchCount k r t = transferCount (parityWord k r) t`
+   (`B_w(t) = e_b Q^{t−1} h`).
+5. **Kernel-checked finite witnesses** (`depth_two_counts`,
+   `cross_depth_separation`, both closed by `decide`): depth-2 Fibonacci counts
+   for `00, 11` and linear counts for `01, 10` through `t = 12`, plus cross-depth
+   separation across `k ∈ {1, 2, 3}`.
+
+**Scoping:** the geometric non-conjugacy bridge in `NOTE.md` Proposition 1
+(that arbitrary affine bijections between fold index sets carry maximal pieces
+bijectively) remains outside this file, matching `STATE.md`. Axioms: at most
+`[propext, Classical.choice, Quot.sound]`; zero `sorryAx`, zero custom axioms.
 
 ## Provenance: relationship to the formal-conjectures draft
 
