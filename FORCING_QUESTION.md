@@ -215,3 +215,106 @@ em dashes to colons/parentheses, one heading reformatted. Formulations
 T-A..T-D, kill criteria, witnesses, and the preregistration clause are
 content-identical (verified by diff review before commit). Recorded here
 per §5; the registration stands.
+
+
+## Appendix 2026-09-04: mathematical corrections to T-A, T-B, T-C2
+
+The registered statements above are preserved. This appendix supersedes
+three claims about their content. It gives no Collatz proof or counterexample.
+
+### T-A is equivalent to existence of the critical natural density
+
+For the lower mechanical reference, `hbar_l(alpha) = floor(alpha*l)`;
+changing the Sturmian indexing changes this by a bounded amount. Therefore
+
+```text
+D_L(q) = o(L)  if and only if  h_L(q)/L -> alpha.
+```
+
+The forward implication follows from
+`|h_L-alpha*L| <= D_L + O(1)`. Conversely, suppose the natural density is
+`alpha`. Given `epsilon > 0`, choose `N` so that
+`|h_l-alpha*l| <= epsilon*l` for all `l >= N`. For `L >= N`,
+
+```text
+D_L <= max(max_{l<N} |h_l-hbar_l|, epsilon*L + O(1)).
+```
+
+Divide by `L` and let `L` tend to infinity, then let `epsilon` tend to zero.
+T-A thus asks to upgrade the known lower density to a natural density. It
+does not by itself give a bound on discrepancies between arbitrary factors
+of equal length, and no subsequent contradiction at density `alpha` follows
+without another argument.
+
+### T-B's density clause already follows from the known lower density
+
+If `liminf h_L/L = alpha`, there are arbitrarily large `L` with
+`|h_L-alpha*L| < epsilon*L`. Prefixes are contiguous factors, so this proves
+the displayed density clause of T-B. It does not prove that those factors
+are balanced. A usable stronger statement must define the discrepancy to be
+bounded, including which subfactors are compared. The density clause cannot
+serve as the missing balance implication.
+
+### T-C2's general complexity bound is false
+
+Let `x` be the infinite concatenation of all finite binary words, ordered
+first by length and then lexicographically. Define the length-two morphism
+
+```text
+mu(0) = 01,   mu(1) = 10,   q = mu(x).
+```
+
+Every length-`n` factor of `q` consists of complete two-letter blocks and
+at most two boundary letters. Each complete block has exactly one `1`.
+For even `n`, its number of ones is one of `n/2-1, n/2, n/2+1`.
+For odd `n`, it is one of `floor(n/2), ceil(n/2)`. Thus its abelian
+complexity, the number of distinct ones-counts of length-`n` factors, is at
+most three for every `n`.
+
+For each `m`, every binary word `w` of length `m` occurs in `x`, so `mu(w)`
+occurs in `q`. The morphism is injective on these words. Consequently
+
+```text
+p_q(2*m) >= 2^m.
+```
+
+In particular, `q` is not eventually periodic and its factor complexity is
+not bounded by any polynomial. This refutes the general linear bound
+proposed in T-C2 for `C=3`, and the assertion that bounded abelian complexity
+gives a quadratic factor-complexity bound. The `C=2` case is not refuted by
+this example.
+
+This word has natural density `1/2`, not `alpha = log_3(2)`. It is a
+counterexample to the combinatorial lemma, not to Collatz. A version with
+additional critical-density or arithmetic hypotheses would require a new
+statement and proof. Bounded abelian complexity alone does not suffice.
+
+## Appendix 2026-12-08: K-B3 fires on T-B; López–Stoll §6 dependency caveat
+
+The registered statements above are preserved. This dated appendix records two
+findings from the 2026-12-08 audit (no Collatz proof or counterexample):
+
+1. **K-B3 fires against existence-only T-B.** Under `Bernoulli(α)`, every finite
+   binary word occurs infinitely often almost surely (by Borel–Cantelli on
+   disjoint trials). Intersecting over all prefixes of the lower mechanical
+   word `c_α`, a `Bernoulli(α)` word contains arbitrarily long exact 1-balanced
+   mechanical factors at slope `α` almost surely. Therefore existence-only T-B
+   says nothing specific to Collatz and is **demoted** per kill criterion K-B3.
+   Any surviving T-B variant must require positive-density/recurring balance
+   rather than mere existence of arbitrarily long balanced windows.
+2. **Critical-density hypothesis made explicit.** Independent audit of
+   López–Stoll (2021) §6 (pp. 7–8, 28–29) identified an unbridged real-to-2-adic
+   transfer step (with an explicit counterexample to the intermediate claim for
+   the actual Collatz series: `z_0 = 2`, `z_{t+1} = (3z_t - 1)/2` if `z_t < 3`
+   else `z_t / 2`, which has `liminf s_t/t ≥ log 2 / log(11/4) > α`, real sum
+   `Φ_ℝ(q) = -2`, and odd 2-adic sum). Accordingly, critical-density forcing
+   results in this repo treat `liminf s_L/L = α` as an **explicit hypothesis**
+   rather than an established unconditional consequence of López–Stoll (2021).
+3. **Two new Lean-checked exclusions (independent of López–Stoll 2021):**
+   - `contribution/packets/2026-12-08-odd-run-limit-law/` (`Formal/OddRunLimitLaw.lean`):
+     sign-sensitive one-sided exact odd-run limit law excluding an explicit
+     full-complexity (`p_q(k) = 2^k`), critical-density family.
+   - `contribution/packets/2026-12-08-critical-complexity-upgrade/` (`Formal/CriticalComplexity.lean`):
+     unconditional Lean 4 proof that no aperiodic `a / d ∈ ℚ_odd` has bounded
+     critical factor discrepancy `3^{s(w)} ≤ M · 2^{|w|}`, plus the `1 + 2κ`
+     upgrade under explicit critical lower density.

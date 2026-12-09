@@ -1,8 +1,14 @@
 # Automatic parity words cannot encode non-cyclic rational trajectories
 
-**Date.** 2026-08-01.
+**Date.** 2026-08-01 (status updated 2026-12-08).
 **Branch served.** Rigidity.
-**Status.** Proved corollary of López–Stoll (2021) and Bell (2020).
+**Status.** **Conditional** corollary of López–Stoll (2021) and Bell (2020).
+*(2026-12-08 audit note: independent reading of López–Stoll 2021, pp. 7–8 and
+28–29, found an unbridged step transferring irrationality from the real limit
+to the 2-adic limit via (15)–(16), with an explicit counterexample to the
+intermediate claim on the Collatz series. Bell's rational lower-density theorem
+and the irrationality of `log_3 2` stand unconditionally, so this deduction
+stands conditionally on any valid proof of `liminf s_L/L ≤ log_3 2`.)*
 **Scope.** Rational 2-adic starting states, including all positive integers.
 
 ## Verdict
