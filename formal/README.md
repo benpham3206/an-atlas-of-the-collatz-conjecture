@@ -24,6 +24,8 @@ formal/
     TrackingTime.lean         # Theorem A: tracking time = v2(x-y) (nogo packet)
     RationalComplexity.lean   # Corollaries 4-7 (liminf), Sturmian kill, rational shadows
     FoldCounting.lean         # Fold Operator Lemma 2 (B_w(t) = e_b Q^{t-1} h) & no-merge
+    OddRunLimitLaw.lean       # Sign-sensitive one-sided exact odd-run limit law (3n+1 vs 3n-1)
+    CriticalComplexity.lean   # Bounded-discrepancy closure, odd-step height, 1+kappa & 1+2kappa
 ```
 
 ## How to build
@@ -498,6 +500,48 @@ namespace `CollatzAtlas.FoldCounting` (building on `Formal.TerrasBijection`):
 bijectively) remains outside this file, matching `STATE.md`. Axioms: at most
 `[propext, Classical.choice, Quot.sound]`; zero `sorryAx`, zero custom axioms.
 
+## What is proved (plain language): one-sided exact odd-run limit law (`OddRunLimitLaw.lean`)
+
+Source: `contribution/packets/2026-12-08-odd-run-limit-law/ODD_RUN_LIMIT_LAW.md`.
+Proves 10 public theorems in namespace `OddRunLimitLaw` in plain Lean 4 core:
+
+1. **Exact signed identities** (`oddRun_identity_plus`, `oddRun_identity_minus`,
+   `oddRun_cleared_plus`, `oddRun_cleared_minus`): cleared-denominator forms of
+   `x_t + 1 = M_t (n + Y_t)` for `3n + 1` and `x_t - 1 = M_t (n - Y_t)` for `3n - 1`.
+2. **Exact odd-run quotient & monotonicity** (`oddRun_exact_quotient`,
+   `oddRun_quotient_step`, `oddRun_y_strict`): at any exact odd run `1^r 0`,
+   `(x_t + 1) / 2^r` is a positive odd integer, advancing one odd step scales it
+   by `3`, and any intervening even step strictly increases `Y_t`.
+3. **Stabilization & opposite-sign direction laws** (`bounded_mono_nat_cauchy`,
+   `odd_run_one_sided_approach`, `odd_run_minus_strictly_decreasing`): whenever
+   `Y_t` is bounded above (supplied for divergent positive orbits by Garcia–Tal
+   1999 or the packet's self-contained shell bound) and `L_j = 2^{t_j + r_j} / 3^{s_{t_j}}`
+   converges to a positive limit, the odd quotient stabilizes and `L_j` is
+   eventually **strictly increasing** for `3n + 1` (and **strictly decreasing**
+   for `3n - 1`).
+
+Axioms: at most `[propext, Classical.choice, Quot.sound]`; zero `sorryAx`, zero custom axioms.
+
+## What is proved (plain language): bounded critical discrepancy & `1 + 2κ` (`CriticalComplexity.lean`)
+
+Source: `contribution/packets/2026-12-08-critical-complexity-upgrade/CRITICAL_COMPLEXITY_UPGRADE.md`.
+Proves 6 public theorems in namespace `CollatzAtlas.RationalComplexity` (importing
+`Formal.RationalComplexity`):
+
+1. **`no_bounded_critical_discrepancy_rational`**: no aperiodic `a / d ∈ ℚ_odd`
+   (`d > 0` odd) satisfies a uniform critical-slope factor cap
+   `3^(countOnes w) ≤ M * 2^|w|` for any `M > 0` (contradicting Corollary 6 via
+   forbidden `1^m`). Completely self-contained; zero external dependencies.
+2. **`odd_step_height_bound`** & **`telescoping_orbit_product_bound`**: sharp
+   odd-step prefix height `(2^{s_L}) (|y_j| + d) ≤ 3^{s_L} (|a| + d)` and the
+   pure-`Nat` distinct-state product bound controlling `|y_j|` at critical endpoints.
+3. **`limsup_complexity_one_plus_kappa`**, **`liminf_complexity_of_prefix_upper_density`**,
+   and **`limsup_complexity_one_plus_two_kappa`**: prefix-upper-density `liminf ≥ 1/g`
+   (without a factorwise cap), `limsup ≥ 1 + κ ≈ 2.7095`, and `limsup ≥ 1 + 2κ ≈ 4.4190`
+   under the explicit critical-subsequence hypothesis (independent of López–Stoll 2021).
+
+Axioms: at most `[propext, Classical.choice, Quot.sound]`; zero `sorryAx`, zero custom axioms.
+
 ## Provenance: relationship to the formal-conjectures draft
 
 `Formal/TwoBranchFamily.lean` is a port of
@@ -524,15 +568,19 @@ valid for every positive `b`.
 
 ## Remaining `sorry`s
 
-**None.** All four TwoBranchFamily theorems, all six support lemmas, the
-Terras bijection (`terras_bijection`, `rho_correct`, `terras_affine` plus
-the induction chain) and the three collision-principle theorems compile with
-empty axiom bases beyond the classical triple.
+**None.** All 13 modules under `Formal/` (`Pigeonhole`, `TwoBranchFamily`,
+`TerrasBijection`, `CollisionPrinciple`, `ChainClosure`, `ContractionOnset`,
+`BeattyKill`, `CycleExclusion`, `TrackingTime`, `RationalComplexity`,
+`FoldCounting`, `OddRunLimitLaw`, and `CriticalComplexity`) compile under
+`leanprover/lean4:v4.31.0` with zero `sorry`, zero `sorryAx`, and no axioms
+beyond Lean's standard classical triple `[propext, Classical.choice, Quot.sound]`
+(verified 2026-12-08 via `lake build`).
 
-This is machine-checked rather than asserted: every one of the 16
-public declarations carries a `#print axioms` line, so `lake build` prints
-the full audit and any future `sorry` would surface as `sorryAx` in the
-build log. Measured on toolchain v4.31.0, 2026-07-24:
+This is machine-checked rather than asserted: public declarations carry
+`#print axioms` lines, so `lake build` prints the full audit and any future
+`sorry` would surface as `sorryAx` in the build log. Initial 16-declaration
+snapshot measured on toolchain v4.31.0, 2026-07-24 (later modules record their
+axiom bases in their own sections above):
 
 | Axiom base | Declarations |
 |---|---|
