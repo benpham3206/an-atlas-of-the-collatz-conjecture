@@ -5,7 +5,9 @@ nothing about this repository.
 
 **One-line summary.** If an infinite binary word \(q\) is not eventually periodic and
 the 2-adic state whose Terras parity transcript is \(q\) lies in \(\mathbb Q\cap\mathbb Z_2\),
-then \(\limsup_k p_q(k)/k \ge 1/\log_2(3/2) = 1.7095\ldots\). The proof is one page.
+then \(\liminf_k p_q(k)/k \ge 1/\log_2(3/2) = 1.7095\ldots\). The proof is one page
+plus the monotonicity step in §2. The earlier limsup statement was weaker than
+what the same estimate gives.
 The question for the referee is whether it is already in the literature.
 
 ---
@@ -50,7 +52,7 @@ for \(\mathbb Q_{\mathrm{odd}}\) applies to ordinary integer Collatz orbits.
 > **Corollary 4.** Let \(q\in\{0,1\}^{\mathbb N}\) be not eventually periodic and suppose
 > \(\Phi(q)\in\mathbb Q_{\mathrm{odd}}\). Then
 > \[
-> \limsup_{k\to\infty}\frac{p_q(k)}{k}\ \ge\ \kappa:=\frac{1}{\log_2(3/2)}=\frac{1}{\log_2 3-1}=1.7095112913\ldots
+> \liminf_{k\to\infty}\frac{p_q(k)}{k}\ \ge\ \kappa:=\frac{1}{\log_2(3/2)}=\frac{1}{\log_2 3-1}=1.7095112913\ldots
 > \]
 
 Two features to note before the proof. First, \(\kappa\) is **absolute**: it does not
@@ -112,26 +114,35 @@ H_N\ <\ (|a|+d)\,(3/2)^N. \tag{2.2}
 \]
 
 *Proof of Corollary 4.* Set
-\(k_N=\bigl\lceil N\log_2(3/2)+\log_2\bigl(2(|a|+d)\bigr)\bigr\rceil+1\).
-Then \(2^{k_N}>2(|a|+d)(3/2)^N>2H_N\) by (2.2), so Lemma 2 gives \(p_q(k_N)\ge N+1\).
-Since \(k_N\to\infty\) and \(k_N/N\to\log_2(3/2)\),
+\(c=\log_2(3/2)\), \(B=\log_2(2(|a|+d))\), and
+\(k_N=\lceil cN+B\rceil+1\). Then \(2^{k_N}>2(|a|+d)(3/2)^N>2H_N\)
+by (2.2), so Lemma 2 gives \(p_q(k_N)\ge N+1\).
+
+The factor complexity is nondecreasing. Every length-\(k+1\) factor has a
+length-\(k\) prefix, so \(p_q(k+1)\ge p_q(k)\). For every sufficiently large
+\(k\), choose \(N=\lfloor(k-B-2)/c\rfloor\). Then \(N\to\infty\),
+\(k_N\le k\), and therefore
 \[
-\limsup_{k\to\infty}\frac{p_q(k)}{k}\ \ge\ \limsup_{N\to\infty}\frac{N+1}{k_N}=\frac{1}{\log_2(3/2)}=\kappa. \qquad\square
+p_q(k)/k\ \ge\ p_q(k_N)/k\ \ge\ (N+1)/k.
+\]
+Taking the lower limit over all \(k\) gives
+\[
+\liminf_{k\to\infty}p_q(k)/k\ \ge\ 1/c=\kappa. \qquad\square
 \]
 
 That is the entire proof. Note what it does **not** use: no Green/telescoped expansion of
 \(y_L\), no discrepancy functional, no density hypothesis, no finite computation.
 
 **Immediate consequence (Corollary 5).** A Sturmian word has \(p_q(k)=k+1\), so
-\(\limsup p_q(k)/k=1<\kappa\). Hence **no Sturmian word is the Terras parity transcript
+\(\liminf p_q(k)/k=1<\kappa\). Hence **no Sturmian word is the Terras parity transcript
 of any element of \(\mathbb Q_{\mathrm{odd}}\)**, in particular of any positive integer.
 See §4 for what part of this is new.
 
 **A refinement (Corollary 7).** If in addition every length-\(\ell\) factor of \(q\)
 carries at most \(\beta\ell+C_0\) ones for some \(\beta>\alpha:=\log_3 2\), then the
 growth bound (2.2) improves to \(H_N\le \mathrm{poly}(N)\cdot 2^{gN}\) with
-\(g=\beta\log_2 3-1>0\), and the same argument gives
-\(\limsup p_q(k)/k\ \ge\ 1/g=\alpha/(\beta-\alpha)\). Setting \(\beta=1\) recovers
+\(g=\beta\log_2 3-1>0\), and the same all-\(k\) argument gives
+\(\liminf p_q(k)/k\ \ge\ 1/g=\alpha/(\beta-\alpha)\). Setting \(\beta=1\) recovers
 Corollary 4. **Status (1 August 2026): proved.** Full write-up and exact
 verifier in
 [`contribution/packets/2026-08-01-corollary-7-proof/`](contribution/packets/2026-08-01-corollary-7-proof/).
@@ -308,3 +319,21 @@ that all prior instruments are frequency-based, which §3 argues but does not ex
 The result is a small, possibly-known lemma. After López–Stoll 2021, the remaining
 case is a single critical density at which every frequency argument is vacuous, and
 this is the one instrument that still says something there.
+
+## Correction note
+
+2026-09-04: strengthened Corollary 4, and the stated Corollary 7 consequence,
+from limsup to liminf; monotonicity of \(p_q\) plus an all-\(k\) choice of
+the collision length supplies the missing step.
+
+2026-12-08: prior-art and dependency update: (i) Dubickas (2009), Theorem 5
+([doi:10.1017/S0017089508004655](https://doi.org/10.1017/S0017089508004655))
+already proved the \(1/\log_2(3/2) = 1.7095\ldots\) factor-complexity lower
+bound for divergent positive integers; (ii) independent audit of López–Stoll
+(2021) §6 (`arXiv:2101.12747`, pp. 7–8, 28–29) identified an unbridged
+real-to-2-adic transfer step, so the supercritical exclusion attributed to
+López–Stoll in §§3–4 should be treated as **conditional** until repaired;
+(iii) Corollaries 4–7 are now formally verified in plain Lean 4 core
+([formal/Formal/RationalComplexity.lean](formal/Formal/RationalComplexity.lean)),
+and the bounded-critical-discrepancy closure plus \(1+2\kappa\) upgrade live in
+[contribution/packets/2026-12-08-critical-complexity-upgrade/](contribution/packets/2026-12-08-critical-complexity-upgrade/).

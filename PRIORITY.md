@@ -1,6 +1,28 @@
 # Priority search
 
-## 0. CLOSED: every automatic parity transcript
+> **Audit correction (2026-12-08).** Two load-bearing updates apply to §§0–4
+> below:
+> 1. **López–Stoll (2021) §6 gap:** independent reading of the full paper
+>    (`arXiv:2101.12747`, pp. 7–8 and 28–29) found an unbridged step inferring
+>    2-adic irrationality from the real limit via (15)–(16), with an explicit
+>    counterexample to the intermediate claim on the actual Collatz series
+>    (`z_0 = 2`, `z_{t+1} = (3z_t - 1)/2` for `z_t < 3` else `z_t / 2` gives
+>    `liminf > log_3 2`, `Φ_ℝ = -2` even, while `Φ_{ℚ_2}` is odd). Until that
+>    gap is repaired, the supercritical exclusion (`liminf > α`) and the
+>    resulting blanket automatic closure in §0 are **conditional**, and the
+>    repo's self-contained 97/109 (99/109) census exclusions and Witness 2
+>    exclusion are **not** subsumed by López–Stoll (2021).
+> 2. **Dubickas (2009) Theorem 5 prior art:** A. Dubickas, *On the distance from
+>    a rational power to the nearest integer* / *Collatz*-related factor
+>    complexity (`doi:10.1017/S0017089508004655`, Theorem 5), already proved
+>    the `1 / log_2(3/2) = 1.709511…` bound for divergent positive integers.
+>    Accordingly §2 ("APPARENTLY NEW") is downgraded to **PARTLY NEW /
+>    PRIOR-ART OVERLAP** for the base `κ` constant; the new verified 2026-12-08
+>    results in `contribution/packets/2026-12-08-odd-run-limit-law/` and
+>    `contribution/packets/2026-12-08-critical-complexity-upgrade/` record
+>    explicit prior-art boundaries.
+
+## 0. CLOSED (CONDITIONAL ON SUPERCRITICAL EXCLUSION): every automatic parity transcript
 
 Bell (2020), Corollary 1.2, proves that the lower density of every
 `k`-automatic set is rational. López–Stoll (2021) prove that a rational

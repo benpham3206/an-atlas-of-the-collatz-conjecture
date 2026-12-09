@@ -47,6 +47,18 @@ Plain Lean 4 core only; no mathlib.  Modules:
   factorization (`3^a / 2^L`), the sibling no-merge remark (`h_i ≤ 1`), and
   kernel-checked `decide` depth-2 Fibonacci/linear laws and `k ≤ 3` cross-depth
   separation, all fully proved.
+* `Formal.OddRunLimitLaw` — One-sided exact odd-run limit law
+  (`contribution/packets/2026-12-08-odd-run-limit-law/`): exact cleared
+  identities for both `3n + 1` and `3n - 1`, odd quotient stabilization under
+  bounded `Y_t`, strict increase from below for `3n + 1` and strict decrease
+  from above for `3n - 1`, all fully proved.
+* `Formal.CriticalComplexity` — Bounded-critical-discrepancy closure
+  (`no_bounded_critical_discrepancy_rational`: no aperiodic `a / d ∈ ℚ_odd`
+  satisfies `3^{s(w)} ≤ M · 2^{|w|}` across all factors), sharp odd-step prefix
+  height bound, telescoping orbit product bound, prefix-upper-density `1/g`
+  floor, and `1 + κ` / `1 + 2κ` critical-subsequence `limsup` upgrades
+  (`contribution/packets/2026-12-08-critical-complexity-upgrade/`), all fully
+  proved.
 -/
 import Formal.Pigeonhole
 import Formal.TwoBranchFamily
@@ -59,3 +71,5 @@ import Formal.CycleExclusion
 import Formal.TrackingTime
 import Formal.RationalComplexity
 import Formal.FoldCounting
+import Formal.OddRunLimitLaw
+import Formal.CriticalComplexity
