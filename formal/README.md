@@ -453,6 +453,8 @@ positive or negative `a`), plain Lean 4 core only:
 4. **Theorem 3 & Corollary 6, bounded-discrepancy full entropy**
    (`height_bound_of_discrepancy`, `corollary6_bounded_discrepancy_full_entropy`):
    `3^s(i, j) ≤ M · 2^(j − i)` forces `2^k ≤ (2 M d) · p_q(k)` for all large `k`.
+   *(2026-12-21: no such word exists. `CriticalComplexity.lean` derives a contradiction
+   from the same hypotheses: `no_bounded_critical_discrepancy_rational`.)*
 5. **Corollary 7, ones-cap refinement in full `liminf` form**
    (`greenOffset_pow_bound_of_ones_cap`, `ones_cap_height_bound`,
    `corollary7_ones_cap_liminf_complexity`): under `v * ones(factor) ≤ u * ℓ + v * C`

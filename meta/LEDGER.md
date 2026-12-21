@@ -581,6 +581,11 @@ periodic.
 - The 2026-12-08 correction left lines in `PROVENANCE.md`, `TARGETS.md` and
   `REFEREE_NOTE.md` that still called the bound new.
 
+- Corollary 6 stayed worded as a requirement on a survivor after the 2026-12-08 proof
+  that no word meets its conditions. A referee report on the citing papers found it.
+- The first version of this correction quoted De Jesús's Zenodo paper and linked his
+  Hexagon paper. The two files had been saved under each other's names.
+
 **Lesson.** Search for the statement in words and for its constant (`1.7095`), not
 only through the reference lists of papers already known. After a priority change,
 search the whole repository for the old claim.

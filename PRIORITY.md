@@ -42,7 +42,7 @@
 >
 > **Credit.** The counting argument and the constant are Dubickas's. De Jesús credits
 > this repository with the step to rational `Φ(q)` and its Sturmian corollary, which
-> "were first stated by Pham (2026)" ([Hexagon 2611.00108v2](https://hexagonmath.org/2611.00108v2),
+> "were first stated by Pham (2026)" ([Zenodo 23108370](https://zenodo.org/records/23108370),
 > abstract), and with the drift-sensitive inequality, which "is not new. Pham [10, Thm. 3]"
 > (revision 2 above, §1). For the transcendence of `Φ` on Sturmian words, the earliest
 > source found is Allikvere. This repository does not prove transcendence.
@@ -51,6 +51,14 @@
 > 23:35 UTC. De Jesús's [status note](https://zenodo.org/records/23108370) of 6 November
 > dates this repository's proof of Sturmian irrationality to 22 July and Allikvere's to
 > 25 July, and also calls Allikvere's the earliest. By those dates it is the second.
+> Version 3 of his [Hexagon paper](https://hexagonmath.org/2611.00108v3), 30 November,
+> says so: "Pham's note of 22 July is the earliest of the four" on irrationality, and
+> Allikvere's of 25 July is the earliest on transcendence (§8).
+>
+> **Theorem 3 in the long run.** When the density of ones exists and is `β > log₃2`,
+> Theorem 3 gives `liminf p_q(k)/k ≥ 1/(β log₂3 − 1)`. Allikvere's Theorem 4.2(i) with
+> his Lemma 4.3 gives the same rate three days later. What Theorem 3 adds is a bound for
+> every finite `N`, with no assumption that the density exists.
 >
 > **Corollary 7.** The landmark memo stated it on 22 July and the full proof followed on
 > 1 August. It assumes, for some `β > log₃2` and `C`, at most `βℓ + C` ones in every block of length `ℓ`. The uniform
