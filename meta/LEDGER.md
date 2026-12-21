@@ -563,3 +563,24 @@ Sturmian c_{log₃2}), with approach card and kill criteria written first.
 > probe was not its measurement but the connection its prior-art search
 > exposed. Search before building is cheaper than search after: here it
 > cost one web query and saved a session of re-deriving 2009 results.
+
+---
+
+## 2026-12-21 — who proved the complexity bound
+
+**Worked.** A plain web search for the statement, then the papers it found. They
+include outside work that cites this repository, and one paper from the same week in
+July that uses a different method. An outside check of the first draft of the
+correction found a missing condition: the bound needs a word that is not eventually
+periodic.
+
+**Mistakes.**
+
+- The July 2026 search missed Dubickas 2009, found on 2026-12-08. That note then gave
+  the paper the wrong title. The DOI was right.
+- The 2026-12-08 correction left lines in `PROVENANCE.md`, `TARGETS.md` and
+  `REFEREE_NOTE.md` that still called the bound new.
+
+**Lesson.** Search for the statement in words and for its constant (`1.7095`), not
+only through the reference lists of papers already known. After a priority change,
+search the whole repository for the old claim.

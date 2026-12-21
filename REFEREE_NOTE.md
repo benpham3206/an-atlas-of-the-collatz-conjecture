@@ -10,6 +10,13 @@ plus the monotonicity step in §2. The earlier limsup statement was weaker than
 what the same estimate gives.
 The question for the referee is whether it is already in the literature.
 
+> **Answered in part, 2026-12-21.** For positive integer orbits that tend to
+> infinity it is: Dubickas (2009), Theorem 5. De Jesús (2026) credits this
+> repository with the step to rational states and with the drift-sensitive form,
+> Theorem 3 of the [landmark memo](contribution/packets/2026-07-22-landmark-pointwise/COLLATZ_LANDMARK_STRATEGY_AND_POINTWISE_THEOREM.md).
+> The question we would now ask a referee is about Theorem 3. Dates and related
+> work by Allikvere and De Jesús are in [`PRIORITY.md`](PRIORITY.md).
+
 ---
 
 ## 1. The statement
@@ -279,6 +286,9 @@ machinery, not the result.
    literature? A negative search covering López–Stoll (2009, 2021), Bernstein–Lagarias
    (1996), Monks–Yazinski, and Lagarias's overview and both annotated bibliographies
    found nothing, but MathSciNet was not consulted.
+   *(2026-12-21: yes for positive integer orbits that tend to infinity, Dubickas 2009,
+   Theorem 5. What we still ask is whether Theorem 3 of the landmark memo has a
+   precedent before 22 July 2026.)*
 
 2. **Is the mechanism known under another name?** "Repeated factor \(\Rightarrow\)
    congruence mod \(2^k\) (Lemma 1), combined with affine state growth, pigeonholed into a
@@ -286,6 +296,8 @@ machinery, not the result.
    of automatic/\(b\)-expansion sequences and in the transcendence literature (Adamczewski–Bugeaud
    style complexity-vs-approximation arguments). Is it the same argument in different
    form? If so, does the existing form already give the constant?
+   *(2026-12-21: the argument is the one in Dubickas 2009, §5, which gives the constant.
+   How it relates to the Adamczewski–Bugeaud arguments is still a question.)*
 
 3. **Is the constant recognizable?** \(\kappa=1/\log_2(3/2)=1/(\log_2 3-1)=\alpha/(1-\alpha)=1.7095112913\ldots\).
    Does this number appear anywhere in the \(3x+1\) or symbolic-dynamics literature?
@@ -312,6 +324,11 @@ What is **proved** here: Lemma 1, Lemma 2, the growth bound, Corollary 4, Coroll
 Corollary 7 is proved in `contribution/packets/2026-08-01-corollary-7-proof/`;
 §2 sketches the rate.
 What is **measured**: the sweep numbers in §4, exact-integer with certificates.
+*(2026-12-21: both assertions in the next sentence are withdrawn. The constant and the
+argument of Corollary 4 are Dubickas's; the step to rational states is what De Jesús
+credits to this repository. And Allikvere's Corollary 4.5, proved from repetitions, also
+says something about aperiodic words with rational \(\Phi\) whose density of ones exists
+and equals \(\log_3 2\).)*
 What is **asserted**: that Corollary 4 is new, and that it is the only non-vacuous
 instrument at the critical density. The second assertion is only as strong as the claim
 that all prior instruments are frequency-based, which §3 argues but does not exhaust.
@@ -337,3 +354,7 @@ López–Stoll in §§3–4 should be treated as **conditional** until repaired;
 ([formal/Formal/RationalComplexity.lean](formal/Formal/RationalComplexity.lean)),
 and the bounded-critical-discrepancy closure plus \(1+2\kappa\) upgrade live in
 [contribution/packets/2026-12-08-critical-complexity-upgrade/](contribution/packets/2026-12-08-critical-complexity-upgrade/).
+
+2026-12-21: recorded what Dubickas (2009) answers in questions 1 and 2 of §5,
+withdrew the two novelty assertions in §6, and pointed the referee to Theorem 3 of
+the landmark memo. No mathematical statement or proof changed.

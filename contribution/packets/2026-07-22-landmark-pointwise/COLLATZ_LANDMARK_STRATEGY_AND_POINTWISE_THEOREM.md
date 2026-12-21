@@ -3,6 +3,13 @@
 **Date:** 22 July 2026  
 **Scope:** research strategy, exact partial theorems, and a sharply defined next bridge. Claim boundary: this document does not claim a complete proof or counterexample to the Collatz conjecture. No claim of literature priority is made for the deductions below without a separate exhaustive review.
 
+> **Status note, 2026-12-21.** The constant `1/log₂(3/2)` and the counting argument are
+> due to Dubickas (2009), for positive integer orbits that tend to infinity. De Jesús
+> (October and November 2026) credits this memo with the step to rational states and
+> with the drift-sensitive inequality, Theorem 3. Sources, dates and related work by
+> Allikvere are at the top of [`PRIORITY.md`](../../../PRIORITY.md). The text below is
+> unchanged.
+
 ---
 
 ## Executive result

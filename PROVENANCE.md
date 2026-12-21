@@ -86,6 +86,8 @@ show its corrections.
    Garner 1981. The factor-complexity lower bound (κ = 1.7095…) is the one
    result nothing was found against, and it is provisional. All other packets
    remain unsearched.
+   *(Annotation 2026-12-21: that search missed Dubickas 2009, which has the bound for
+   positive integer orbits that tend to infinity. See the notes at the top of `PRIORITY.md`.)*
 5. **Executor misattribution, corrected 2026-08-01.** The
    `2026-07-23-plateau-drift-test` and `2026-07-23-cycle-exclusion-extension`
    packets, the initial `formal/` Lean certificates (`eb81928`), and the
