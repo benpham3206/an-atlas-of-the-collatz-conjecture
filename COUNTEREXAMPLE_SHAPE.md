@@ -75,7 +75,7 @@ Let `q` be its parity word, `s_L` the number of ones in the first `L` symbols,
 | 3 | `liminf_L s_L/L` **= α exactly** (not merely ≥). Below α: drift wall. Strictly above α: López–Stoll 2021. Only the critical value survives | drift wall Thm 1 + [arXiv:2101.12747](https://arxiv.org/abs/2101.12747) |
 | 4 | `limsup_k p_q(k)/k ≥ κ = 1.7095112913…` | landmark memo, Cor 4 |
 | 5 | if its one-density `β` exists and its complexity constant `C` is finite: `(β − α)·C ≥ α` | landmark memo, Cor 7 |
-| 6 | if its critical block discrepancy is bounded: **full binary factor entropy**, `limsup log₂p_q(k)/k = 1` | landmark memo, Cor 6 |
+| 6 | if its critical block discrepancy is bounded: **full binary factor entropy**, `limsup log₂p_q(k)/k = 1`. *(2026-12-21: its critical block discrepancy is not bounded. The two conditions contradict each other.)* | landmark memo, Cor 6; `2026-12-08-critical-complexity-upgrade` |
 | 7 | at its tail minima, the blow-up limit lies in `S_ρ`: every prefix expansive, `3^{s_L} > 2^L` for all `L` | landmark memo, Thm 6.1 |
 | 8 | `q` is **not automatic in any base** | `2026-08-01-automatic-density-closure` |
 

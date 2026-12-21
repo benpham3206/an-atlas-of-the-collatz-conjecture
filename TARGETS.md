@@ -85,6 +85,9 @@ stratum", and it explains why every frequency-based instrument is now
 exhausted: at `liminf = α` they are all vacuous by construction. The
 factor-complexity bound is the only surviving tool, and it is also the only
 result the priority search did not find in prior art.
+*(Annotation 2026-12-21: both halves are out of date. Dubickas 2009 has the bound for
+positive integer orbits that tend to infinity. Allikvere's repetition method, July 2026,
+also constrains aperiodic words with rational `Φ` whose density of ones exists and equals `α`. See the notes at the top of [`PRIORITY.md`](PRIORITY.md).)*
 
 **Automatic words are closed.** Bell 2020 proves that the lower density of
 every automatic set is rational. It therefore cannot equal the irrational

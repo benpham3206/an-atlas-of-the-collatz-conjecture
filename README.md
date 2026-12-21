@@ -307,6 +307,17 @@ orbits; verdicts on what transfers live in [`meta/READING.md`](meta/READING.md).
 | Factor-balancedness, linear recurrence, and factor complexity; bounded-partial-quotients scope | 2026 | [arXiv:2602.03746](https://arxiv.org/abs/2602.03746) | 2026-08-24 (abstract + statements) |
 | Letter frequencies in k-balanced sequences; balancedness threshold upper bound | 2025 | [arXiv:2509.05812](https://arxiv.org/abs/2509.05812) | 2026-08-24 (abstract) |
 
+### Factor complexity of parity words
+
+Added 2026-12-21. Factor complexity counts the different blocks of length `k` in a
+parity word. Conditions, dates and credit are in [`PRIORITY.md`](PRIORITY.md).
+
+| Result | Source | Link | Last checked |
+|---|---|---|---|
+| Parity words of positive integer orbits that tend to infinity have more than `1.70951129 k` blocks of length `k`, for large `k` | Dubickas, Glasgow Math. J. 51 (2009), Theorem 5 | [doi](https://doi.org/10.1017/S0017089508004655) | 2026-12-21 (theorem and §5) |
+| `Φ` of every Sturmian word is transcendental; an aperiodic word with rational `Φ` whose density of ones is `log₃2` has superlinear complexity | Allikvere, July 2026 | [Zenodo](https://zenodo.org/records/21543841) | 2026-12-21 (statements) |
+| Asymptotic form of this repository's drift-sensitive bound (landmark memo, Theorem 3), with corollaries for frequencies and rotation codings | De Jesús, October 2026 | [Zenodo](https://zenodo.org/records/23108509) | 2026-12-21 (§1 and statements) |
+
 ### Undecidability
 
 | Result | Source | Link |

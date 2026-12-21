@@ -3,6 +3,18 @@
 **Date:** 22 July 2026  
 **Scope:** research strategy, exact partial theorems, and a sharply defined next bridge. Claim boundary: this document does not claim a complete proof or counterexample to the Collatz conjecture. No claim of literature priority is made for the deductions below without a separate exhaustive review.
 
+> **Status note, 2026-12-21.** The constant `1/log₂(3/2)` and the counting argument are
+> due to Dubickas (2009), for positive integer orbits that tend to infinity. De Jesús
+> (October and November 2026) credits this memo with the step to rational states and
+> with the drift-sensitive inequality, Theorem 3. Sources, dates and related work by
+> Allikvere are at the top of [`PRIORITY.md`](../../../PRIORITY.md).
+>
+> Since commit `d413439` of 22 July the wording of this memo was edited, and dated notes
+> and an outline of the proof of Corollary 7 were added. Theorem 3 and Corollaries 4 to 7
+> say what they said then. Corollary 6 is true, but no word meets its conditions: see the
+> note under it. That also applies to "full binary topological entropy" in the Executive
+> result and to item 4 of Part VIII.
+
 ---
 
 ## Executive result
@@ -522,6 +534,9 @@ Then \(2^{k_N}>2H_N\), so Lemma 2 gives \(p_q(k_N)\ge N+1\). Since
 > Corollary 4 reaches because it is insensitive to density. The Fibonacci and
 > golden-angle codings have slope `1/φ² ≈ 0.382 < log₃2`, so those were already
 > known. See [`PRIORITY.md`](../../../PRIORITY.md) §2 and §4.
+>
+> *(2026-12-21: the first paragraph is out of date. Dubickas (2009), Theorem 5,
+> constrains factor complexity, for positive integer orbits that tend to infinity.)*
 
 ## Corollary 5. Sturmian rationality obstruction
 
@@ -585,6 +600,14 @@ Theorem 3 has \(K_N=\log_2N+O(1)\) and \(p_q(K_N)\ge N+1\). Hence
 The reverse inequality is automatic because \(p_q(k)\le2^k\). \(\square\)
 
 Thus a rationally realizable critical survivor cannot be quasiperiodic, substitutive with low entropy, or symbolically sparse. It must exhibit full binary factor entropy.
+
+> **Note, 2026-12-21. There is no such survivor.** A block of `m` ones has discrepancy
+> `m(1 − log₃2)`, so a bound on the discrepancy forbids long runs of ones, and a word with
+> a forbidden block has entropy below 1. That contradicts (5.3). So if the supercritical
+> block discrepancy is bounded and `q` is not eventually periodic, `Φ(q)` is irrational.
+> This was proved in Lean on 2026-12-08: `no_bounded_critical_discrepancy_rational` in
+> [`CriticalComplexity.lean`](../../../formal/Formal/CriticalComplexity.lean), with a
+> [written proof](../2026-12-08-critical-complexity-upgrade/CRITICAL_COMPLEXITY_UPGRADE.md).
 
 > **✓ PROVED (1 August 2026).** Corollary 7 below is fully proved in
 > [`../2026-08-01-corollary-7-proof/COROLLARY_7_PROOF.md`](../2026-08-01-corollary-7-proof/COROLLARY_7_PROOF.md),
