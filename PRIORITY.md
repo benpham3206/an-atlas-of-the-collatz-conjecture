@@ -34,7 +34,7 @@
 > | 2009 | [Dubickas](https://doi.org/10.1017/S0017089508004655), Theorem 5 and its proof in §5 | If `q` comes from a positive integer orbit that tends to infinity, then `p_q(k) > 1.70951129 k` for all large `k`. The proof gives `liminf p_q(k)/k ≥ κ`. |
 > | 22 July 2026 | this repository, [landmark memo](contribution/packets/2026-07-22-landmark-pointwise/COLLATZ_LANDMARK_STRATEGY_AND_POINTWISE_THEOREM.md), commit `d413439` | If `Φ(q)` is rational: `limsup p_q(k)/k ≥ κ` (Corollary 4; `liminf` since 4 September 2026), so no Sturmian word has a rational `Φ` (Corollary 5). Theorem 3 replaces the worst-case growth estimate by one that uses `D_N`: over all blocks inside the first `N` symbols, the largest excess of the number of ones over `log₃2` times the block's length, or 0 if there is none. |
 > | 25 July 2026 | [Allikvere](https://zenodo.org/records/21543841), by a different method | `Φ` of every Sturmian word is irrational (Corollary 3.4) and transcendental (Theorem 5.4). If `Φ(q)` is rational and the density of ones exists and equals `log₃2`, then `p_q(k)/k → ∞` (Corollary 4.5). |
-> | 22 September 2026 | [Cassidy](https://github.com/eliottcassidy2000/math/blob/6b805eed1613edaedd87965e2b1986390fa84f0e/05-knowledge/results/collatz_procgen_20260922_transversality_foundry.md), as described by De Jesús, not read here | No rational number with odd denominator has an eventually Sturmian parity word. |
+> | 22 September 2026 | [Cassidy](https://github.com/eliottcassidy2000/math/blob/6b805eed1613edaedd87965e2b1986390fa84f0e/05-knowledge/results/collatz_procgen_20260922_transversality_foundry.md), Theorem S | By a 2-adic repetition argument: no rational number with odd denominator has an eventually Sturmian parity word under any `3x + r` map. |
 > | 2 October 2026 | [De Jesús](https://zenodo.org/records/23108509), revision 2 | An asymptotic form of Theorem 3, with corollaries for the density of ones and for rotation codings. |
 >
 > De Jesús describes the Pham and Cassidy notes as unrefereed. Allikvere's paper says
@@ -58,8 +58,7 @@
 > constant, `1/(β log₂3 − 1)`, for algebraic as well as rational `Φ(q)`.
 >
 > **What was searched.** Web searches on 2026-12-21 for the bound, its constant and the
-> titles above, and the papers in the table except Cassidy's, read for these statements
-> and not in full. No statement of Theorem 3 before 22 July 2026 was found. MathSciNet
+> titles above, and the papers in the table, read for these statements and not in full. No statement of Theorem 3 before 22 July 2026 was found. MathSciNet
 > and zbMATH were not searched, so this is not a proof of priority.
 
 ## 0. CLOSED (CONDITIONAL ON SUPERCRITICAL EXCLUSION): every automatic parity transcript
