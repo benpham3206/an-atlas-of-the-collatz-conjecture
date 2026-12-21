@@ -25,6 +25,10 @@ make the frontier complete.
 
 ## 1. Amplification
 
+> **2026-12-21 update.** Mazur's predecessor-density result supplies a
+> fixed-target amplification theorem. See the [dated note](#2026-12-21-predecessor-density-update)
+> for its scope and the remaining gap in the Tao route.
+
 > **Statement.** Every divergent orbit with positive-entropy symbolic closure
 > contradicts logarithmic-density descent.
 
@@ -453,3 +457,105 @@ attempt to extend it (to bigger automata, to morphic words, to the ten
 survivors) runs into the same wall from a different side. A route that
 consumes complexity rather than requiring it is the missing instrument, and it
 would serve targets 2, 4 and 5 at once.
+
+---
+
+## 2026-12-21 predecessor density update
+
+The September preprint of Lech Mazur supplies amplification for **failure to
+reach 1**. The amplification target in §1 is about **failure to visit small
+values**, and remains unmet by this result.
+
+**Quoted result.** For the ordinary map (`3n+1` at odd inputs, halving at
+even inputs), fix any positive target `a` with `3 ∤ a`. Mazur, Theorem 1.1,
+gives constants `c_a > 0` and `X_a` such that at least `c_a X` distinct
+positive integers below `X` reach `a` for every integer `X ≥ X_a`. The
+constants can depend on the target. The theorem asserts an eventual lower
+bound, and leaves existence of a density limit and an effective general-target
+time bound outside its scope. For a target divisible by 3 the ordinary
+predecessors are just `2^j a` with `j ≥ 0` (derived: no odd step lands at a
+multiple of 3).
+
+**Hand check given Proposition 3.1 (derived).** For `3 ∤ a`, choose `e = 1`
+or `2` with `2^e a ≡ 1 mod 3`. The positive odd predecessors
+`R_j = (2^e a · 4^j − 1)/3` for `j ≥ 1` reach `a` and have the same next
+odd state, the odd part of `a`. Since `v₃(4^h−1)=1+v₃(h)`, the sequence
+runs through every prescribed residue modulo `3^q` and does so at arbitrarily
+large heights. A periodic predecessor must lie on the finite cycle of that
+next odd state, if it has one. Thus one can fix a sufficiently large seed
+`R` in the required residue that never returns to itself.
+
+At a scale `X`, Proposition 3.1 supplies exact inverse paths from starts
+in `[X,32X)`. A forward orbit hits this seed at most once, so distinct
+valuation words give distinct starts. The positive affine correction in the
+forward composition gives `x_w ω(w) ≤ R`, and the selected weight is at most
+`ω(w)`, hence at most `R/X`. At modulus `3^k ≤ X`, each residue has at most
+`33X/3^k` possible starts. Thus a nonnegative residue function with mean
+`D` contributes at most `33RD` to the weighted path sum. The maps
+`Ψ_j(x)=4^j x+(4^j−1)/3` permute residues, and the geometric weights sum to
+at most `4/3`. Replacing the level-`k` weight by its level-`m` approximation
+therefore costs at most `44RC*/m²`, using the proposition's mean error
+bound. Choose `m` once so this is at most `1/3`. The original sum was at
+least `2/3`, and the retained residue multiplier is at most `(8/9)3^m`,
+so the unweighted-by-residue path mass is at least `3/(8·3^m)`. At cutoff
+`Y=32X`, each path contributes at most `32R/Y`, giving at least
+`3Y/(256R·3^m)` distinct starts below `Y` reaching `a`. The seed and
+approximation level are fixed before the cutoff. Both the last-scale coverage
+and weighted mass come from Proposition 3.1.
+
+**Dependency (not independently checked).** Appendix A traces Proposition
+3.1 to the companion's finite ternary mixing, the selection of a residue
+before choosing the seed, reduction of the final step to a fixed-size window,
+and overlap covering every sufficiently large scale. The companion's
+convergence result at 1 alone would give no transfer to other targets. The
+hand check above takes Proposition 3.1 as given and does not replay the
+authors' Lean builds or certify the inherited estimates.
+
+**Relation to §1 (derived).** Reaching 1 is constant along each orbit,
+including after a visit to 1 because its cycle returns there. If a start
+fails to reach 1, take a state `a` on its orbit prime to 3 (the first odd
+input maps to `3u+1`). Every start reaching `a` fails too. The exceptional
+set thus has positive lower natural density by Theorem 1.1. This is
+Corollary 1.2. Upper natural density one of convergence suffices, even along
+a sequence of cutoffs. Upper logarithmic density one also suffices:
+partial summation takes a counting lower bound `cX` for all large `X` to
+a harmonic-sum lower bound `c log X − O(1)`. This implication handles both
+cycles and divergent orbits without a parity-complexity hypothesis.
+
+Tao's theorem gives logarithmic density one for visiting values below each
+prescribed growing threshold. Every start reaching one fixed `a` eventually
+qualifies for that statement as its starting value tends to infinity, because
+its orbit minimum is at most `a`. The conclusion stays compatible with
+Mazur's exceptional set. A sufficient missing result is upper density one
+for reaching 1 itself, or a fixed finite set whose members have all been
+verified to reach 1. For the original §1 route the missing step is an
+exceptional family whose minima really violate a growing threshold. The
+recorded inverse/cylinder obstruction still applies to that goal.
+
+**Control map (quoted and derived).** El Jaouhari's preprint supplies the
+corresponding predecessor-density statement for `3x−1`. In the shortcut
+map, direct iteration gives disjoint cycles through 1, 5 and 17, all prime
+to 3. The theorem gives each cycle basin positive lower density, so the
+basin of 1 has upper density strictly below one. The same sign-blind
+predecessor or small-value descent arguments therefore cannot yield
+density-one arrival at 1. A successful argument has to exploit a hypothesis
+or deduction that fails for this control map. The Atlas's sign-sensitive
+[Odd-Run Limit Law](contribution/packets/2026-12-08-odd-run-limit-law/ODD_RUN_LIMIT_LAW.md)
+distinguishes the signs on a restricted class without proving basin
+concentration.
+
+| Date | Source | Bound or scope |
+|---|---|---|
+| 2002 preprint, 2003 journal | [Krasikov–Lagarias, Theorem 6.1](https://doi.org/10.4064/aa109-3-4) | Quoted. Eventual `X^0.84` for each fixed eligible target, shortcut map. |
+| July 2026 | [Mazur, certified predecessor bounds v2](https://www.proofatlas.ai/collatz-predecessor-090/) | Quoted. Eventual `X^0.90`, and a target-dependent constant times `X^0.901`, in the shortcut map. |
+| September 2026 | [Mazur, log-time companion](https://proofatlas.ai/formalizations/positive-density-log-time-collatz/) and [fixed-target manuscript v1.0](https://proofatlas.ai/formalizations/positive-lower-density-collatz-predecessors/) | Quoted. Positive lower density reaching 1 in logarithmic time in the companion. Eventual linear lower bound for each eligible fixed target in the September 6 manuscript. Author reports Lean checks. |
+| September 2026 | [El Jaouhari, version 1](https://doi.org/10.5281/zenodo.23025918) and [Lean source and statement](https://github.com/neljaouh/ConjectureA) | Quoted. Extension to `3x−1` and Applegate–Lagarias Conjecture A over integer targets. |
+| October 2026 | [Lau and Axiom Math, Hexagon v2](https://hexagonmath.org/2610.00249v2) and [Lean statement](https://github.com/AxiomMath/CollatzPositiveDensity) | Quoted. Formal refinement of Mazur's log-time result, with explicit bounds for odd targets prime to 3. |
+| December 2026 | [Daley, dated secondary account](https://vibemathlab.com/news/collatz-conjecture-m-cycles-130-density-claim-2026-12) | Quoted secondhand. Claimed `X^0.9295` up to a constant in the difference-inequality line. Original package and computation not checked. |
+
+The 2026 items above are preprints or accompanying formalization records.
+Each power bound with exponent below one supplies a lower bound that is a
+vanishing share of the population. The eventual linear bound supplies a
+positive share. This table records examples and makes no exponent-record or
+priority claim. [Tao, Forum of Mathematics, Pi (2022)](https://arxiv.org/abs/1909.03562)
+gives the growing-threshold statement used above.
