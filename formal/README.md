@@ -455,6 +455,12 @@ positive or negative `a`), plain Lean 4 core only:
    `3^s(i, j) ≤ M · 2^(j − i)` forces `2^k ≤ (2 M d) · p_q(k)` for all large `k`.
    *(2026-12-21: no such word exists. `CriticalComplexity.lean` derives a contradiction
    from the same hypotheses: `no_bounded_critical_discrepancy_rational`.)*
+   This is the case where one bound `M` holds for the whole word. Theorem 3 in its
+   exact finite form, with the drift bound taken over the first `N` symbols only, is
+   `theorem3_drift_sensitive_complexity` in `Formal/DriftSensitive.lean` (added
+   2026-12-21): if `3^s(i, j) / 2^(j − i) ≤ M / c` for every block inside the first
+   `N` symbols and `(M / c)(2|a| + dN) < 2^k`, then `p_q(k) ≥ N + 1`. Taking
+   `M / c = 3^(D_N)` gives the memo's statement.
 5. **Corollary 7, ones-cap refinement in full `liminf` form**
    (`greenOffset_pow_bound_of_ones_cap`, `ones_cap_height_bound`,
    `corollary7_ones_cap_liminf_complexity`): under `v * ones(factor) ≤ u * ℓ + v * C`

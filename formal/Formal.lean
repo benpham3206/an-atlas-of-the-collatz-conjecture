@@ -70,6 +70,7 @@ import Formal.BeattyKill
 import Formal.CycleExclusion
 import Formal.TrackingTime
 import Formal.RationalComplexity
+import Formal.DriftSensitive
 import Formal.FoldCounting
 import Formal.OddRunLimitLaw
 import Formal.CriticalComplexity
